@@ -81,11 +81,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Lab HUST · Hỏi thật, hiểu lab hơn" },
+      { name: "description", content: "Khám phá phòng nghiên cứu HUST và đặt câu hỏi ẩn danh cho các anh chị trong lab." },
+      { name: "author", content: "Lab HUST" },
+      { property: "og:title", content: "Lab HUST · Hỏi thật, hiểu lab hơn" },
+      { property: "og:description", content: "Khám phá phòng nghiên cứu HUST và đặt câu hỏi ẩn danh cho các anh chị trong lab." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -106,7 +106,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="vi">
       <head>
         <HeadContent />
       </head>

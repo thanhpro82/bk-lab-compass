@@ -1,0 +1,3 @@
+- [x] Review the research interviews and identify the HUST lab-discovery problem.
+- [x] Create Cloud storage for anonymous questions with no identity fields.
+- [ ] Build and verify the lab discovery, Q&A, anonymous question, and confirmation flow.
