@@ -1,13 +1,12 @@
 {
   "site": {
     "name": "labhust",
-    "title": "Danh bạ lab mẫu · HUST Lab Finder",
-    "description": "24 hồ sơ mẫu theo lĩnh vực nghiên cứu, kèm gợi ý cho sinh viên mới.",
-    "illustrativeDisclaimer": "Hồ sơ và câu trả lời chỉ để minh họa. Đây là danh bạ không chính thức."
+    "title": "Danh bạ lab · HUST Lab Finder",
+    "description": "24 hồ sơ theo lĩnh vực nghiên cứu, kèm gợi ý cho sinh viên mới."
   },
   "hero": {
     "title": "Tìm lab theo lĩnh vực",
-    "description": "Xem 24 hồ sơ mẫu về robot, AI, vi mạch và các lĩnh vực khác. Mỗi hồ sơ có đề tài và gợi ý để bắt đầu.",
+    "description": "Xem 24 hồ sơ về robot, AI, vi mạch và các lĩnh vực khác. Mỗi hồ sơ có đề tài và gợi ý để bắt đầu.",
     "primaryCta": {
       "label": "Xem danh bạ",
       "href": "#danh-ba-lab"
@@ -27,7 +26,7 @@
     },
     {
       "step": "02",
-      "title": "Đọc hồ sơ mẫu",
+      "title": "Đọc hồ sơ",
       "description": "Xem đề tài và kiến thức nền."
     },
     {
@@ -59,10 +58,6 @@
     "Nếu muốn tham gia, em nên liên hệ với ai ạ?"
   ],
   "generalFaq": [
-    {
-      "question": "Các lab trên trang có thật không?",
-      "answer": "Các hồ sơ đều là ví dụ. Bạn có thể tìm thông tin tuyển sinh viên trên trang của trường, khoa hoặc giảng viên phụ trách."
-    },
     {
       "question": "Câu hỏi có được gửi đi không?",
       "answer": "Bạn chỉ có thể xem lại và sao chép bản nháp. Nội dung sẽ mất khi tải lại trang."

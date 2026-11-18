@@ -21,8 +21,8 @@ Plus Jakarta Sans dùng cho tiêu đề; Inter dùng cho nội dung, điều hư
 
 - **Hero:** một ảnh minh họa, tiêu đề và nút dẫn tới danh bạ. Không tự động đổi ảnh.
 - **Danh bạ:** 24 thẻ mẫu; tìm kiếm bỏ qua dấu tiếng Việt, bộ lọc theo lĩnh vực; có trạng thái không tìm thấy.
-- **Chi tiết:** thông tin minh họa, chủ đề, FAQ và khung gợi ý tham gia. Nhãn mẫu luôn hiện rõ.
+- **Chi tiết:** thông tin minh họa, chủ đề, FAQ và khung gợi ý tham gia.
 - **Câu hỏi:** nhãn trường nhập rõ ràng, gợi ý có thể chỉnh sửa, giới hạn 15–1.000 ký tự. Bước cuối là bản nháp chưa gửi; không có thông báo thành công hay cam kết phản hồi.
 - **Trợ năng:** thứ tự heading rõ ràng, điều khiển bằng bàn phím, focus ring dễ thấy, màu chữ đủ tương phản và giảm chuyển động theo tùy chọn hệ thống.
 
-Ảnh chia sẻ `public/og-image.png` dùng cùng bảng màu và nhãn “Bản minh họa”. Metadata của mỗi hồ sơ mô tả đúng dữ liệu mẫu; các trang giữ `noindex` cho tới khi nội dung được xác minh.
+Ảnh chia sẻ `public/og-image.png` dùng cùng bảng màu và tiêu đề trang chủ. Các trang giữ `noindex` cho tới khi nội dung được xác minh.

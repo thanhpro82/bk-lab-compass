@@ -35,7 +35,6 @@ export type LabCatalogData = {
     name: string;
     title: string;
     description: string;
-    illustrativeDisclaimer: string;
   };
   hero: {
     title: string;

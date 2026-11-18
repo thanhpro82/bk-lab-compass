@@ -34,15 +34,10 @@ export default async function HomePage() {
               priority
               sizes="(max-width: 760px) 100vw, 52vw"
             />
-            <figcaption>Ảnh minh họa</figcaption>
           </figure>
         </section>
       </div>
-      <LabCatalogExplorer
-        initialLabs={labs}
-        categories={data.categories}
-        disclaimer={data.site.illustrativeDisclaimer}
-      />
+      <LabCatalogExplorer initialLabs={labs} categories={data.categories} />
       <section className="process-section" id="quy-trinh" aria-labelledby="process-title">
         <div className="shell">
           <div className="section-heading">

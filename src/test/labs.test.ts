@@ -11,7 +11,6 @@ describe("data.json catalog", () => {
     expect(labs).toHaveLength(24);
     expect(new Set(labs.map((lab) => lab.slug)).size).toBe(24);
     expect(labs.every((lab) => catalog.categories.includes(lab.category))).toBe(true);
-    expect(catalog.site.illustrativeDisclaimer).toContain("minh họa");
   });
 
   it("returns only card fields to the catalog client", async () => {

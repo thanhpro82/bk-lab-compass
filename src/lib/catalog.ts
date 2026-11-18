@@ -23,7 +23,6 @@ const catalogSchema = z.object({
     name: z.string().min(1),
     title: z.string().min(1),
     description: z.string().min(1),
-    illustrativeDisclaimer: z.string().min(1),
   }),
   hero: z.object({
     title: z.string().min(1),

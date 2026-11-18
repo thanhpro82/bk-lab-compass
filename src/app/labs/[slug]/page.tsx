@@ -17,8 +17,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const lab = await getLabBySlug(slug);
   if (!lab) return { title: "Không tìm thấy hồ sơ · labhust" };
-  const title = `Hồ sơ mẫu: ${lab.name} · labhust`;
-  const description = `${lab.summary} Nội dung minh họa, cần xác minh với nhóm nghiên cứu thực tế.`;
+  const title = `${lab.name} · labhust`;
+  const description = lab.summary;
   return {
     title,
     description,
@@ -28,9 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       type: "article",
       locale: "vi_VN",
-      images: [
-        { url: "/og-image.png", width: 1200, height: 630, alt: "HUST Lab Finder — bản minh họa" },
-      ],
+      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Tìm lab theo lĩnh vực" }],
     },
     twitter: { card: "summary_large_image", title, description, images: ["/og-image.png"] },
   };
@@ -53,7 +51,6 @@ export default async function LabDetailPage({ params }: Props) {
           <article className="detail-main">
             <div className="detail-meta">
               <span>{lab.category}</span>
-              <span>Hồ sơ minh họa</span>
             </div>
             <div className="detail-title-row">
               <span className="lab-initials lab-initials-large" aria-hidden="true">

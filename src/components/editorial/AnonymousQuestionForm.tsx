@@ -31,7 +31,7 @@ function QuestionFrame({
         </Link>
         <div className="ask-heading">
           <div>
-            <p className="sample-badge">Hồ sơ mẫu · {lab.category}</p>
+            <p className="sample-badge">{lab.category}</p>
             <h1>Soạn câu hỏi</h1>
             <p>{lab.name}</p>
           </div>

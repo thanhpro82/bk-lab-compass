@@ -7,11 +7,9 @@ import { filterLabs, type LabCategory, type LabSummary } from "@/lib/labs";
 export default function LabCatalogExplorer({
   initialLabs,
   categories,
-  disclaimer,
 }: {
   initialLabs: LabSummary[];
   categories: LabCategory[];
-  disclaimer: string;
 }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<LabCategory>("Tất cả");
@@ -47,7 +45,7 @@ export default function LabCatalogExplorer({
     <section id="danh-ba-lab" className="catalog-section shell" aria-labelledby="catalog-title">
       <div className="catalog-heading">
         <div>
-          <h2 id="catalog-title">Danh bạ lab mẫu</h2>
+          <h2 id="catalog-title">Danh bạ lab</h2>
           <p role="status">
             {visibleLabs.length}/{initialLabs.length} hồ sơ
           </p>
@@ -74,7 +72,6 @@ export default function LabCatalogExplorer({
           </span>
         </label>
       </div>
-      <p className="catalog-disclaimer">{disclaimer}</p>
       <div className="category-list" role="group" aria-label="Lọc theo lĩnh vực">
         {categories.map((item) => (
           <button
