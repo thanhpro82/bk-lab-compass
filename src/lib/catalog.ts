@@ -10,16 +10,12 @@ const qaSchema = z.object({
 const labSchema = z.object({
   slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
   name: z.string().min(1),
-  faculty: z.string().min(1),
   category: z.string().min(1),
   summary: z.string().min(1),
   topics: z.array(z.string().min(1)).min(2),
   initials: z.string().min(1),
   eligibility: z.string().min(1),
-  recruitment: z.string().min(1),
-  rhythm: z.string().min(1),
-  story: z.string().min(1),
-  faq: z.array(qaSchema).min(2),
+  faq: z.array(qaSchema).min(1),
 });
 
 const catalogSchema = z.object({
@@ -27,7 +23,6 @@ const catalogSchema = z.object({
     name: z.string().min(1),
     title: z.string().min(1),
     description: z.string().min(1),
-    privacyNote: z.string().min(1),
     illustrativeDisclaimer: z.string().min(1),
   }),
   hero: z.object({
@@ -37,7 +32,6 @@ const catalogSchema = z.object({
     imageAlt: z.string().min(1),
     primaryCta: z.object({ label: z.string().min(1), href: z.string().startsWith("#") }),
     secondaryCta: z.object({ label: z.string().min(1), href: z.string().startsWith("#") }),
-    highlights: z.array(z.string().min(1)).min(1),
   }),
   process: z
     .array(
@@ -86,10 +80,9 @@ export async function getLabBySlug(slug: string): Promise<Lab | undefined> {
 }
 
 export async function getLabSummaries(): Promise<LabSummary[]> {
-  return catalogData.labs.map(({ slug, name, faculty, category, summary, topics, initials }) => ({
+  return catalogData.labs.map(({ slug, name, category, summary, topics, initials }) => ({
     slug,
     name,
-    faculty,
     category,
     summary,
     topics,

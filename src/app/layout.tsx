@@ -58,17 +58,16 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           <div className="shell footer-main">
             <div>
               <Brand footer />
-              <p>Khám phá hướng nghiên cứu và chuẩn bị câu hỏi đầu tiên theo cách của bạn.</p>
             </div>
             <nav aria-label="Liên kết chân trang">
               <Link href="/#danh-ba-lab">Danh bạ mẫu</Link>
-              <Link href="/#quy-trinh">Bốn bước tìm hiểu</Link>
-              <Link href="/#faq">Giải đáp</Link>
+              <Link href="/#quy-trinh">Cách sử dụng</Link>
+              <Link href="/#faq">Câu hỏi thường gặp</Link>
             </nav>
           </div>
           <div className="shell footer-bottom">
             <p>{site.illustrativeDisclaimer}</p>
-            <p>{site.privacyNote}</p>
+            <a href="https://hust.edu.vn/">Trang chính thức của HUST</a>
           </div>
         </footer>
       </body>

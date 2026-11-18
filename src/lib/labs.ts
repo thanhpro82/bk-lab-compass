@@ -19,7 +19,6 @@ export type QuestionAnswer = { question: string; answer: string };
 export type LabSummary = {
   slug: string;
   name: string;
-  faculty: string;
   category: Exclude<LabCategory, "Tất cả">;
   summary: string;
   topics: string[];
@@ -28,9 +27,6 @@ export type LabSummary = {
 
 export type Lab = LabSummary & {
   eligibility: string;
-  recruitment: string;
-  rhythm: string;
-  story: string;
   faq: QuestionAnswer[];
 };
 
@@ -39,7 +35,6 @@ export type LabCatalogData = {
     name: string;
     title: string;
     description: string;
-    privacyNote: string;
     illustrativeDisclaimer: string;
   };
   hero: {
@@ -49,7 +44,6 @@ export type LabCatalogData = {
     imageAlt: string;
     primaryCta: { label: string; href: string };
     secondaryCta: { label: string; href: string };
-    highlights: string[];
   };
   process: { step: string; title: string; description: string }[];
   categories: LabCategory[];
@@ -61,7 +55,7 @@ export type LabCatalogData = {
 export const anonymousQuestionSchema = z
   .string()
   .trim()
-  .min(15, "Câu hỏi cần có ít nhất 15 ký tự để bạn xem lại nội dung.")
+  .min(15, "Nhập ít nhất 15 ký tự.")
   .max(1000, "Câu hỏi có thể dài tối đa 1.000 ký tự.");
 
 function normalize(value: string): string {
@@ -81,7 +75,7 @@ export function filterLabs<T extends LabSummary>(
   const normalizedQuery = normalize(query.trim());
   return sourceLabs.filter((lab) => {
     const matchesCategory = category === "Tất cả" || lab.category === category;
-    const searchText = normalize([lab.name, lab.faculty, lab.summary, ...lab.topics].join(" "));
+    const searchText = normalize([lab.name, lab.category, lab.summary, ...lab.topics].join(" "));
     return matchesCategory && (!normalizedQuery || searchText.includes(normalizedQuery));
   });
 }

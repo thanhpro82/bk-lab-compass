@@ -40,7 +40,10 @@ export default async function AskLabPage({ params }: Props) {
   if (!lab) notFound();
   return (
     <main>
-      <AnonymousQuestionForm lab={lab} suggestions={catalog.questionSuggestions} />
+      <AnonymousQuestionForm
+        lab={{ slug: lab.slug, name: lab.name, category: lab.category, initials: lab.initials }}
+        suggestions={catalog.questionSuggestions}
+      />
     </main>
   );
 }

@@ -17,7 +17,7 @@ describe("data.json catalog", () => {
   it("returns only card fields to the catalog client", async () => {
     const summaries = await getLabSummaries();
     expect(summaries).toHaveLength(24);
-    expect(summaries[0]).not.toHaveProperty("story");
+    expect(summaries[0]).not.toHaveProperty("eligibility");
     expect(summaries[0]).not.toHaveProperty("faq");
   });
 

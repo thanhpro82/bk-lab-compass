@@ -28,7 +28,7 @@ npm run build
 - `src/components/editorial/`: phần lọc danh bạ và biểu mẫu xem trước bản nháp chạy trên client.
 - `public/og-image.png`: ảnh chia sẻ chung 1200 × 630; metadata riêng cho trang chủ và hồ sơ.
 
-Danh bạ được render sẵn lúc build. Bộ lọc tên, chủ đề và lĩnh vực hoạt động trong trình duyệt. Màn hình câu hỏi **chỉ hiển thị bản nháp cục bộ**: không gửi, không lưu lên server và không hứa thời gian phản hồi. Tải lại trang sẽ mất bản nháp. Không có cơ sở dữ liệu, API gửi câu hỏi hay biến môi trường bí mật.
+Danh bạ được render sẵn lúc build. Bộ lọc được nhớ trong tab hiện tại. Bạn có thể xem lại và sao chép bản nháp câu hỏi. Bản nháp chỉ tồn tại trong bộ nhớ của trang và sẽ mất khi tải lại.
 
 ## Triển khai Vercel
 

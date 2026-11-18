@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import ProgressStrip from "@/components/ProgressStrip";
 import LabCatalogExplorer from "@/components/editorial/LabCatalogExplorer";
 import ArrowIcon from "@/components/editorial/ArrowIcon";
@@ -25,11 +24,6 @@ export default async function HomePage() {
                 <ArrowIcon direction="right" />
               </a>
             </div>
-            <ul className="hero-highlights">
-              {data.hero.highlights.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
           </div>
           <figure className="hero-photo">
             <Image
@@ -40,7 +34,7 @@ export default async function HomePage() {
               priority
               sizes="(max-width: 760px) 100vw, 52vw"
             />
-            <figcaption>Ảnh minh họa · Khám phá nghiên cứu</figcaption>
+            <figcaption>Ảnh minh họa</figcaption>
           </figure>
         </section>
       </div>
@@ -53,10 +47,7 @@ export default async function HomePage() {
         <div className="shell">
           <div className="section-heading">
             <div>
-              <h2 id="process-title">Từ tò mò đến câu hỏi đầu tiên</h2>
-              <p>
-                Bốn bước để tự tìm hiểu một hướng nghiên cứu. Bản demo dừng ở bước xem lại câu hỏi.
-              </p>
+              <h2 id="process-title">Cách sử dụng</h2>
             </div>
           </div>
           <ol className="process-grid">
@@ -72,8 +63,7 @@ export default async function HomePage() {
       </section>
       <section className="faq-section shell" id="faq" aria-labelledby="faq-title">
         <div className="faq-intro">
-          <h2 id="faq-title">Những điều nên biết trước khi bắt đầu</h2>
-          <p>Thông tin ở đây giúp bạn dùng bản demo đúng mục đích và tự xác minh lab thực tế.</p>
+          <h2 id="faq-title">Câu hỏi thường gặp</h2>
         </div>
         <div className="faq-list">
           {data.generalFaq.map((item) => (
@@ -85,17 +75,6 @@ export default async function HomePage() {
               <p>{item.answer}</p>
             </details>
           ))}
-        </div>
-      </section>
-      <section className="closing-cta">
-        <div className="shell closing-inner">
-          <div>
-            <h2>Bắt đầu từ lĩnh vực bạn tò mò.</h2>
-            <p>Đọc hồ sơ mẫu, rồi tự kiểm chứng thông tin với nhóm nghiên cứu phù hợp.</p>
-          </div>
-          <Link className="button button-gold" href="/#danh-ba-lab">
-            Khám phá hồ sơ <ArrowIcon direction="right" />
-          </Link>
         </div>
       </section>
     </main>

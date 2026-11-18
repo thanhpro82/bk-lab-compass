@@ -1,17 +1,23 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import ProgressStrip from "@/components/ProgressStrip";
-import { anonymousQuestionSchema, type Lab } from "@/lib/labs";
+import { anonymousQuestionSchema, type LabSummary } from "@/lib/labs";
 import ArrowIcon from "./ArrowIcon";
+
+type QuestionLab = Pick<LabSummary, "slug" | "name" | "category" | "initials">;
+
+function focusHeading(heading: HTMLHeadingElement | null) {
+  heading?.focus();
+}
 
 function QuestionFrame({
   lab,
   active,
   children,
 }: {
-  lab: Lab;
+  lab: QuestionLab;
   active: 3 | 4;
   children: ReactNode;
 }) {
@@ -26,8 +32,8 @@ function QuestionFrame({
         <div className="ask-heading">
           <div>
             <p className="sample-badge">Hồ sơ mẫu · {lab.category}</p>
-            <h1>Điều bạn muốn hỏi?</h1>
-            <p>Soạn một câu hỏi về {lab.name}. Nội dung chỉ để xem trước trong bản demo này.</p>
+            <h1>Soạn câu hỏi</h1>
+            <p>{lab.name}</p>
           </div>
           <span className="lab-initials lab-initials-large" aria-hidden="true">
             {lab.initials}
@@ -43,18 +49,32 @@ export default function AnonymousQuestionForm({
   lab,
   suggestions,
 }: {
-  lab: Lab;
+  lab: QuestionLab;
   suggestions: string[];
 }) {
   const [question, setQuestion] = useState("");
   const [error, setError] = useState("");
   const [preview, setPreview] = useState<string | null>(null);
 
+  const [copyStatus, setCopyStatus] = useState("");
+  const questionField = useRef<HTMLTextAreaElement>(null);
+  const returnToEditor = useRef(false);
+
+  async function copyDraft(draft: string) {
+    try {
+      await navigator.clipboard.writeText(draft);
+      setCopyStatus("Đã sao chép.");
+    } catch {
+      setCopyStatus("Bạn có thể bôi đen và sao chép nội dung.");
+    }
+  }
+
   function showPreview(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const parsed = anonymousQuestionSchema.safeParse(question);
     if (!parsed.success) {
-      setError(parsed.error.issues[0]?.message ?? "Vui lòng kiểm tra câu hỏi.");
+      setError(parsed.error.issues[0]?.message ?? "Kiểm tra lại câu hỏi.");
+      questionField.current?.focus();
       return;
     }
     setError("");
@@ -64,29 +84,34 @@ export default function AnonymousQuestionForm({
   if (preview !== null) {
     return (
       <QuestionFrame lab={lab} active={4}>
-        <section className="draft-preview" aria-live="polite">
-          <p className="demo-label">Bản nháp · chưa được gửi</p>
-          <h2>Đây là câu hỏi bạn đã soạn.</h2>
-          <p>
-            Trang này chỉ giúp bạn chuẩn bị nội dung. Câu hỏi chưa được gửi tới {lab.name} và không
-            được lưu trên máy chủ.
-          </p>
+        <section className="draft-preview" aria-labelledby="draft-title">
+          <h2 id="draft-title" tabIndex={-1} ref={focusHeading}>
+            Bản nháp · chưa được gửi
+          </h2>
           <div className="draft-paper">
-            <span>Gửi tới nhóm thực tế sau khi xác minh thông tin liên hệ</span>
             <blockquote>{preview}</blockquote>
           </div>
           <div className="draft-actions">
             <button
               className="button button-primary"
               type="button"
-              onClick={() => setPreview(null)}
+              onClick={() => void copyDraft(preview)}
             >
-              Chỉnh sửa câu hỏi <ArrowIcon direction="right" />
+              Sao chép câu hỏi
             </button>
-            <Link className="text-link" href="/">
-              Khám phá thêm hồ sơ <ArrowIcon direction="right" />
-            </Link>
+            <button
+              className="button button-outline"
+              type="button"
+              onClick={() => {
+                returnToEditor.current = true;
+                setCopyStatus("");
+                setPreview(null);
+              }}
+            >
+              Sửa câu hỏi
+            </button>
           </div>
+          <p role="status">{copyStatus}</p>
         </section>
       </QuestionFrame>
     );
@@ -96,18 +121,21 @@ export default function AnonymousQuestionForm({
     <QuestionFrame lab={lab} active={3}>
       <form className="question-form" onSubmit={showPreview} noValidate>
         <label htmlFor="lab-question">Nội dung câu hỏi của bạn</label>
-        <p className="form-intro">
-          Thử viết điều bạn muốn hỏi về {lab.name}. Bản demo sẽ cho bạn xem lại nội dung trước khi
-          tự liên hệ nhóm thực tế.
-        </p>
         <textarea
           id="lab-question"
+          ref={(field) => {
+            questionField.current = field;
+            if (field && returnToEditor.current) {
+              returnToEditor.current = false;
+              field.focus();
+            }
+          }}
           rows={7}
           maxLength={1000}
           value={question}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? "question-error" : "question-help"}
-          placeholder="Ví dụ: Em đang học năm nhất và chưa từng tham gia nghiên cứu. Em nên bắt đầu tìm hiểu từ đâu ạ?"
+          placeholder="Ví dụ: Em nên học gì trước khi tìm hiểu đề tài này ạ?"
           onChange={(event) => {
             setQuestion(event.target.value);
             if (error) setError("");
@@ -119,13 +147,12 @@ export default function AnonymousQuestionForm({
               {error}
             </p>
           ) : (
-            <p id="question-help">Viết từ 15 đến 1.000 ký tự. Nội dung sẽ không được gửi.</p>
+            <p id="question-help">15–1.000 ký tự</p>
           )}
           <span>{question.trim().length}/1.000</span>
         </div>
         <div className="suggestions">
-          <h2>Chưa biết bắt đầu từ đâu?</h2>
-          <p>Chọn một gợi ý rồi sửa thành câu hỏi của bạn.</p>
+          <h2>Gợi ý câu hỏi</h2>
           <ul>
             {suggestions.map((suggestion) => (
               <li key={suggestion}>
@@ -134,6 +161,7 @@ export default function AnonymousQuestionForm({
                   onClick={() => {
                     setQuestion(suggestion);
                     setError("");
+                    questionField.current?.focus();
                   }}
                 >
                   <span>{suggestion}</span>
@@ -144,7 +172,7 @@ export default function AnonymousQuestionForm({
           </ul>
         </div>
         <div className="form-footer">
-          <p>Không cần nhập tên hoặc email. Bản nháp sẽ mất khi bạn tải lại trang.</p>
+          <p>Bản nháp sẽ không được gửi và sẽ mất khi tải lại trang.</p>
           <button className="button button-primary" type="submit">
             Xem lại bản nháp <ArrowIcon direction="right" />
           </button>

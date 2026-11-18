@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { filterLabs, type LabCategory, type LabSummary } from "@/lib/labs";
-import ArrowIcon from "./ArrowIcon";
 
 export default function LabCatalogExplorer({
   initialLabs,
@@ -16,6 +15,29 @@ export default function LabCatalogExplorer({
 }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<LabCategory>("Tất cả");
+
+  useEffect(() => {
+    try {
+      const saved = new URLSearchParams(sessionStorage.getItem("labhust-filters") ?? "");
+      const savedCategory = categories.find((item) => item === saved.get("category"));
+      setQuery(saved.get("query") ?? "");
+      setCategory(savedCategory ?? "Tất cả");
+    } catch {
+      // The catalog still works when browser storage is disabled.
+    }
+  }, [categories]);
+
+  function updateFilters(nextQuery: string, nextCategory: LabCategory) {
+    setQuery(nextQuery);
+    setCategory(nextCategory);
+    try {
+      const filters = new URLSearchParams({ query: nextQuery, category: nextCategory });
+      sessionStorage.setItem("labhust-filters", filters.toString());
+    } catch {
+      // Keep the current filters in memory.
+    }
+  }
+
   const visibleLabs = useMemo(
     () => filterLabs(query, category, initialLabs),
     [query, category, initialLabs],
@@ -25,9 +47,9 @@ export default function LabCatalogExplorer({
     <section id="danh-ba-lab" className="catalog-section shell" aria-labelledby="catalog-title">
       <div className="catalog-heading">
         <div>
-          <h2 id="catalog-title">Gặp gỡ các hướng nghiên cứu</h2>
-          <p>
-            {visibleLabs.length} trong {initialLabs.length} hồ sơ minh họa phù hợp với bộ lọc.
+          <h2 id="catalog-title">Danh bạ lab mẫu</h2>
+          <p role="status">
+            {visibleLabs.length}/{initialLabs.length} hồ sơ
           </p>
         </div>
         <label className="search-field">
@@ -46,12 +68,13 @@ export default function LabCatalogExplorer({
             <input
               type="search"
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
+              onChange={(event) => updateFilters(event.target.value, category)}
               placeholder="Ví dụ: cảm biến, vật liệu..."
             />
           </span>
         </label>
       </div>
+      <p className="catalog-disclaimer">{disclaimer}</p>
       <div className="category-list" role="group" aria-label="Lọc theo lĩnh vực">
         {categories.map((item) => (
           <button
@@ -59,7 +82,7 @@ export default function LabCatalogExplorer({
             type="button"
             className={category === item ? "is-active" : ""}
             aria-pressed={category === item}
-            onClick={() => setCategory(item)}
+            onClick={() => updateFilters(query, item)}
           >
             {item}
           </button>
@@ -73,9 +96,8 @@ export default function LabCatalogExplorer({
                 <span className="lab-initials" aria-hidden="true">
                   {lab.initials}
                 </span>
-                <span className="sample-badge">Hồ sơ mẫu</span>
+                <span className="card-category">{lab.category}</span>
               </div>
-              <p className="card-faculty">{lab.faculty}</p>
               <h3>
                 <Link href={`/labs/${lab.slug}`}>{lab.name}</Link>
               </h3>
@@ -85,32 +107,22 @@ export default function LabCatalogExplorer({
                   <li key={topic}>{topic}</li>
                 ))}
               </ul>
-              <div className="card-bottom">
-                <span>{lab.category}</span>
-                <Link href={`/labs/${lab.slug}`} aria-label={`Xem hồ sơ mẫu ${lab.name}`}>
-                  Xem hồ sơ <ArrowIcon />
-                </Link>
-              </div>
             </article>
           ))}
         </div>
       ) : (
         <div className="empty-results">
-          <h3>Chưa tìm thấy hướng phù hợp.</h3>
-          <p>Thử một từ khóa ngắn hơn hoặc chọn lại tất cả lĩnh vực.</p>
+          <h3>Không tìm thấy hồ sơ</h3>
+          <p>Thử đổi từ khóa hoặc xóa bộ lọc.</p>
           <button
             type="button"
             className="button button-outline"
-            onClick={() => {
-              setQuery("");
-              setCategory("Tất cả");
-            }}
+            onClick={() => updateFilters("", "Tất cả")}
           >
             Xóa bộ lọc
           </button>
         </div>
       )}
-      <p className="catalog-disclaimer">{disclaimer}</p>
     </section>
   );
 }

@@ -47,7 +47,7 @@ export default async function LabDetailPage({ params }: Props) {
       <div className="shell detail-shell">
         <Link className="back-link" href="/#danh-ba-lab">
           <ArrowIcon direction="left" />
-          Khám phá hồ sơ khác
+          Về danh bạ
         </Link>
         <div className="detail-grid">
           <article className="detail-main">
@@ -60,7 +60,6 @@ export default async function LabDetailPage({ params }: Props) {
                 {lab.initials}
               </span>
               <div>
-                <p>{lab.faculty}</p>
                 <h1>{lab.name}</h1>
               </div>
             </div>
@@ -70,13 +69,8 @@ export default async function LabDetailPage({ params }: Props) {
                 <li key={topic}>{topic}</li>
               ))}
             </ul>
-            <section className="detail-story" aria-labelledby="story-title">
-              <h2 id="story-title">Nếu bạn mới bắt đầu</h2>
-              <p>{lab.story}</p>
-            </section>
             <section className="detail-faq" aria-labelledby="detail-faq-title">
-              <h2 id="detail-faq-title">Điều bạn có thể hỏi thêm</h2>
-              <p>Câu trả lời dưới đây là gợi ý minh họa, không đại diện cho một lab cụ thể.</p>
+              <h2 id="detail-faq-title">Câu hỏi nhập môn</h2>
               <div className="faq-list">
                 {lab.faq.map((item) => (
                   <details key={item.question}>
@@ -92,27 +86,18 @@ export default async function LabDetailPage({ params }: Props) {
           </article>
           <aside className="detail-aside">
             <div className="aside-heading">
-              <h2>Trước khi bạn liên hệ</h2>
-              <p>Dùng hồ sơ này để chuẩn bị, rồi xác minh thông tin với nhóm thật.</p>
+              <h2>Dành cho người mới</h2>
             </div>
             <dl>
               <div>
-                <dt>Kiến thức khởi đầu</dt>
+                <dt>Kiến thức nền</dt>
                 <dd>{lab.eligibility}</dd>
-              </div>
-              <div>
-                <dt>Nhịp hoạt động</dt>
-                <dd>{lab.rhythm}</dd>
-              </div>
-              <div>
-                <dt>Thông tin tuyển</dt>
-                <dd>{lab.recruitment}</dd>
               </div>
             </dl>
             <Link className="button button-primary aside-cta" href={`/labs/${lab.slug}/ask`}>
-              Thử soạn câu hỏi <ArrowIcon direction="right" />
+              Soạn câu hỏi <ArrowIcon direction="right" />
             </Link>
-            <p className="aside-note">Trang tiếp theo chỉ hiển thị bản nháp, không gửi câu hỏi.</p>
+            <p className="aside-note">Bản nháp sẽ không được gửi.</p>
           </aside>
         </div>
       </div>
