@@ -44,7 +44,7 @@ export type LabCatalogData = {
     primaryCta: { label: string; href: string };
     secondaryCta: { label: string; href: string };
   };
-  process: { step: string; title: string; description: string }[];
+  process: { title: string; description: string }[];
   categories: LabCategory[];
   questionSuggestions: string[];
   generalFaq: QuestionAnswer[];

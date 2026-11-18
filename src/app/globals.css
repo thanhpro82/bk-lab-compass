@@ -527,14 +527,7 @@ body {
   padding-left: 25px;
   border-left: 1px solid var(--line);
 }
-.process-number {
-  color: var(--gold-dark);
-  font-size: 12px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
 .process-grid h3 {
-  margin-top: 24px;
   font-size: 21px;
 }
 .process-grid p {
@@ -1008,9 +1001,6 @@ body {
   }
   .process-grid li:first-child {
     border-top: 0;
-  }
-  .process-grid h3 {
-    margin-top: 12px;
   }
   .detail-title-row {
     gap: 12px;

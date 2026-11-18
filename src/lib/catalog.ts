@@ -35,7 +35,6 @@ const catalogSchema = z.object({
   process: z
     .array(
       z.object({
-        step: z.string().min(1),
         title: z.string().min(1),
         description: z.string().min(1),
       }),

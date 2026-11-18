@@ -12,7 +12,7 @@
       "href": "#danh-ba-lab"
     },
     "secondaryCta": {
-      "label": "Cách sử dụng",
+      "label": "Cách tìm lab",
       "href": "#quy-trinh"
     },
     "image": "/images/lab-students.jpg",
@@ -20,24 +20,20 @@
   },
   "process": [
     {
-      "step": "01",
-      "title": "Chọn lĩnh vực",
-      "description": "Tìm theo từ khóa hoặc lọc theo lĩnh vực."
+      "title": "Tìm theo chủ đề bạn thích",
+      "description": "Nếu thích làm việc với cảm biến, hãy tìm “cảm biến” rồi xem kết quả ở cả Robot và Hệ thống nhúng & IoT. Một từ khóa có thể dẫn tới vài hướng khác nhau."
     },
     {
-      "step": "02",
-      "title": "Đọc hồ sơ",
-      "description": "Xem đề tài và kiến thức nền."
+      "title": "Xem việc cụ thể của từng đề tài",
+      "description": "Cùng là robot, có đề tài thiên về xử lý ảnh, có đề tài thiên về điều khiển. Xem các chủ đề trong hồ sơ để biết phần nào bạn muốn làm."
     },
     {
-      "step": "03",
-      "title": "Soạn câu hỏi",
-      "description": "Viết câu hỏi hoặc chọn một gợi ý có sẵn."
+      "title": "Xem mình đã biết gì",
+      "description": "Đối chiếu mục Kiến thức nền với các môn đã học. Nếu còn thiếu, thử hỏi nhóm có tài liệu nhập môn hoặc bài tập nhỏ để làm quen không."
     },
     {
-      "step": "04",
-      "title": "Xem lại bản nháp",
-      "description": "Đọc lại và sao chép bản nháp nếu cần."
+      "title": "Hỏi trước khi đăng ký",
+      "description": "Khi liên hệ, giới thiệu ngành, năm học và đề tài bạn quan tâm. Hỏi rõ nhóm đang cần người làm phần nào và mỗi tuần cần dành khoảng bao nhiêu giờ."
     }
   ],
   "categories": [
@@ -59,8 +55,20 @@
   ],
   "generalFaq": [
     {
-      "question": "Câu hỏi có được gửi đi không?",
-      "answer": "Bạn chỉ có thể xem lại và sao chép bản nháp. Nội dung sẽ mất khi tải lại trang."
+      "question": "Em mới học năm nhất, có nên liên hệ lab không?",
+      "answer": "Có thể hỏi ngay nếu đã thấy một chủ đề mình thích. Nói rõ em đã học gì, chẳng hạn mới học Python cơ bản, rồi xin một tài liệu hoặc bài tập vừa sức để bắt đầu."
+    },
+    {
+      "question": "Em học khác ngành thì có tham gia được không?",
+      "answer": "Tùy đề tài và yêu cầu của nhóm. Chẳng hạn một đề tài về robot có thể cần cả người làm mạch lẫn người viết phần mềm. Khi hỏi, hãy nói rõ phần em muốn làm và môn hoặc dự án có liên quan."
+    },
+    {
+      "question": "Làm sao biết lab đang nhận sinh viên?",
+      "answer": "Xem thông báo gần nhất trên trang khoa, viện hoặc trang của giảng viên phụ trách. Nếu thông báo đã cũ hoặc chưa ghi hạn, hãy hỏi nhóm còn nhận sinh viên trong học kỳ này không."
+    },
+    {
+      "question": "Làm sao gửi câu hỏi cho lab?",
+      "answer": "Sao chép bản nháp rồi gửi qua email hoặc kênh liên hệ của nhóm. Nếu muốn giữ nội dung, hãy sao chép trước khi tải lại trang."
     }
   ],
   "labs": [

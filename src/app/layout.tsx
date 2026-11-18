@@ -41,7 +41,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <Brand />
             <nav className="header-nav" aria-label="Điều hướng chính">
               <Link href="/#danh-ba-lab">Khám phá lab</Link>
-              <Link href="/#quy-trinh">Cách sử dụng</Link>
+              <Link href="/#quy-trinh">Cách tìm lab</Link>
               <Link href="/#faq">Câu hỏi thường gặp</Link>
             </nav>
           </div>
@@ -54,7 +54,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             </div>
             <nav aria-label="Liên kết chân trang">
               <Link href="/#danh-ba-lab">Danh bạ</Link>
-              <Link href="/#quy-trinh">Cách sử dụng</Link>
+              <Link href="/#quy-trinh">Cách tìm lab</Link>
               <Link href="/#faq">Câu hỏi thường gặp</Link>
             </nav>
           </div>

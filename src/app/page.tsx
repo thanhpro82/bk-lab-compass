@@ -41,19 +41,16 @@ export default async function HomePage() {
       <section className="process-section" id="quy-trinh" aria-labelledby="process-title">
         <div className="shell">
           <div className="section-heading">
-            <div>
-              <h2 id="process-title">Cách sử dụng</h2>
-            </div>
+            <h2 id="process-title">Cách tìm lab</h2>
           </div>
-          <ol className="process-grid">
+          <ul className="process-grid" role="list">
             {data.process.map((item) => (
-              <li key={item.step}>
-                <span className="process-number">{item.step}</span>
+              <li key={item.title}>
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
       </section>
       <section className="faq-section shell" id="faq" aria-labelledby="faq-title">
