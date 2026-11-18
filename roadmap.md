@@ -1,3 +1,3 @@
 - [x] Review the research interviews and identify the HUST lab-discovery problem.
-- [x] Create Cloud storage for anonymous questions with no identity fields.
-- [ ] Build and verify the lab discovery, Q&A, anonymous question, and confirmation flow.
+- [x] Clean up legacy Vite/TanStack boilerplate and migrate to Next.js App Router (`data.json` + React Server Components + Vercel Serverless).
+- [x] Build and verify the lab discovery (`/`), Q&A (`/labs/[slug]`), anonymous question, and confirmation flow (`/labs/[slug]/ask`) with the Weamis Technical Editorial design system.

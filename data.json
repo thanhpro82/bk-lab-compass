@@ -1,0 +1,241 @@
+{
+  "site": {
+    "name": "labhust",
+    "title": "Khám phá phòng thí nghiệm & hỏi đáp ẩn danh · HUST Lab Finder",
+    "description": "Tìm hiểu định hướng nghiên cứu, nhịp hoạt động thực tế từ tiền bối và gửi câu hỏi ẩn danh tới các phòng thí nghiệm tại Đại học Bách khoa Hà Nội (HUST).",
+    "privacyNote": "Không yêu cầu tài khoản, tên hay email. Chỉ lưu nội dung câu hỏi và phòng lab bạn chọn.",
+    "illustrativeDisclaimer": "Thông tin phòng lab và câu trả lời dưới đây là nội dung minh họa; trạng thái, lịch tuyển và điều kiện cần được từng lab xác nhận."
+  },
+  "hero": {
+    "title": "Tìm đúng phòng lab. Bắt đầu bằng một câu hỏi.",
+    "description": "Đọc kỹ hướng nghiên cứu, nhịp sinh hoạt thực tế từ anh chị đi trước, rồi gửi câu hỏi ẩn danh tới phòng thí nghiệm bạn quan tâm tại Đại học Bách khoa Hà Nội — không cần để lại tên hay email.",
+    "primaryCta": {
+      "label": "Khám phá danh bạ lab",
+      "href": "#danh-ba-lab"
+    },
+    "secondaryCta": {
+      "label": "Xem quy trình hỏi ẩn danh",
+      "href": "#quy-trinh-tim-hieu"
+    },
+    "highlights": [
+      "Hồ sơ 5 nhóm nghiên cứu tiêu biểu thuộc các Trường/Khoa tại HUST",
+      "Chia sẻ thực tế từ sinh viên từng bắt đầu từ con số 0",
+      "Hộp thư đặt câu hỏi ẩn danh 100%, dự kiến phản hồi trong 24–48 giờ"
+    ],
+    "slides": [
+      {
+        "id": 1,
+        "image": "/images/lab-students.jpg",
+        "imageMobile": "/images/lab-students.jpg",
+        "alt": "Sinh viên cùng khám phá dự án nghiên cứu trong phòng thí nghiệm đại học"
+      },
+      {
+        "id": 2,
+        "image": "/images/hero-slide-2.webp",
+        "imageMobile": "/images/hero-slide-2-mobile.webp",
+        "alt": "Không gian làm việc kỹ thuật và trao đổi học thuật theo nhóm"
+      },
+      {
+        "id": 3,
+        "image": "/images/hero-slide-3.webp",
+        "imageMobile": "/images/hero-slide-3-mobile.webp",
+        "alt": "Hệ thống phần cứng, cảm biến và dữ liệu nghiên cứu thực nghiệm"
+      }
+    ]
+  },
+  "process": [
+    {
+      "step": "01",
+      "title": "Tra cứu theo lĩnh vực và từ khóa chuyên môn",
+      "description": "Chọn lĩnh vực bạn tò mò (AI & dữ liệu, Robot, Vật liệu, Năng lượng, Y sinh) hoặc tìm trực tiếp theo chủ đề để thu hẹp danh sách phòng lab phù hợp."
+    },
+    {
+      "step": "02",
+      "title": "Đọc góc nhìn từ tiền bối và điều kiện tham gia",
+      "description": "Xem trước nhịp sinh hoạt hàng tuần, yêu cầu kiến thức nền và câu chuyện thật từ những anh chị từng bắt đầu khi chưa có kinh nghiệm."
+    },
+    {
+      "step": "03",
+      "title": "Gửi câu hỏi ẩn danh không cần định danh",
+      "description": "Soạn câu hỏi tự nhiên từ 15 đến 1.000 ký tự hoặc chọn từ gợi ý có sẵn. Hệ thống không thu thập họ tên, email hay mã số sinh viên."
+    },
+    {
+      "step": "04",
+      "title": "Nhận biên nhận xác nhận và chờ phản hồi 24–48 giờ",
+      "description": "Câu hỏi được chuyển tới hộp thư của phòng lab kèm dấu thời gian xác nhận để bạn chủ động theo dõi đợt cập nhật FAQ tiếp theo."
+    }
+  ],
+  "categories": [
+    "Tất cả",
+    "AI & dữ liệu",
+    "Robot",
+    "Vật liệu",
+    "Năng lượng",
+    "Y sinh"
+  ],
+  "questionSuggestions": [
+    "Em đang học năm nhất và chưa từng tham gia nghiên cứu, em nên chuẩn bị kiến thức gì trước ạ?",
+    "Một tuần làm việc tại lab thường diễn ra như thế nào và cần tối thiểu bao nhiêu buổi?",
+    "Làm sao để biết hướng nghiên cứu hiện tại của lab có phù hợp với định hướng đồ án của em không?"
+  ],
+  "generalFaq": [
+    {
+      "question": "Tại sao mình có thể đặt câu hỏi mà không cần để lại tên hay email?",
+      "answer": "Nhiều bạn sinh viên năm nhất, năm hai ngại hỏi vì sợ câu hỏi quá cơ bản. Việc bỏ hoàn toàn trường tên và email giúp bạn thoải mái hỏi đúng điều đang băn khoăn trước khi quyết định nộp hồ sơ chính thức."
+    },
+    {
+      "question": "Em chưa học các môn chuyên ngành có nên tìm hiểu phòng lab sớm không?",
+      "answer": "Rất nên. Phần lớn các lab tại HUST đều đánh giá cao sự chủ động và thái độ học hỏi. Bạn có thể bắt đầu bằng việc đọc tài liệu, làm quen công cụ hoặc phụ các bài toán nhỏ dưới sự hướng dẫn của anh chị khóa trên."
+    },
+    {
+      "question": "Làm thế nào để nhận được câu trả lời khi gửi câu hỏi ẩn danh?",
+      "answer": "Các câu hỏi phổ biến và thiết thực sẽ được ban điều phối của từng phòng lab tổng hợp, phản hồi trong vòng 24–48 giờ và cập nhật trực tiếp vào mục Góc hỏi nhanh trên hồ sơ của lab đó."
+    },
+    {
+      "question": "Thông tin trên cổng HUST Lab Finder được xác thực như thế nào?",
+      "answer": "Hồ sơ hiện tại đang ở giai đoạn minh họa cấu trúc thông tin. Trước khi mở đợt tuyển thành viên chính thức, từng phòng lab sẽ xác nhận lại lịch sinh hoạt, tiêu chí đầu vào và danh sách đề tài."
+    }
+  ],
+  "labs": [
+    {
+      "slug": "robotics",
+      "name": "Lab Robot thông minh",
+      "faculty": "Trường Cơ khí · Đại học Bách khoa Hà Nội (HUST)",
+      "category": "Robot",
+      "summary": "Nghiên cứu cách robot nhận biết, di chuyển và tương tác an toàn trong môi trường thực.",
+      "topics": [
+        "Robot tự hành",
+        "Thị giác máy tính",
+        "Cảm biến"
+      ],
+      "eligibility": "Chưa cần kinh nghiệm nghiên cứu; tò mò về cơ khí hoặc lập trình là điểm bắt đầu tốt.",
+      "recruitment": "Đang nhận câu hỏi tìm hiểu",
+      "rhythm": "Họp nhóm mỗi tuần · Có anh chị hướng dẫn",
+      "color": "green",
+      "initials": "R",
+      "story": "Hồi mới vào lab, mình cũng tưởng ai cũng phải giỏi lập trình sẵn. Thực ra, mình bắt đầu từ việc học cách nối cảm biến và nhờ anh chị xem từng bước.",
+      "faq": [
+        {
+          "question": "Chưa biết lập trình có thể tìm hiểu lab không?",
+          "answer": "Có thể. Nhiều bạn bắt đầu từ kiến thức cơ bản, rồi học dần qua bài tập nhỏ cùng anh chị. Quan trọng là sẵn sàng thử và hỏi."
+        },
+        {
+          "question": "Một tuần thường dành bao nhiêu thời gian cho lab?",
+          "answer": "Lịch tùy giai đoạn nghiên cứu và thỏa thuận trong nhóm. Hãy hỏi thành viên lab để biết lịch hiện tại trước khi quyết định."
+        }
+      ]
+    },
+    {
+      "slug": "ai-data",
+      "name": "Nhóm AI & Khoa học dữ liệu",
+      "faculty": "Trường Công nghệ thông tin và Truyền thông · HUST",
+      "category": "AI & dữ liệu",
+      "summary": "Từ những câu hỏi thực tế đến mô hình học máy, dữ liệu và trí tuệ nhân tạo có trách nhiệm.",
+      "topics": [
+        "Học máy",
+        "Xử lý ngôn ngữ",
+        "Phân tích dữ liệu"
+      ],
+      "eligibility": "Nền tảng toán và lập trình cơ bản hữu ích; có thể trao đổi lộ trình nếu bạn mới bắt đầu.",
+      "recruitment": "Liên hệ để hỏi lịch tuyển",
+      "rhythm": "Có buổi trao đổi tiến độ định kỳ",
+      "color": "blue",
+      "initials": "AI",
+      "story": "Ban đầu mình chưa phân biệt rõ AI với học máy. Một dự án dữ liệu nhỏ giúp mình hiểu hơn nhiều so với đọc danh sách thuật ngữ.",
+      "faq": [
+        {
+          "question": "Cần học sâu về AI trước khi hỏi lab không?",
+          "answer": "Không cần phải biết hết mọi thứ trước khi đặt câu hỏi. Bạn có thể chia sẻ chủ đề mình quan tâm và hỏi về kiến thức nền cần chuẩn bị."
+        },
+        {
+          "question": "Có thể xem ví dụ công việc trước khi tham gia không?",
+          "answer": "Bạn có thể hỏi về một dự án hoặc nhiệm vụ thực tế. Thành viên lab sẽ chia sẻ những thông tin phù hợp với hoạt động hiện tại."
+        }
+      ]
+    },
+    {
+      "slug": "materials",
+      "name": "Lab Vật liệu tiên tiến",
+      "faculty": "Trường Hóa và Khoa học sự sống · HUST",
+      "category": "Vật liệu",
+      "summary": "Tìm hiểu mối liên hệ giữa cấu trúc vật liệu, tính chất và ứng dụng trong đời sống.",
+      "topics": [
+        "Vật liệu nano",
+        "Màng mỏng",
+        "Phân tích vật liệu"
+      ],
+      "eligibility": "Sinh viên quan tâm đến hóa học, vật lý hoặc kỹ thuật vật liệu đều có thể tìm hiểu.",
+      "recruitment": "Thông tin tuyển cần xác nhận",
+      "rhythm": "Hoạt động kết hợp trong phòng thí nghiệm",
+      "color": "rose",
+      "initials": "VL",
+      "story": "Mình từng ngại vì nghĩ phòng thí nghiệm chỉ dành cho người đã biết dùng thiết bị. Mình được hướng dẫn an toàn và bắt đầu với những việc rất cơ bản.",
+      "faq": [
+        {
+          "question": "Người mới có được hướng dẫn khi làm thí nghiệm không?",
+          "answer": "Hãy hỏi lab về quy trình hướng dẫn và an toàn trước khi tham gia. Các công việc trong phòng thí nghiệm thường cần được hướng dẫn phù hợp."
+        },
+        {
+          "question": "Có thể tìm hiểu hướng nghiên cứu mà chưa đăng ký không?",
+          "answer": "Có thể gửi câu hỏi để hiểu thêm về chủ đề, nhịp hoạt động và điều kiện hiện tại trước khi cân nhắc."
+        }
+      ]
+    },
+    {
+      "slug": "energy",
+      "name": "Nhóm Năng lượng bền vững",
+      "faculty": "Trường Điện – Điện tử · HUST",
+      "category": "Năng lượng",
+      "summary": "Khám phá các giải pháp lưu trữ và sử dụng năng lượng hiệu quả hơn.",
+      "topics": [
+        "Pin và lưu trữ",
+        "Điện tử công suất",
+        "Năng lượng tái tạo"
+      ],
+      "eligibility": "Các câu hỏi từ người mới đều được chào đón; nền tảng điện, điện tử là một lợi thế.",
+      "recruitment": "Đang nhận câu hỏi tìm hiểu",
+      "rhythm": "Thảo luận chuyên môn theo dự án",
+      "color": "gold",
+      "initials": "NL",
+      "story": "Lúc đầu mình chỉ tò mò về xe điện. Từ câu hỏi đơn giản ấy, mình khám phá thêm về pin, cách đo đạc và những bài toán phía sau.",
+      "faq": [
+        {
+          "question": "Quan tâm đến năng lượng nhưng khác ngành có được hỏi không?",
+          "answer": "Được. Bạn có thể mô tả điều đang tò mò và hỏi lab về kiến thức nền hay hướng dự án phù hợp."
+        },
+        {
+          "question": "Làm nghiên cứu có chủ yếu là học lý thuyết?",
+          "answer": "Điều này phụ thuộc đề tài; bạn nên hỏi về các nhiệm vụ thực tế, chẳng hạn mô phỏng, đo lường hoặc đọc tài liệu."
+        }
+      ]
+    },
+    {
+      "slug": "biomedical",
+      "name": "Lab Kỹ thuật y sinh",
+      "faculty": "Trường Điện – Điện tử · HUST",
+      "category": "Y sinh",
+      "summary": "Giao thoa giữa kỹ thuật, thiết bị và những bài toán chăm sóc sức khỏe.",
+      "topics": [
+        "Xử lý tín hiệu",
+        "Thiết bị y tế",
+        "Ảnh y sinh"
+      ],
+      "eligibility": "Phù hợp với người quan tâm đến kỹ thuật và ứng dụng trong chăm sóc sức khỏe.",
+      "recruitment": "Liên hệ để hỏi lịch tuyển",
+      "rhythm": "Hoạt động theo đề tài và nhóm chuyên môn",
+      "color": "red",
+      "initials": "YS",
+      "story": "Mình không biết một thiết bị y tế được thiết kế như thế nào. Nhờ hỏi anh chị, mình hiểu được những mảnh ghép kỹ thuật phía sau một vấn đề quen thuộc.",
+      "faq": [
+        {
+          "question": "Sinh viên kỹ thuật có thể đóng góp gì cho nghiên cứu y sinh?",
+          "answer": "Có nhiều hướng kỹ thuật khác nhau. Hãy hỏi về kỹ năng cần thiết cho từng đề tài và cách sinh viên mới có thể chuẩn bị."
+        },
+        {
+          "question": "Nếu chưa có ý tưởng đề tài thì bắt đầu thế nào?",
+          "answer": "Bạn có thể bắt đầu bằng việc kể điều mình quan tâm và hỏi lab về các vấn đề nhóm đang nghiên cứu."
+        }
+      ]
+    }
+  ]
+}

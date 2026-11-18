@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --mauNen: #ffffff;
+    --mauTieuDe: #0b2537;
+    --mauPhuDe: #e7bb7c;
+    --mauMoTa: #52616b;
+    --mauNhapNhay: #854d0e;
+    --xanhDam: #0b2537;
+    --xanhNhat: #214358;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: var(--font-inter), sans-serif;
+    color: var(--mauTieuDe);
+    background: var(--mauNen);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    background: var(--mauNen);
+    color: var(--mauTieuDe);
+    font-family: var(--font-inter), sans-serif;
+  }
+
+  ::selection {
+    background: #e7bb7c;
+    color: #0b2537;
+  }
+
+  input,
+  textarea {
+    caret-color: #854d0e;
+  }
+}

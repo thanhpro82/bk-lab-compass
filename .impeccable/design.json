@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-11T00:00:00.000Z",
+  "title": "Design system: Weamis — Technical Editorial (HUST Lab Finder)",
+  "extensions": {
+    "colorMeta": {
+      "navy": {
+        "role": "primary",
+        "displayName": "Navy ink"
+      },
+      "gold": {
+        "role": "secondary",
+        "displayName": "Interactive gold"
+      },
+      "gold-interactive": {
+        "role": "secondary",
+        "displayName": "Accessible gold detail"
+      },
+      "body": {
+        "role": "neutral",
+        "displayName": "Body text"
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White"
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper"
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Primary hero headline"
+      },
+      "heading": {
+        "displayName": "Heading",
+        "purpose": "Section headlines"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Explanatory copy"
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form labels and badges"
+      },
+      "navigation": {
+        "displayName": "Navigation",
+        "purpose": "Desktop header links"
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "hero-image-rotation",
+        "value": "Three local desktop/mobile images; first rendered and media-qualified preload, next images requested only before display; 6s interval and 700ms right-to-left slide reveal",
+        "purpose": "Keep the hero title and CTA fixed while images rotate; pause when hidden; first image only under reduced motion; no visible pause control"
+      },
+      {
+        "name": "pill-hover",
+        "value": "450ms circle reveal from pointer entry position; instant under reduced motion",
+        "purpose": "Header nav hover starts at the cursor; focus-visible retains a clear outline; active link has no decorative dot"
+      },
+      {
+        "name": "smooth-scroll",
+        "value": "Lenis lerp 0.1, smoothWheel true, syncTouch false",
+        "purpose": "Wheel smoothing; touch remains native; disabled for reduced motion"
+      },
+      {
+        "name": "accordion",
+        "value": "450ms power3.out height; plus rotates 180 degrees with 550ms ease-in-out while vertical stroke shrinks into minus, reversing on close",
+        "purpose": "Shared FAQ/details height controller; batched Lenis resize then ScrollTrigger.refresh(); instant for reduced motion"
+      },
+      {
+        "name": "antigravity",
+        "value": "Reference-flow WebGL2 capsules #0B2537/#E7BB7C; size .55, navy particle alpha 50% of gold; 8s ripple, 1s reveal/hide response, spread 1x; desktop 650/DPR 1.5; mobile 220/DPR 1",
+        "purpose": "Approved Console motion: broad advected field, radial capsules, spring-following breathing ring, auto drift after 1.5s idle. One lazy fixed canvas behind marked white surfaces"
+      },
+      {
+        "name": "magnet",
+        "value": "450ms back.out(1.4), max 6px x / 5px y",
+        "purpose": "Fine pointer with hover only; disabled for reduced motion"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Editorial CTA",
+      "kind": "button",
+      "refersTo": "hero-button",
+      "description": "Solid gold, navy text, 3px corners; no shadow.",
+      "html": "<a class=\"editorial-button\" href=\"#danh-ba-lab\">Khám phá danh bạ lab ↗</a>",
+      "css": ".editorial-button{display:inline-flex;padding:14px 22px;background:#E7BB7C;color:#0B2537;border-radius:3px;font:600 14px Inter,sans-serif;text-decoration:none}"
+    },
+    {
+      "name": "Editorial section",
+      "kind": "layout",
+      "description": "4/8 grid; left heading sticky at 112px from lg; one column on mobile.",
+      "html": "<section class=\"editorial-section\"><h2>Danh bạ phòng thí nghiệm</h2><p>Nội dung minh họa cho sinh viên HUST.</p></section>",
+      "css": ".editorial-section{display:grid;grid-template-columns:1fr 2fr;gap:80px;border-top:1px solid #D3DADD;padding:104px 0;color:#0B2537}"
+    },
+    {
+      "name": "Contact input",
+      "kind": "input",
+      "refersTo": "text-input",
+      "description": "Visible label and keyboard focus; no decorative shadow.",
+      "html": "<label for=\"lab-question\">Câu hỏi của bạn</label><textarea id=\"lab-question\" class=\"ds-input\"></textarea>",
+      "css": ".ds-input{display:block;width:100%;padding:12px 16px;border:1px solid #D3DADD;border-radius:3px;color:#0B2537;font:400 16px Inter,sans-serif}.ds-input:focus-visible{outline:2px solid #854D0E;outline-offset:4px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Technical Editorial — cổng thông tin nghiên cứu rõ ràng, minh bạch và ẩn danh cho sinh viên HUST",
+    "overview": "Bố cục bất đối xứng 4/8, đường kẻ 1px và chuyển động có tiết chế. Hero và section không có dòng nhãn chỉ mục trang trí phía trên tiêu đề. Trang chủ desktop dùng chiều cao tối thiểu 100svh trừ header 80px; nội dung dài vẫn nở theo nội dung.",
+    "keyCharacteristics": [
+      "H1/H2/H3 sentence case, line-height 1.18.",
+      "Sticky desktop top 112px dưới header 80px.",
+      "Gold dùng cho điểm nhấn tương tác và capsule Antigravity nhẹ; không gradient mờ.",
+      "Touch native; Magnet fine pointer có hover.",
+      "Tab/Bộ lọc active nền navy/chữ trắng; mũi tên giao diện là SVG."
+    ],
+    "rules": [
+      {
+        "name": "Source rule",
+        "body": "Sửa token trong editorial.css/globals.css cùng DESIGN.md và sidecar.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "CTA mô tả đúng bước tiếp theo: Khám phá danh bạ lab, Xem hồ sơ & Q&A, Hỏi ẩn danh lab này, Gửi câu hỏi ẩn danh.",
+      "Kiểm tra 390/768/1440px và form 320px.",
+      "Refresh ScrollTrigger sau thay đổi chiều cao DOM."
+    ],
+    "donts": [
+      "Không thẻ bo góc lớn kèm shadow hoặc icon trong ô vuông nhạt.",
+      "Không cuộn nội bộ trong danh sách.",
+      "Không uppercase heading; không dùng section-index hoặc nhãn trang trí kiểu 01 Technology services phía trên tiêu đề."
+    ]
+  }
+}
