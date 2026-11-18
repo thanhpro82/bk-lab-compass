@@ -30,4 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Application structure
-- Keep shared lab catalog data and anonymous-question validation in `src/lib`, with public interaction screens composed by TanStack routes, so domain rules can be tested independently of presentation.
+- Keep shared lab catalog data and anonymous-question validation in `src/lib`, with public interaction screens composed by Next.js App Router pages, so domain rules can be tested independently of presentation.

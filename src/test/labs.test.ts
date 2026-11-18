@@ -1,79 +1,63 @@
 import { describe, expect, it } from "vitest";
-import { submitAnonymousQuestion } from "@/app/actions/questions";
-import {
-  anonymousQuestionSchema,
-  filterLabs,
-  getLabBySlug,
-  getLabCatalogData,
-  getLabs,
-} from "@/lib/labs";
+import { getLabBySlug, getLabCatalogData, getLabs, getLabSummaries } from "@/lib/catalog";
+import { anonymousQuestionSchema, filterLabs } from "@/lib/labs";
 
-describe("data.json Server Component loaders", () => {
-  it("loads the full HUST lab catalog from data.json", async () => {
+describe("data.json catalog", () => {
+  it("loads 24 unique illustrative lab profiles", async () => {
     const catalog = await getLabCatalogData();
-    const allLabs = await getLabs();
-
+    const labs = await getLabs();
     expect(catalog.site.name).toBe("labhust");
-    expect(allLabs.length).toBe(5);
-    expect(catalog.categories).toContain("Robot");
+    expect(catalog.hero.image).toBe("/images/lab-students.jpg");
+    expect(labs).toHaveLength(24);
+    expect(new Set(labs.map((lab) => lab.slug)).size).toBe(24);
+    expect(labs.every((lab) => catalog.categories.includes(lab.category))).toBe(true);
+    expect(catalog.site.illustrativeDisclaimer).toContain("minh họa");
   });
 
-  it("fetches an individual lab by slug", async () => {
-    const robotics = await getLabBySlug("robotics");
-    expect(robotics?.name).toBe("Lab Robot thông minh");
+  it("returns only card fields to the catalog client", async () => {
+    const summaries = await getLabSummaries();
+    expect(summaries).toHaveLength(24);
+    expect(summaries[0]).not.toHaveProperty("story");
+    expect(summaries[0]).not.toHaveProperty("faq");
+  });
 
-    const missing = await getLabBySlug("non-existent");
-    expect(missing).toBeUndefined();
+  it("finds a lab by slug and leaves unknown routes missing", async () => {
+    expect((await getLabBySlug("robotics"))?.name).toBe("Lab Robot thông minh");
+    expect(await getLabBySlug("non-existent")).toBeUndefined();
   });
 });
 
-describe("anonymous question validation & server action", () => {
-  it("accepts and trims a question with 15 characters", () => {
-    expect(anonymousQuestionSchema.parse("  Câu hỏi rất ngắn  ")).toBe(
-      "Câu hỏi rất ngắn",
-    );
+describe("question draft validation", () => {
+  it("accepts and trims a question with at least 15 characters", () => {
+    expect(anonymousQuestionSchema.parse("  Câu hỏi rất ngắn  ")).toBe("Câu hỏi rất ngắn");
   });
 
   it("rejects a question shorter than 15 characters", () => {
-    expect(anonymousQuestionSchema.safeParse("Chào lab nhé").success).toBe(
-      false,
-    );
+    expect(anonymousQuestionSchema.safeParse("Chào lab nhé").success).toBe(false);
   });
 
-  it("accepts a question with 1,000 characters", () => {
-    expect(anonymousQuestionSchema.safeParse("x".repeat(1000)).success).toBe(
-      true,
-    );
-  });
-
-  it("rejects a question longer than 1,000 characters", () => {
-    expect(anonymousQuestionSchema.safeParse("x".repeat(1001)).success).toBe(
-      false,
-    );
-  });
-
-  it("submits a valid anonymous question via the Server Action", async () => {
-    const result = await submitAnonymousQuestion({
-      labSlug: "robotics",
-      question: "Em chưa biết lập trình thì nên bắt đầu học từ đâu trước ạ?",
-    });
-
-    expect(result.ok).toBe(true);
-    if (result.ok) {
-      expect(result.labSlug).toBe("robotics");
-      expect(result.referenceCode).toMatch(/^HUST-R-\d{5}$/);
-    }
+  it("accepts 1,000 characters and rejects 1,001", () => {
+    expect(anonymousQuestionSchema.safeParse("x".repeat(1000)).success).toBe(true);
+    expect(anonymousQuestionSchema.safeParse("x".repeat(1001)).success).toBe(false);
   });
 });
 
 describe("lab discovery filters", () => {
-  it("finds robotics labs by category and Vietnamese keywords", () => {
-    expect(filterLabs("cảm biến", "Robot").map((lab) => lab.slug)).toEqual([
-      "robotics",
-    ]);
+  it("finds robotics labs by category and Vietnamese keywords", async () => {
+    expect(filterLabs("cảm biến", "Robot", await getLabSummaries()).map((lab) => lab.slug)).toEqual(
+      ["robotics"],
+    );
   });
 
-  it("returns no labs when filters do not match", () => {
-    expect(filterLabs("robot", "Y sinh")).toEqual([]);
+  it("finds Vietnamese topics without diacritics", async () => {
+    expect(
+      filterLabs("cam bien", "Robot", await getLabSummaries()).some(
+        (lab) => lab.slug === "robotics",
+      ),
+    ).toBe(true);
+  });
+
+  it("returns no labs when filters do not match", async () => {
+    expect(filterLabs("robot", "Y sinh", await getLabSummaries())).toEqual([]);
   });
 });

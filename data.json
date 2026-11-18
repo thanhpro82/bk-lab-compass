@@ -1,239 +1,712 @@
 {
   "site": {
     "name": "labhust",
-    "title": "Khám phá phòng thí nghiệm & hỏi đáp ẩn danh · HUST Lab Finder",
-    "description": "Tìm hiểu định hướng nghiên cứu, nhịp hoạt động thực tế từ tiền bối và gửi câu hỏi ẩn danh tới các phòng thí nghiệm tại Đại học Bách khoa Hà Nội (HUST).",
-    "privacyNote": "Không yêu cầu tài khoản, tên hay email. Chỉ lưu nội dung câu hỏi và phòng lab bạn chọn.",
-    "illustrativeDisclaimer": "Thông tin phòng lab và câu trả lời dưới đây là nội dung minh họa; trạng thái, lịch tuyển và điều kiện cần được từng lab xác nhận."
+    "title": "Khám phá hướng nghiên cứu · HUST Lab Finder",
+    "description": "Bản minh họa giúp sinh viên khám phá các hướng nghiên cứu, đọc hồ sơ mẫu và chuẩn bị câu hỏi trước khi liên hệ nhóm nghiên cứu thực tế.",
+    "privacyNote": "Bản demo không gửi hoặc lưu câu hỏi. Nội dung bản nháp chỉ hiện trong phiên đang mở.",
+    "illustrativeDisclaimer": "24 hồ sơ và câu trả lời trên trang là nội dung minh họa, không phải danh bạ phòng lab chính thức của HUST. Hãy xác minh với đơn vị thực tế trước khi đăng ký."
   },
   "hero": {
-    "title": "Tìm đúng phòng lab. Bắt đầu bằng một câu hỏi.",
-    "description": "Đọc kỹ hướng nghiên cứu, nhịp sinh hoạt thực tế từ anh chị đi trước, rồi gửi câu hỏi ẩn danh tới phòng thí nghiệm bạn quan tâm tại Đại học Bách khoa Hà Nội — không cần để lại tên hay email.",
+    "title": "Tìm đúng hướng nghiên cứu. Bắt đầu bằng câu hỏi.",
+    "description": "Khám phá các hồ sơ lab minh họa theo lĩnh vực, đọc những câu hỏi thường gặp và thử soạn câu hỏi của riêng bạn. Đây là bản demo định hướng, chưa kết nối tới phòng lab thực tế.",
     "primaryCta": {
-      "label": "Khám phá danh bạ lab",
+      "label": "Khám phá hồ sơ mẫu",
       "href": "#danh-ba-lab"
     },
     "secondaryCta": {
-      "label": "Xem quy trình hỏi ẩn danh",
-      "href": "#quy-trinh-tim-hieu"
+      "label": "Cách dùng bản demo",
+      "href": "#quy-trinh"
     },
     "highlights": [
-      "Hồ sơ 5 nhóm nghiên cứu tiêu biểu thuộc các Trường/Khoa tại HUST",
-      "Chia sẻ thực tế từ sinh viên từng bắt đầu từ con số 0",
-      "Hộp thư đặt câu hỏi ẩn danh 100%, dự kiến phản hồi trong 24–48 giờ"
+      "24 hồ sơ mẫu theo lĩnh vực",
+      "Gợi ý câu hỏi để tự chuẩn bị",
+      "Không cần tài khoản"
     ],
-    "slides": [
-      {
-        "id": 1,
-        "image": "/images/lab-students.jpg",
-        "imageMobile": "/images/lab-students.jpg",
-        "alt": "Sinh viên cùng khám phá dự án nghiên cứu trong phòng thí nghiệm đại học"
-      },
-      {
-        "id": 2,
-        "image": "/images/hero-slide-2.webp",
-        "imageMobile": "/images/hero-slide-2-mobile.webp",
-        "alt": "Không gian làm việc kỹ thuật và trao đổi học thuật theo nhóm"
-      },
-      {
-        "id": 3,
-        "image": "/images/hero-slide-3.webp",
-        "imageMobile": "/images/hero-slide-3-mobile.webp",
-        "alt": "Hệ thống phần cứng, cảm biến và dữ liệu nghiên cứu thực nghiệm"
-      }
-    ]
+    "image": "/images/lab-students.jpg",
+    "imageAlt": "Sinh viên tìm hiểu một mô hình robot trong không gian học tập"
   },
   "process": [
     {
       "step": "01",
-      "title": "Tra cứu theo lĩnh vực và từ khóa chuyên môn",
-      "description": "Chọn lĩnh vực bạn tò mò (AI & dữ liệu, Robot, Vật liệu, Năng lượng, Y sinh) hoặc tìm trực tiếp theo chủ đề để thu hẹp danh sách phòng lab phù hợp."
+      "title": "Chọn lĩnh vực",
+      "description": "Lọc theo chủ đề hoặc thử tìm kiếm bằng tên hướng nghiên cứu."
     },
     {
       "step": "02",
-      "title": "Đọc góc nhìn từ tiền bối và điều kiện tham gia",
-      "description": "Xem trước nhịp sinh hoạt hàng tuần, yêu cầu kiến thức nền và câu chuyện thật từ những anh chị từng bắt đầu khi chưa có kinh nghiệm."
+      "title": "Đọc hồ sơ mẫu",
+      "description": "Xem đề tài, kiến thức nền và câu hỏi thường gặp trong một tình huống minh họa."
     },
     {
       "step": "03",
-      "title": "Gửi câu hỏi ẩn danh không cần định danh",
-      "description": "Soạn câu hỏi tự nhiên từ 15 đến 1.000 ký tự hoặc chọn từ gợi ý có sẵn. Hệ thống không thu thập họ tên, email hay mã số sinh viên."
+      "title": "Soạn câu hỏi",
+      "description": "Viết điều bạn thực sự muốn biết; gợi ý chỉ là điểm bắt đầu."
     },
     {
       "step": "04",
-      "title": "Nhận biên nhận xác nhận và chờ phản hồi 24–48 giờ",
-      "description": "Câu hỏi được chuyển tới hộp thư của phòng lab kèm dấu thời gian xác nhận để bạn chủ động theo dõi đợt cập nhật FAQ tiếp theo."
+      "title": "Xem lại bản nháp",
+      "description": "Đọc lại nội dung trước khi tự liên hệ một nhóm nghiên cứu thực tế. Trang này không gửi câu hỏi."
     }
   ],
   "categories": [
     "Tất cả",
     "AI & dữ liệu",
     "Robot",
-    "Vật liệu",
+    "An toàn thông tin",
+    "Hệ thống nhúng & IoT",
     "Năng lượng",
-    "Y sinh"
+    "Vật liệu",
+    "Y sinh",
+    "Bán dẫn & Vi mạch",
+    "Toán tin ứng dụng"
   ],
   "questionSuggestions": [
-    "Em đang học năm nhất và chưa từng tham gia nghiên cứu, em nên chuẩn bị kiến thức gì trước ạ?",
-    "Một tuần làm việc tại lab thường diễn ra như thế nào và cần tối thiểu bao nhiêu buổi?",
-    "Làm sao để biết hướng nghiên cứu hiện tại của lab có phù hợp với định hướng đồ án của em không?"
+    "Nếu mới tìm hiểu lĩnh vực này, em nên bắt đầu đọc hoặc thực hành điều gì?",
+    "Những kiến thức nền nào giúp em hiểu một đề tài trong hướng nghiên cứu này?",
+    "Em có thể xem một ví dụ bài toán nhỏ để hình dung công việc của nhóm không?",
+    "Lịch sinh hoạt và cách hướng dẫn thành viên mới của nhóm hiện nay ra sao?",
+    "Nhóm có yêu cầu cụ thể nào trước khi sinh viên đăng ký tìm hiểu không?",
+    "Em nên liên hệ qua kênh nào để hỏi thông tin tuyển thành viên đã cập nhật?"
   ],
   "generalFaq": [
     {
-      "question": "Tại sao mình có thể đặt câu hỏi mà không cần để lại tên hay email?",
-      "answer": "Nhiều bạn sinh viên năm nhất, năm hai ngại hỏi vì sợ câu hỏi quá cơ bản. Việc bỏ hoàn toàn trường tên và email giúp bạn thoải mái hỏi đúng điều đang băn khoăn trước khi quyết định nộp hồ sơ chính thức."
+      "question": "Các hồ sơ trên trang có phải lab HUST đang tuyển không?",
+      "answer": "Không. Đây là hồ sơ minh họa theo lĩnh vực nghiên cứu để bạn tập tìm hiểu. Tên nhóm, lịch tuyển và điều kiện tham gia cần được xác nhận qua kênh chính thức."
     },
     {
-      "question": "Em chưa học các môn chuyên ngành có nên tìm hiểu phòng lab sớm không?",
-      "answer": "Rất nên. Phần lớn các lab tại HUST đều đánh giá cao sự chủ động và thái độ học hỏi. Bạn có thể bắt đầu bằng việc đọc tài liệu, làm quen công cụ hoặc phụ các bài toán nhỏ dưới sự hướng dẫn của anh chị khóa trên."
+      "question": "Câu hỏi em soạn ở đây có được gửi đi không?",
+      "answer": "Không. Bản demo chỉ giúp bạn viết và xem lại câu hỏi ngay trong trình duyệt. Không có nơi nhận hay cơ sở dữ liệu lưu câu hỏi."
     },
     {
-      "question": "Làm thế nào để nhận được câu trả lời khi gửi câu hỏi ẩn danh?",
-      "answer": "Các câu hỏi phổ biến và thiết thực sẽ được ban điều phối của từng phòng lab tổng hợp, phản hồi trong vòng 24–48 giờ và cập nhật trực tiếp vào mục Góc hỏi nhanh trên hồ sơ của lab đó."
+      "question": "Em nên bắt đầu khi chưa có kinh nghiệm nghiên cứu?",
+      "answer": "Chọn một chủ đề bạn tò mò, đọc kiến thức nền, thử bài tập nhỏ và ghi lại điều chưa hiểu. Sau đó hỏi nhóm nghiên cứu thực tế về cách tham gia."
     },
     {
-      "question": "Thông tin trên cổng HUST Lab Finder được xác thực như thế nào?",
-      "answer": "Hồ sơ hiện tại đang ở giai đoạn minh họa cấu trúc thông tin. Trước khi mở đợt tuyển thành viên chính thức, từng phòng lab sẽ xác nhận lại lịch sinh hoạt, tiêu chí đầu vào và danh sách đề tài."
+      "question": "Có thể tìm lab ngoài ngành đang học không?",
+      "answer": "Nhiều đề tài có tính liên ngành, nhưng điều kiện của từng nhóm khác nhau. Hãy hỏi trực tiếp nhóm mà bạn quan tâm về kiến thức nền và cách đăng ký."
+    },
+    {
+      "question": "Làm sao xác minh thông tin về một lab thật?",
+      "answer": "Ưu tiên trang của trường, viện, khoa hoặc giảng viên phụ trách. Kiểm tra lại người liên hệ, hướng đề tài và thời điểm cập nhật trước khi quyết định."
+    },
+    {
+      "question": "Bản nháp câu hỏi có còn sau khi tải lại trang không?",
+      "answer": "Không. Nội dung chỉ tồn tại trong phiên tương tác hiện tại và sẽ mất khi bạn tải lại hoặc rời trang."
     }
   ],
   "labs": [
     {
       "slug": "robotics",
       "name": "Lab Robot thông minh",
-      "faculty": "Trường Cơ khí · Đại học Bách khoa Hà Nội (HUST)",
+      "faculty": "Hướng nghiên cứu minh họa · Robot",
       "category": "Robot",
-      "summary": "Nghiên cứu cách robot nhận biết, di chuyển và tương tác an toàn trong môi trường thực.",
+      "summary": "Nghiên cứu cách robot nhận biết, di chuyển và tương tác an toàn trong môi trường thực tế.",
       "topics": [
-        "Robot tự hành",
-        "Thị giác máy tính",
-        "Cảm biến"
+        "Robot tự hành (AGV/AMR)",
+        "Thị giác máy tính cho robot",
+        "Cảm biến & Điều khiển",
+        "Hệ điều hành Robot (ROS 2)"
       ],
-      "eligibility": "Chưa cần kinh nghiệm nghiên cứu; tò mò về cơ khí hoặc lập trình là điểm bắt đầu tốt.",
-      "recruitment": "Đang nhận câu hỏi tìm hiểu",
-      "rhythm": "Họp nhóm mỗi tuần · Có anh chị hướng dẫn",
-      "color": "green",
+      "eligibility": "Bạn có thể bắt đầu bằng kiến thức nền về robot tự hành (agv/amr) và một bài tập nhỏ liên quan. Điều kiện của nhóm thật cần được xác nhận riêng.",
+      "recruitment": "Chưa có thông tin tuyển thành viên được xác minh.",
+      "rhythm": "Lịch sinh hoạt phụ thuộc từng nhóm và đề tài thực tế.",
       "initials": "R",
-      "story": "Hồi mới vào lab, mình cũng tưởng ai cũng phải giỏi lập trình sẵn. Thực ra, mình bắt đầu từ việc học cách nối cảm biến và nhờ anh chị xem từng bước.",
+      "story": "Tình huống mẫu: Một sinh viên tìm hiểu robot tự hành (agv/amr), rồi ghi lại câu hỏi về thị giác máy tính cho robot. Đây là gợi ý cách bắt đầu, không phải lời kể của thành viên thật.",
       "faq": [
         {
-          "question": "Chưa biết lập trình có thể tìm hiểu lab không?",
-          "answer": "Có thể. Nhiều bạn bắt đầu từ kiến thức cơ bản, rồi học dần qua bài tập nhỏ cùng anh chị. Quan trọng là sẵn sàng thử và hỏi."
+          "question": "Nên chuẩn bị gì để tìm hiểu Lab Robot thông minh?",
+          "answer": "Hãy đọc khái niệm cơ bản về robot tự hành (agv/amr), thử một bài tập nhỏ và ghi lại điều chưa rõ. Khi liên hệ nhóm thật, hãy hỏi tài liệu nhập môn phù hợp với đề tài hiện tại."
         },
         {
-          "question": "Một tuần thường dành bao nhiêu thời gian cho lab?",
-          "answer": "Lịch tùy giai đoạn nghiên cứu và thỏa thuận trong nhóm. Hãy hỏi thành viên lab để biết lịch hiện tại trước khi quyết định."
+          "question": "Em có cần kinh nghiệm nghiên cứu trước không?",
+          "answer": "Yêu cầu phụ thuộc từng nhóm. Bạn có thể giới thiệu kiến thức đang có, điều muốn học về thị giác máy tính cho robot và hỏi trực tiếp về cách bắt đầu."
         }
       ]
     },
     {
       "slug": "ai-data",
       "name": "Nhóm AI & Khoa học dữ liệu",
-      "faculty": "Trường Công nghệ thông tin và Truyền thông · HUST",
+      "faculty": "Hướng nghiên cứu minh họa · AI & dữ liệu",
       "category": "AI & dữ liệu",
-      "summary": "Từ những câu hỏi thực tế đến mô hình học máy, dữ liệu và trí tuệ nhân tạo có trách nhiệm.",
+      "summary": "Từ những bài toán thực tế đến mô hình học máy, dữ liệu lớn và trí tuệ nhân tạo có trách nhiệm.",
       "topics": [
-        "Học máy",
-        "Xử lý ngôn ngữ",
-        "Phân tích dữ liệu"
+        "Học máy & Học sâu",
+        "Xử lý ngôn ngữ tự nhiên (NLP)",
+        "Mô hình ngôn ngữ lớn (LLM)",
+        "Phân tích dữ liệu lớn"
       ],
-      "eligibility": "Nền tảng toán và lập trình cơ bản hữu ích; có thể trao đổi lộ trình nếu bạn mới bắt đầu.",
-      "recruitment": "Liên hệ để hỏi lịch tuyển",
-      "rhythm": "Có buổi trao đổi tiến độ định kỳ",
-      "color": "blue",
+      "eligibility": "Bạn có thể bắt đầu bằng kiến thức nền về học máy & học sâu và một bài tập nhỏ liên quan. Điều kiện của nhóm thật cần được xác nhận riêng.",
+      "recruitment": "Chưa có thông tin tuyển thành viên được xác minh.",
+      "rhythm": "Lịch sinh hoạt phụ thuộc từng nhóm và đề tài thực tế.",
       "initials": "AI",
-      "story": "Ban đầu mình chưa phân biệt rõ AI với học máy. Một dự án dữ liệu nhỏ giúp mình hiểu hơn nhiều so với đọc danh sách thuật ngữ.",
+      "story": "Tình huống mẫu: Một sinh viên tìm hiểu học máy & học sâu, rồi ghi lại câu hỏi về xử lý ngôn ngữ tự nhiên (nlp). Đây là gợi ý cách bắt đầu, không phải lời kể của thành viên thật.",
       "faq": [
         {
-          "question": "Cần học sâu về AI trước khi hỏi lab không?",
-          "answer": "Không cần phải biết hết mọi thứ trước khi đặt câu hỏi. Bạn có thể chia sẻ chủ đề mình quan tâm và hỏi về kiến thức nền cần chuẩn bị."
+          "question": "Nên chuẩn bị gì để tìm hiểu Nhóm AI & Khoa học dữ liệu?",
+          "answer": "Hãy đọc khái niệm cơ bản về học máy & học sâu, thử một bài tập nhỏ và ghi lại điều chưa rõ. Khi liên hệ nhóm thật, hãy hỏi tài liệu nhập môn phù hợp với đề tài hiện tại."
         },
         {
-          "question": "Có thể xem ví dụ công việc trước khi tham gia không?",
-          "answer": "Bạn có thể hỏi về một dự án hoặc nhiệm vụ thực tế. Thành viên lab sẽ chia sẻ những thông tin phù hợp với hoạt động hiện tại."
+          "question": "Em có cần kinh nghiệm nghiên cứu trước không?",
+          "answer": "Yêu cầu phụ thuộc từng nhóm. Bạn có thể giới thiệu kiến thức đang có, điều muốn học về xử lý ngôn ngữ tự nhiên (nlp) và hỏi trực tiếp về cách bắt đầu."
         }
       ]
     },
     {
-      "slug": "materials",
-      "name": "Lab Vật liệu tiên tiến",
-      "faculty": "Trường Hóa và Khoa học sự sống · HUST",
-      "category": "Vật liệu",
-      "summary": "Tìm hiểu mối liên hệ giữa cấu trúc vật liệu, tính chất và ứng dụng trong đời sống.",
+      "slug": "computer-vision",
+      "name": "Lab Thị giác máy tính & Hệ thống thông minh",
+      "faculty": "Hướng nghiên cứu minh họa · AI & dữ liệu",
+      "category": "AI & dữ liệu",
+      "summary": "Nghiên cứu các thuật toán trích xuất, phân tích và diễn giải thông tin từ hình ảnh và video kỹ thuật số.",
       "topics": [
-        "Vật liệu nano",
-        "Màng mỏng",
-        "Phân tích vật liệu"
+        "Phát hiện vật thể theo thời gian thực",
+        "Nhận diện khuôn mặt & Sinh trắc học",
+        "Phân đoạn ảnh y tế",
+        "Edge AI trên thiết bị nhúng"
       ],
-      "eligibility": "Sinh viên quan tâm đến hóa học, vật lý hoặc kỹ thuật vật liệu đều có thể tìm hiểu.",
-      "recruitment": "Thông tin tuyển cần xác nhận",
-      "rhythm": "Hoạt động kết hợp trong phòng thí nghiệm",
-      "color": "rose",
-      "initials": "VL",
-      "story": "Mình từng ngại vì nghĩ phòng thí nghiệm chỉ dành cho người đã biết dùng thiết bị. Mình được hướng dẫn an toàn và bắt đầu với những việc rất cơ bản.",
+      "eligibility": "Bạn có thể bắt đầu bằng kiến thức nền về phát hiện vật thể theo thời gian thực và một bài tập nhỏ liên quan. Điều kiện của nhóm thật cần được xác nhận riêng.",
+      "recruitment": "Chưa có thông tin tuyển thành viên được xác minh.",
+      "rhythm": "Lịch sinh hoạt phụ thuộc từng nhóm và đề tài thực tế.",
+      "initials": "CV",
+      "story": "Tình huống mẫu: Một sinh viên tìm hiểu phát hiện vật thể theo thời gian thực, rồi ghi lại câu hỏi về nhận diện khuôn mặt & sinh trắc học. Đây là gợi ý cách bắt đầu, không phải lời kể của thành viên thật.",
       "faq": [
         {
-          "question": "Người mới có được hướng dẫn khi làm thí nghiệm không?",
-          "answer": "Hãy hỏi lab về quy trình hướng dẫn và an toàn trước khi tham gia. Các công việc trong phòng thí nghiệm thường cần được hướng dẫn phù hợp."
+          "question": "Nên chuẩn bị gì để tìm hiểu Lab Thị giác máy tính & Hệ thống thông minh?",
+          "answer": "Hãy đọc khái niệm cơ bản về phát hiện vật thể theo thời gian thực, thử một bài tập nhỏ và ghi lại điều chưa rõ. Khi liên hệ nhóm thật, hãy hỏi tài liệu nhập môn phù hợp với đề tài hiện tại."
         },
         {
-          "question": "Có thể tìm hiểu hướng nghiên cứu mà chưa đăng ký không?",
-          "answer": "Có thể gửi câu hỏi để hiểu thêm về chủ đề, nhịp hoạt động và điều kiện hiện tại trước khi cân nhắc."
+          "question": "Em có cần kinh nghiệm nghiên cứu trước không?",
+          "answer": "Yêu cầu phụ thuộc từng nhóm. Bạn có thể giới thiệu kiến thức đang có, điều muốn học về nhận diện khuôn mặt & sinh trắc học và hỏi trực tiếp về cách bắt đầu."
+        }
+      ]
+    },
+    {
+      "slug": "cyber-security",
+      "name": "Lab An toàn thông tin & Mạng máy tính",
+      "faculty": "Hướng nghiên cứu minh họa · An toàn thông tin",
+      "category": "An toàn thông tin",
+      "summary": "Nghiên cứu an ninh mạng, bảo vệ hệ thống hạ tầng trọng yếu, dịch ngược mã độc và mật mã học ứng dụng.",
+      "topics": [
+        "An toàn mạng & Web Security",
+        "Phân tích mã độc (Malware Analysis)",
+        "Khai thác lỗ hổng (Pwn/Reverse)",
+        "Mật mã học & Blockchain"
+      ],
+      "eligibility": "Bạn có thể bắt đầu bằng kiến thức nền về an toàn mạng & web security và một bài tập nhỏ liên quan. Điều kiện của nhóm thật cần được xác nhận riêng.",
+      "recruitment": "Chưa có thông tin tuyển thành viên được xác minh.",
+      "rhythm": "Lịch sinh hoạt phụ thuộc từng nhóm và đề tài thực tế.",
+      "initials": "AT",
+      "story": "Tình huống mẫu: Một sinh viên tìm hiểu an toàn mạng & web security, rồi ghi lại câu hỏi về phân tích mã độc (malware analysis). Đây là gợi ý cách bắt đầu, không phải lời kể của thành viên thật.",
+      "faq": [
+        {
+          "question": "Nên chuẩn bị gì để tìm hiểu Lab An toàn thông tin & Mạng máy tính?",
+          "answer": "Hãy đọc khái niệm cơ bản về an toàn mạng & web security, thử một bài tập nhỏ và ghi lại điều chưa rõ. Khi liên hệ nhóm thật, hãy hỏi tài liệu nhập môn phù hợp với đề tài hiện tại."
+        },
+        {
+          "question": "Em có cần kinh nghiệm nghiên cứu trước không?",
+          "answer": "Yêu cầu phụ thuộc từng nhóm. Bạn có thể giới thiệu kiến thức đang có, điều muốn học về phân tích mã độc (malware analysis) và hỏi trực tiếp về cách bắt đầu."
+        }
+      ]
+    },
+    {
+      "slug": "iot-embedded",
+      "name": "Lab Hệ thống nhúng & IoT thông minh",
+      "faculty": "Hướng nghiên cứu minh họa · Hệ thống nhúng & IoT",
+      "category": "Hệ thống nhúng & IoT",
+      "summary": "Giao thoa giữa phần cứng vi điều khiển, thiết kế mạch điện tử và các giao thức truyền thông vạn vật kết nối.",
+      "topics": [
+        "Vi điều khiển ARM Cortex & ESP32",
+        "Mạng cảm biến không dây (LoRa/Zigbee)",
+        "Thiết kế mạch in PCB đa lớp",
+        "Hệ điều hành thời gian thực (FreeRTOS)"
+      ],
+      "eligibility": "Bạn có thể bắt đầu bằng kiến thức nền về vi điều khiển arm cortex & esp32 và một bài tập nhỏ liên quan. Điều kiện của nhóm thật cần được xác nhận riêng.",
+      "recruitment": "Chưa có thông tin tuyển thành viên được xác minh.",
+      "rhythm": "Lịch sinh hoạt phụ thuộc từng nhóm và đề tài thực tế.",
+      "initials": "IoT",
+      "story": "Tình huống mẫu: Một sinh viên tìm hiểu vi điều khiển arm cortex & esp32, rồi ghi lại câu hỏi về mạng cảm biến không dây (lora/zigbee). Đây là gợi ý cách bắt đầu, không phải lời kể của thành viên thật.",
+      "faq": [
+        {
+          "question": "Nên chuẩn bị gì để tìm hiểu Lab Hệ thống nhúng & IoT thông minh?",
+          "answer": "Hãy đọc khái niệm cơ bản về vi điều khiển arm cortex & esp32, thử một bài tập nhỏ và ghi lại điều chưa rõ. Khi liên hệ nhóm thật, hãy hỏi tài liệu nhập môn phù hợp với đề tài hiện tại."
+        },
+        {
+          "question": "Em có cần kinh nghiệm nghiên cứu trước không?",
+          "answer": "Yêu cầu phụ thuộc từng nhóm. Bạn có thể giới thiệu kiến thức đang có, điều muốn học về mạng cảm biến không dây (lora/zigbee) và hỏi trực tiếp về cách bắt đầu."
         }
       ]
     },
     {
       "slug": "energy",
-      "name": "Nhóm Năng lượng bền vững",
-      "faculty": "Trường Điện – Điện tử · HUST",
+      "name": "Nhóm Năng lượng bền vững & Lưới điện",
+      "faculty": "Hướng nghiên cứu minh họa · Năng lượng",
       "category": "Năng lượng",
-      "summary": "Khám phá các giải pháp lưu trữ và sử dụng năng lượng hiệu quả hơn.",
+      "summary": "Khám phá các giải pháp tích trữ năng lượng hiệu quả cao, hệ thống BMS và tích hợp năng lượng tái tạo vào lưới điện.",
       "topics": [
-        "Pin và lưu trữ",
-        "Điện tử công suất",
-        "Năng lượng tái tạo"
+        "Pin Lithium & Hệ thống quản lý pin (BMS)",
+        "Điện tử công suất hiệu suất cao",
+        "Năng lượng tái tạo (Điện gió & Mặt trời)",
+        "Lưới điện thông minh (Smart Grid)"
       ],
-      "eligibility": "Các câu hỏi từ người mới đều được chào đón; nền tảng điện, điện tử là một lợi thế.",
-      "recruitment": "Đang nhận câu hỏi tìm hiểu",
-      "rhythm": "Thảo luận chuyên môn theo dự án",
-      "color": "gold",
+      "eligibility": "Bạn có thể bắt đầu bằng kiến thức nền về pin lithium & hệ thống quản lý pin (bms) và một bài tập nhỏ liên quan. Điều kiện của nhóm thật cần được xác nhận riêng.",
+      "recruitment": "Chưa có thông tin tuyển thành viên được xác minh.",
+      "rhythm": "Lịch sinh hoạt phụ thuộc từng nhóm và đề tài thực tế.",
       "initials": "NL",
-      "story": "Lúc đầu mình chỉ tò mò về xe điện. Từ câu hỏi đơn giản ấy, mình khám phá thêm về pin, cách đo đạc và những bài toán phía sau.",
+      "story": "Tình huống mẫu: Một sinh viên tìm hiểu pin lithium & hệ thống quản lý pin (bms), rồi ghi lại câu hỏi về điện tử công suất hiệu suất cao. Đây là gợi ý cách bắt đầu, không phải lời kể của thành viên thật.",
       "faq": [
         {
-          "question": "Quan tâm đến năng lượng nhưng khác ngành có được hỏi không?",
-          "answer": "Được. Bạn có thể mô tả điều đang tò mò và hỏi lab về kiến thức nền hay hướng dự án phù hợp."
+          "question": "Nên chuẩn bị gì để tìm hiểu Nhóm Năng lượng bền vững & Lưới điện?",
+          "answer": "Hãy đọc khái niệm cơ bản về pin lithium & hệ thống quản lý pin (bms), thử một bài tập nhỏ và ghi lại điều chưa rõ. Khi liên hệ nhóm thật, hãy hỏi tài liệu nhập môn phù hợp với đề tài hiện tại."
         },
         {
-          "question": "Làm nghiên cứu có chủ yếu là học lý thuyết?",
-          "answer": "Điều này phụ thuộc đề tài; bạn nên hỏi về các nhiệm vụ thực tế, chẳng hạn mô phỏng, đo lường hoặc đọc tài liệu."
+          "question": "Em có cần kinh nghiệm nghiên cứu trước không?",
+          "answer": "Yêu cầu phụ thuộc từng nhóm. Bạn có thể giới thiệu kiến thức đang có, điều muốn học về điện tử công suất hiệu suất cao và hỏi trực tiếp về cách bắt đầu."
         }
       ]
     },
     {
       "slug": "biomedical",
-      "name": "Lab Kỹ thuật y sinh",
-      "faculty": "Trường Điện – Điện tử · HUST",
+      "name": "Lab Kỹ thuật y sinh & Thiết bị y tế",
+      "faculty": "Hướng nghiên cứu minh họa · Y sinh",
       "category": "Y sinh",
-      "summary": "Giao thoa giữa kỹ thuật, thiết bị và những bài toán chăm sóc sức khỏe.",
+      "summary": "Giao thoa giữa kỹ thuật điện tử, công nghệ cảm biến và các bài toán chăm sóc sức khỏe cộng đồng.",
       "topics": [
-        "Xử lý tín hiệu",
-        "Thiết bị y tế",
-        "Ảnh y sinh"
+        "Xử lý tín hiệu điện tim & điện não (ECG/EEG)",
+        "Thiết bị đeo theo dõi sức khỏe (Wearables)",
+        "Xử lý hình ảnh y sinh (X-ray, MRI, Siêu âm)",
+        "AI hỗ trợ chẩn đoán lâm sàng"
       ],
-      "eligibility": "Phù hợp với người quan tâm đến kỹ thuật và ứng dụng trong chăm sóc sức khỏe.",
-      "recruitment": "Liên hệ để hỏi lịch tuyển",
-      "rhythm": "Hoạt động theo đề tài và nhóm chuyên môn",
-      "color": "red",
+      "eligibility": "Bạn có thể bắt đầu bằng kiến thức nền về xử lý tín hiệu điện tim & điện não (ecg/eeg) và một bài tập nhỏ liên quan. Điều kiện của nhóm thật cần được xác nhận riêng.",
+      "recruitment": "Chưa có thông tin tuyển thành viên được xác minh.",
+      "rhythm": "Lịch sinh hoạt phụ thuộc từng nhóm và đề tài thực tế.",
       "initials": "YS",
-      "story": "Mình không biết một thiết bị y tế được thiết kế như thế nào. Nhờ hỏi anh chị, mình hiểu được những mảnh ghép kỹ thuật phía sau một vấn đề quen thuộc.",
+      "story": "Tình huống mẫu: Một sinh viên tìm hiểu xử lý tín hiệu điện tim & điện não (ecg/eeg), rồi ghi lại câu hỏi về thiết bị đeo theo dõi sức khỏe (wearables). Đây là gợi ý cách bắt đầu, không phải lời kể của thành viên thật.",
       "faq": [
         {
-          "question": "Sinh viên kỹ thuật có thể đóng góp gì cho nghiên cứu y sinh?",
-          "answer": "Có nhiều hướng kỹ thuật khác nhau. Hãy hỏi về kỹ năng cần thiết cho từng đề tài và cách sinh viên mới có thể chuẩn bị."
+          "question": "Nên chuẩn bị gì để tìm hiểu Lab Kỹ thuật y sinh & Thiết bị y tế?",
+          "answer": "Hãy đọc khái niệm cơ bản về xử lý tín hiệu điện tim & điện não (ecg/eeg), thử một bài tập nhỏ và ghi lại điều chưa rõ. Khi liên hệ nhóm thật, hãy hỏi tài liệu nhập môn phù hợp với đề tài hiện tại."
         },
         {
-          "question": "Nếu chưa có ý tưởng đề tài thì bắt đầu thế nào?",
-          "answer": "Bạn có thể bắt đầu bằng việc kể điều mình quan tâm và hỏi lab về các vấn đề nhóm đang nghiên cứu."
+          "question": "Em có cần kinh nghiệm nghiên cứu trước không?",
+          "answer": "Yêu cầu phụ thuộc từng nhóm. Bạn có thể giới thiệu kiến thức đang có, điều muốn học về thiết bị đeo theo dõi sức khỏe (wearables) và hỏi trực tiếp về cách bắt đầu."
+        }
+      ]
+    },
+    {
+      "slug": "materials",
+      "name": "Lab Vật liệu tiên tiến & Nano",
+      "faculty": "Hướng nghiên cứu minh họa · Vật liệu",
+      "category": "Vật liệu",
+      "summary": "Tìm hiểu mối liên hệ mật thiết giữa cấu trúc vi mô, tính chất lý hóa và ứng dụng của vật liệu thế hệ mới.",
+      "topics": [
+        "Vật liệu nano bán dẫn",
+        "Màng mỏng quang điện",
+        "Vật liệu composite hấp thụ sóng",
+        "Phân tích cấu trúc (XRD, SEM, TEM)"
+      ],
+      "eligibility": "Bạn có thể bắt đầu bằng kiến thức nền về vật liệu nano bán dẫn và một bài tập nhỏ liên quan. Điều kiện của nhóm thật cần được xác nhận riêng.",
+      "recruitment": "Chưa có thông tin tuyển thành viên được xác minh.",
+      "rhythm": "Lịch sinh hoạt phụ thuộc từng nhóm và đề tài thực tế.",
+      "initials": "VL",
+      "story": "Tình huống mẫu: Một sinh viên tìm hiểu vật liệu nano bán dẫn, rồi ghi lại câu hỏi về màng mỏng quang điện. Đây là gợi ý cách bắt đầu, không phải lời kể của thành viên thật.",
+      "faq": [
+        {
+          "question": "Nên chuẩn bị gì để tìm hiểu Lab Vật liệu tiên tiến & Nano?",
+          "answer": "Hãy đọc khái niệm cơ bản về vật liệu nano bán dẫn, thử một bài tập nhỏ và ghi lại điều chưa rõ. Khi liên hệ nhóm thật, hãy hỏi tài liệu nhập môn phù hợp với đề tài hiện tại."
+        },
+        {
+          "question": "Em có cần kinh nghiệm nghiên cứu trước không?",
+          "answer": "Yêu cầu phụ thuộc từng nhóm. Bạn có thể giới thiệu kiến thức đang có, điều muốn học về màng mỏng quang điện và hỏi trực tiếp về cách bắt đầu."
+        }
+      ]
+    },
+    {
+      "slug": "bio-tech",
+      "name": "Lab Công nghệ sinh học ứng dụng",
+      "faculty": "Hướng nghiên cứu minh họa · Y sinh",
+      "category": "Y sinh",
+      "summary": "Nghiên cứu công nghệ lên men vi sinh, protein tái tổ hợp và các giải pháp sinh học bảo vệ môi trường.",
+      "topics": [
+        "Công nghệ lên men vi sinh",
+        "Vật liệu sinh học tự phân hủy",
+        "Enzyme tái tổ hợp",
+        "Xử lý ô nhiễm sinh học (Bioremediation)"
+      ],
+      "eligibility": "Bạn có thể bắt đầu bằng kiến thức nền về công nghệ lên men vi sinh và một bài tập nhỏ liên quan. Điều kiện của nhóm thật cần được xác nhận riêng.",
+      "recruitment": "Chưa có thông tin tuyển thành viên được xác minh.",
+      "rhythm": "Lịch sinh hoạt phụ thuộc từng nhóm và đề tài thực tế.",
+      "initials": "BIO",
+      "story": "Tình huống mẫu: Một sinh viên tìm hiểu công nghệ lên men vi sinh, rồi ghi lại câu hỏi về vật liệu sinh học tự phân hủy. Đây là gợi ý cách bắt đầu, không phải lời kể của thành viên thật.",
+      "faq": [
+        {
+          "question": "Nên chuẩn bị gì để tìm hiểu Lab Công nghệ sinh học ứng dụng?",
+          "answer": "Hãy đọc khái niệm cơ bản về công nghệ lên men vi sinh, thử một bài tập nhỏ và ghi lại điều chưa rõ. Khi liên hệ nhóm thật, hãy hỏi tài liệu nhập môn phù hợp với đề tài hiện tại."
+        },
+        {
+          "question": "Em có cần kinh nghiệm nghiên cứu trước không?",
+          "answer": "Yêu cầu phụ thuộc từng nhóm. Bạn có thể giới thiệu kiến thức đang có, điều muốn học về vật liệu sinh học tự phân hủy và hỏi trực tiếp về cách bắt đầu."
+        }
+      ]
+    },
+    {
+      "slug": "mechatronics-automation",
+      "name": "Lab Cơ điện tử & Tự động hóa",
+      "faculty": "Hướng nghiên cứu minh họa · Robot",
+      "category": "Robot",
+      "summary": "Tích hợp cơ khí chính xác, điều khiển lập trình PLC, hệ thống giám sát SCADA và mô hình nhà máy số.",
+      "topics": [
+        "Cánh tay robot công nghiệp (Manipulators)",
+        "Điều khiển lập trình PLC & SCADA",
+        "Bản sao số (Digital Twin) trong sản xuất",
+        "Hệ thống thị giác máy kiểm tra lỗi sản phẩm"
+      ],
+      "eligibility": "Bạn có thể bắt đầu bằng kiến thức nền về cánh tay robot công nghiệp (manipulators) và một bài tập nhỏ liên quan. Điều kiện của nhóm thật cần được xác nhận riêng.",
+      "recruitment": "Chưa có thông tin tuyển thành viên được xác minh.",
+      "rhythm": "Lịch sinh hoạt phụ thuộc từng nhóm và đề tài thực tế.",
+      "initials": "CĐT",
+      "story": "Tình huống mẫu: Một sinh viên tìm hiểu cánh tay robot công nghiệp (manipulators), rồi ghi lại câu hỏi về điều khiển lập trình plc & scada. Đây là gợi ý cách bắt đầu, không phải lời kể của thành viên thật.",
+      "faq": [
+        {
+          "question": "Nên chuẩn bị gì để tìm hiểu Lab Cơ điện tử & Tự động hóa?",
+          "answer": "Hãy đọc khái niệm cơ bản về cánh tay robot công nghiệp (manipulators), thử một bài tập nhỏ và ghi lại điều chưa rõ. Khi liên hệ nhóm thật, hãy hỏi tài liệu nhập môn phù hợp với đề tài hiện tại."
+        },
+        {
+          "question": "Em có cần kinh nghiệm nghiên cứu trước không?",
+          "answer": "Yêu cầu phụ thuộc từng nhóm. Bạn có thể giới thiệu kiến thức đang có, điều muốn học về điều khiển lập trình plc & scada và hỏi trực tiếp về cách bắt đầu."
+        }
+      ]
+    },
+    {
+      "slug": "semiconductor",
+      "name": "Lab Vật lý bán dẫn & Quang điện tử",
+      "faculty": "Hướng nghiên cứu minh họa · Bán dẫn & Vi mạch",
+      "category": "Bán dẫn & Vi mạch",
+      "summary": "Nghiên cứu tính chất vật lý của linh kiện bán dẫn tiên tiến, cảm biến quang phổ và công nghệ vi chế tạo linh kiện.",
+      "topics": [
+        "Vật liệu bán dẫn vùng cấm rộng (GaN/SiC)",
+        "Thiết kế linh kiện vi mạch bán dẫn",
+        "Cảm biến quang học & Quang điện tử",
+        "Công nghệ vi chế tạo phòng sạch (Microfabrication)"
+      ],
+      "eligibility": "Bạn có thể bắt đầu bằng kiến thức nền về vật liệu bán dẫn vùng cấm rộng (gan/sic) và một bài tập nhỏ liên quan. Điều kiện của nhóm thật cần được xác nhận riêng.",
+      "recruitment": "Chưa có thông tin tuyển thành viên được xác minh.",
+      "rhythm": "Lịch sinh hoạt phụ thuộc từng nhóm và đề tài thực tế.",
+      "initials": "BD",
+      "story": "Tình huống mẫu: Một sinh viên tìm hiểu vật liệu bán dẫn vùng cấm rộng (gan/sic), rồi ghi lại câu hỏi về thiết kế linh kiện vi mạch bán dẫn. Đây là gợi ý cách bắt đầu, không phải lời kể của thành viên thật.",
+      "faq": [
+        {
+          "question": "Nên chuẩn bị gì để tìm hiểu Lab Vật lý bán dẫn & Quang điện tử?",
+          "answer": "Hãy đọc khái niệm cơ bản về vật liệu bán dẫn vùng cấm rộng (gan/sic), thử một bài tập nhỏ và ghi lại điều chưa rõ. Khi liên hệ nhóm thật, hãy hỏi tài liệu nhập môn phù hợp với đề tài hiện tại."
+        },
+        {
+          "question": "Em có cần kinh nghiệm nghiên cứu trước không?",
+          "answer": "Yêu cầu phụ thuộc từng nhóm. Bạn có thể giới thiệu kiến thức đang có, điều muốn học về thiết kế linh kiện vi mạch bán dẫn và hỏi trực tiếp về cách bắt đầu."
+        }
+      ]
+    },
+    {
+      "slug": "applied-math",
+      "name": "Nhóm Toán tin ứng dụng & Tính toán khoa học",
+      "faculty": "Hướng nghiên cứu minh họa · Toán tin ứng dụng",
+      "category": "Toán tin ứng dụng",
+      "summary": "Mô hình hóa toán học, tối ưu hóa các bài toán quy mô lớn và ứng dụng thuật toán trong tài chính định lượng.",
+      "topics": [
+        "Tối ưu hóa toán học (Optimization)",
+        "Toán tài chính & Định lượng rủi ro (Quant)",
+        "Mô phỏng tính toán động lực học",
+        "Thuật toán đồ thị & Mạng xã hội lớn"
+      ],
+      "eligibility": "Bạn có thể bắt đầu bằng kiến thức nền về tối ưu hóa toán học (optimization) và một bài tập nhỏ liên quan. Điều kiện của nhóm thật cần được xác nhận riêng.",
+      "recruitment": "Chưa có thông tin tuyển thành viên được xác minh.",
+      "rhythm": "Lịch sinh hoạt phụ thuộc từng nhóm và đề tài thực tế.",
+      "initials": "TT",
+      "story": "Tình huống mẫu: Một sinh viên tìm hiểu tối ưu hóa toán học (optimization), rồi ghi lại câu hỏi về toán tài chính & định lượng rủi ro (quant). Đây là gợi ý cách bắt đầu, không phải lời kể của thành viên thật.",
+      "faq": [
+        {
+          "question": "Nên chuẩn bị gì để tìm hiểu Nhóm Toán tin ứng dụng & Tính toán khoa học?",
+          "answer": "Hãy đọc khái niệm cơ bản về tối ưu hóa toán học (optimization), thử một bài tập nhỏ và ghi lại điều chưa rõ. Khi liên hệ nhóm thật, hãy hỏi tài liệu nhập môn phù hợp với đề tài hiện tại."
+        },
+        {
+          "question": "Em có cần kinh nghiệm nghiên cứu trước không?",
+          "answer": "Yêu cầu phụ thuộc từng nhóm. Bạn có thể giới thiệu kiến thức đang có, điều muốn học về toán tài chính & định lượng rủi ro (quant) và hỏi trực tiếp về cách bắt đầu."
+        }
+      ]
+    },
+    {
+      "slug": "human-robot-interaction",
+      "name": "Nhóm Tương tác người và robot",
+      "faculty": "Hướng nghiên cứu minh họa · Robot",
+      "category": "Robot",
+      "summary": "Tìm hiểu cách robot giải thích hành động và phối hợp an toàn với con người trong không gian làm việc chung.",
+      "topics": ["Tương tác người–robot", "Thiết kế hành vi", "Đánh giá trải nghiệm"],
+      "eligibility": "Bạn có thể bắt đầu bằng kiến thức nền về tương tác người–robot và một bài tập nhỏ liên quan. Điều kiện của nhóm thật cần được xác nhận riêng.",
+      "recruitment": "Chưa có thông tin tuyển thành viên được xác minh.",
+      "rhythm": "Lịch sinh hoạt phụ thuộc từng nhóm và đề tài thực tế.",
+      "initials": "NR",
+      "story": "Tình huống mẫu: Một sinh viên tìm hiểu tương tác người–robot, rồi ghi lại câu hỏi về thiết kế hành vi. Đây là gợi ý cách bắt đầu, không phải lời kể của thành viên thật.",
+      "faq": [
+        {
+          "question": "Nên chuẩn bị gì để tìm hiểu Nhóm Tương tác người và robot?",
+          "answer": "Hãy đọc khái niệm cơ bản về tương tác người–robot, thử một bài tập nhỏ và ghi lại điều chưa rõ. Khi liên hệ nhóm thật, hãy hỏi tài liệu nhập môn phù hợp với đề tài hiện tại."
+        },
+        {
+          "question": "Em có cần kinh nghiệm nghiên cứu trước không?",
+          "answer": "Yêu cầu phụ thuộc từng nhóm. Bạn có thể giới thiệu kiến thức đang có, điều muốn học về thiết kế hành vi và hỏi trực tiếp về cách bắt đầu."
+        }
+      ]
+    },
+    {
+      "slug": "privacy-engineering",
+      "name": "Nhóm Kỹ thuật bảo vệ dữ liệu",
+      "faculty": "Hướng nghiên cứu minh họa · An toàn thông tin",
+      "category": "An toàn thông tin",
+      "summary": "Khám phá nguyên tắc thiết kế hệ thống giảm dữ liệu thu thập và bảo vệ quyền riêng tư từ đầu.",
+      "topics": ["Quyền riêng tư", "Mô hình đe dọa", "Ẩn danh dữ liệu"],
+      "eligibility": "Bạn có thể bắt đầu bằng kiến thức nền về quyền riêng tư và một bài tập nhỏ liên quan. Điều kiện của nhóm thật cần được xác nhận riêng.",
+      "recruitment": "Chưa có thông tin tuyển thành viên được xác minh.",
+      "rhythm": "Lịch sinh hoạt phụ thuộc từng nhóm và đề tài thực tế.",
+      "initials": "DL",
+      "story": "Tình huống mẫu: Một sinh viên tìm hiểu quyền riêng tư, rồi ghi lại câu hỏi về mô hình đe dọa. Đây là gợi ý cách bắt đầu, không phải lời kể của thành viên thật.",
+      "faq": [
+        {
+          "question": "Nên chuẩn bị gì để tìm hiểu Nhóm Kỹ thuật bảo vệ dữ liệu?",
+          "answer": "Hãy đọc khái niệm cơ bản về quyền riêng tư, thử một bài tập nhỏ và ghi lại điều chưa rõ. Khi liên hệ nhóm thật, hãy hỏi tài liệu nhập môn phù hợp với đề tài hiện tại."
+        },
+        {
+          "question": "Em có cần kinh nghiệm nghiên cứu trước không?",
+          "answer": "Yêu cầu phụ thuộc từng nhóm. Bạn có thể giới thiệu kiến thức đang có, điều muốn học về mô hình đe dọa và hỏi trực tiếp về cách bắt đầu."
+        }
+      ]
+    },
+    {
+      "slug": "secure-systems",
+      "name": "Nhóm Hệ thống an toàn",
+      "faculty": "Hướng nghiên cứu minh họa · An toàn thông tin",
+      "category": "An toàn thông tin",
+      "summary": "Tìm hiểu cách kiểm tra lỗ hổng, phân quyền và giám sát an toàn trong một hệ thống thử nghiệm.",
+      "topics": ["Bảo mật hệ thống", "Kiểm thử an toàn", "Phân quyền"],
+      "eligibility": "Bạn có thể bắt đầu bằng kiến thức nền về bảo mật hệ thống và một bài tập nhỏ liên quan. Điều kiện của nhóm thật cần được xác nhận riêng.",
+      "recruitment": "Chưa có thông tin tuyển thành viên được xác minh.",
+      "rhythm": "Lịch sinh hoạt phụ thuộc từng nhóm và đề tài thực tế.",
+      "initials": "AT",
+      "story": "Tình huống mẫu: Một sinh viên tìm hiểu bảo mật hệ thống, rồi ghi lại câu hỏi về kiểm thử an toàn. Đây là gợi ý cách bắt đầu, không phải lời kể của thành viên thật.",
+      "faq": [
+        {
+          "question": "Nên chuẩn bị gì để tìm hiểu Nhóm Hệ thống an toàn?",
+          "answer": "Hãy đọc khái niệm cơ bản về bảo mật hệ thống, thử một bài tập nhỏ và ghi lại điều chưa rõ. Khi liên hệ nhóm thật, hãy hỏi tài liệu nhập môn phù hợp với đề tài hiện tại."
+        },
+        {
+          "question": "Em có cần kinh nghiệm nghiên cứu trước không?",
+          "answer": "Yêu cầu phụ thuộc từng nhóm. Bạn có thể giới thiệu kiến thức đang có, điều muốn học về kiểm thử an toàn và hỏi trực tiếp về cách bắt đầu."
+        }
+      ]
+    },
+    {
+      "slug": "edge-sensing",
+      "name": "Nhóm Cảm biến biên",
+      "faculty": "Hướng nghiên cứu minh họa · Hệ thống nhúng & IoT",
+      "category": "Hệ thống nhúng & IoT",
+      "summary": "Khám phá cách cảm biến thu thập, xử lý và truyền dữ liệu ngay trên thiết bị công suất thấp.",
+      "topics": ["Cảm biến", "Edge computing", "Thiết bị công suất thấp"],
+      "eligibility": "Bạn có thể bắt đầu bằng kiến thức nền về cảm biến và một bài tập nhỏ liên quan. Điều kiện của nhóm thật cần được xác nhận riêng.",
+      "recruitment": "Chưa có thông tin tuyển thành viên được xác minh.",
+      "rhythm": "Lịch sinh hoạt phụ thuộc từng nhóm và đề tài thực tế.",
+      "initials": "CB",
+      "story": "Tình huống mẫu: Một sinh viên tìm hiểu cảm biến, rồi ghi lại câu hỏi về edge computing. Đây là gợi ý cách bắt đầu, không phải lời kể của thành viên thật.",
+      "faq": [
+        {
+          "question": "Nên chuẩn bị gì để tìm hiểu Nhóm Cảm biến biên?",
+          "answer": "Hãy đọc khái niệm cơ bản về cảm biến, thử một bài tập nhỏ và ghi lại điều chưa rõ. Khi liên hệ nhóm thật, hãy hỏi tài liệu nhập môn phù hợp với đề tài hiện tại."
+        },
+        {
+          "question": "Em có cần kinh nghiệm nghiên cứu trước không?",
+          "answer": "Yêu cầu phụ thuộc từng nhóm. Bạn có thể giới thiệu kiến thức đang có, điều muốn học về edge computing và hỏi trực tiếp về cách bắt đầu."
+        }
+      ]
+    },
+    {
+      "slug": "smart-agriculture-iot",
+      "name": "Nhóm IoT cho nông nghiệp",
+      "faculty": "Hướng nghiên cứu minh họa · Hệ thống nhúng & IoT",
+      "category": "Hệ thống nhúng & IoT",
+      "summary": "Tìm hiểu mạng cảm biến và các phép đo môi trường trong bài toán canh tác thử nghiệm.",
+      "topics": ["Mạng cảm biến", "Đo môi trường", "Điều khiển tưới"],
+      "eligibility": "Bạn có thể bắt đầu bằng kiến thức nền về mạng cảm biến và một bài tập nhỏ liên quan. Điều kiện của nhóm thật cần được xác nhận riêng.",
+      "recruitment": "Chưa có thông tin tuyển thành viên được xác minh.",
+      "rhythm": "Lịch sinh hoạt phụ thuộc từng nhóm và đề tài thực tế.",
+      "initials": "NN",
+      "story": "Tình huống mẫu: Một sinh viên tìm hiểu mạng cảm biến, rồi ghi lại câu hỏi về đo môi trường. Đây là gợi ý cách bắt đầu, không phải lời kể của thành viên thật.",
+      "faq": [
+        {
+          "question": "Nên chuẩn bị gì để tìm hiểu Nhóm IoT cho nông nghiệp?",
+          "answer": "Hãy đọc khái niệm cơ bản về mạng cảm biến, thử một bài tập nhỏ và ghi lại điều chưa rõ. Khi liên hệ nhóm thật, hãy hỏi tài liệu nhập môn phù hợp với đề tài hiện tại."
+        },
+        {
+          "question": "Em có cần kinh nghiệm nghiên cứu trước không?",
+          "answer": "Yêu cầu phụ thuộc từng nhóm. Bạn có thể giới thiệu kiến thức đang có, điều muốn học về đo môi trường và hỏi trực tiếp về cách bắt đầu."
+        }
+      ]
+    },
+    {
+      "slug": "energy-storage",
+      "name": "Nhóm Lưu trữ năng lượng",
+      "faculty": "Hướng nghiên cứu minh họa · Năng lượng",
+      "category": "Năng lượng",
+      "summary": "Tìm hiểu nguyên lý pin, quản lý sạc và cách đánh giá vòng đời của hệ thống lưu trữ.",
+      "topics": ["Hệ thống pin", "Quản lý sạc", "Vòng đời năng lượng"],
+      "eligibility": "Bạn có thể bắt đầu bằng kiến thức nền về hệ thống pin và một bài tập nhỏ liên quan. Điều kiện của nhóm thật cần được xác nhận riêng.",
+      "recruitment": "Chưa có thông tin tuyển thành viên được xác minh.",
+      "rhythm": "Lịch sinh hoạt phụ thuộc từng nhóm và đề tài thực tế.",
+      "initials": "LT",
+      "story": "Tình huống mẫu: Một sinh viên tìm hiểu hệ thống pin, rồi ghi lại câu hỏi về quản lý sạc. Đây là gợi ý cách bắt đầu, không phải lời kể của thành viên thật.",
+      "faq": [
+        {
+          "question": "Nên chuẩn bị gì để tìm hiểu Nhóm Lưu trữ năng lượng?",
+          "answer": "Hãy đọc khái niệm cơ bản về hệ thống pin, thử một bài tập nhỏ và ghi lại điều chưa rõ. Khi liên hệ nhóm thật, hãy hỏi tài liệu nhập môn phù hợp với đề tài hiện tại."
+        },
+        {
+          "question": "Em có cần kinh nghiệm nghiên cứu trước không?",
+          "answer": "Yêu cầu phụ thuộc từng nhóm. Bạn có thể giới thiệu kiến thức đang có, điều muốn học về quản lý sạc và hỏi trực tiếp về cách bắt đầu."
+        }
+      ]
+    },
+    {
+      "slug": "building-energy",
+      "name": "Nhóm Năng lượng công trình",
+      "faculty": "Hướng nghiên cứu minh họa · Năng lượng",
+      "category": "Năng lượng",
+      "summary": "Khám phá cách đo phụ tải và mô phỏng lựa chọn tiết kiệm năng lượng cho tòa nhà.",
+      "topics": ["Phụ tải điện", "Mô phỏng năng lượng", "Hiệu quả công trình"],
+      "eligibility": "Bạn có thể bắt đầu bằng kiến thức nền về phụ tải điện và một bài tập nhỏ liên quan. Điều kiện của nhóm thật cần được xác nhận riêng.",
+      "recruitment": "Chưa có thông tin tuyển thành viên được xác minh.",
+      "rhythm": "Lịch sinh hoạt phụ thuộc từng nhóm và đề tài thực tế.",
+      "initials": "CT",
+      "story": "Tình huống mẫu: Một sinh viên tìm hiểu phụ tải điện, rồi ghi lại câu hỏi về mô phỏng năng lượng. Đây là gợi ý cách bắt đầu, không phải lời kể của thành viên thật.",
+      "faq": [
+        {
+          "question": "Nên chuẩn bị gì để tìm hiểu Nhóm Năng lượng công trình?",
+          "answer": "Hãy đọc khái niệm cơ bản về phụ tải điện, thử một bài tập nhỏ và ghi lại điều chưa rõ. Khi liên hệ nhóm thật, hãy hỏi tài liệu nhập môn phù hợp với đề tài hiện tại."
+        },
+        {
+          "question": "Em có cần kinh nghiệm nghiên cứu trước không?",
+          "answer": "Yêu cầu phụ thuộc từng nhóm. Bạn có thể giới thiệu kiến thức đang có, điều muốn học về mô phỏng năng lượng và hỏi trực tiếp về cách bắt đầu."
+        }
+      ]
+    },
+    {
+      "slug": "polymer-recycling",
+      "name": "Nhóm Polymer và tái chế",
+      "faculty": "Hướng nghiên cứu minh họa · Vật liệu",
+      "category": "Vật liệu",
+      "summary": "Tìm hiểu tính chất polymer và các cách đánh giá khả năng tái sử dụng vật liệu.",
+      "topics": ["Polymer", "Tái chế vật liệu", "Đo tính chất"],
+      "eligibility": "Bạn có thể bắt đầu bằng kiến thức nền về polymer và một bài tập nhỏ liên quan. Điều kiện của nhóm thật cần được xác nhận riêng.",
+      "recruitment": "Chưa có thông tin tuyển thành viên được xác minh.",
+      "rhythm": "Lịch sinh hoạt phụ thuộc từng nhóm và đề tài thực tế.",
+      "initials": "PL",
+      "story": "Tình huống mẫu: Một sinh viên tìm hiểu polymer, rồi ghi lại câu hỏi về tái chế vật liệu. Đây là gợi ý cách bắt đầu, không phải lời kể của thành viên thật.",
+      "faq": [
+        {
+          "question": "Nên chuẩn bị gì để tìm hiểu Nhóm Polymer và tái chế?",
+          "answer": "Hãy đọc khái niệm cơ bản về polymer, thử một bài tập nhỏ và ghi lại điều chưa rõ. Khi liên hệ nhóm thật, hãy hỏi tài liệu nhập môn phù hợp với đề tài hiện tại."
+        },
+        {
+          "question": "Em có cần kinh nghiệm nghiên cứu trước không?",
+          "answer": "Yêu cầu phụ thuộc từng nhóm. Bạn có thể giới thiệu kiến thức đang có, điều muốn học về tái chế vật liệu và hỏi trực tiếp về cách bắt đầu."
+        }
+      ]
+    },
+    {
+      "slug": "functional-ceramics",
+      "name": "Nhóm Gốm chức năng",
+      "faculty": "Hướng nghiên cứu minh họa · Vật liệu",
+      "category": "Vật liệu",
+      "summary": "Khám phá mối liên hệ giữa thành phần, quá trình nung và tính chất của gốm kỹ thuật.",
+      "topics": ["Gốm kỹ thuật", "Cấu trúc vi mô", "Phân tích nhiệt"],
+      "eligibility": "Bạn có thể bắt đầu bằng kiến thức nền về gốm kỹ thuật và một bài tập nhỏ liên quan. Điều kiện của nhóm thật cần được xác nhận riêng.",
+      "recruitment": "Chưa có thông tin tuyển thành viên được xác minh.",
+      "rhythm": "Lịch sinh hoạt phụ thuộc từng nhóm và đề tài thực tế.",
+      "initials": "GC",
+      "story": "Tình huống mẫu: Một sinh viên tìm hiểu gốm kỹ thuật, rồi ghi lại câu hỏi về cấu trúc vi mô. Đây là gợi ý cách bắt đầu, không phải lời kể của thành viên thật.",
+      "faq": [
+        {
+          "question": "Nên chuẩn bị gì để tìm hiểu Nhóm Gốm chức năng?",
+          "answer": "Hãy đọc khái niệm cơ bản về gốm kỹ thuật, thử một bài tập nhỏ và ghi lại điều chưa rõ. Khi liên hệ nhóm thật, hãy hỏi tài liệu nhập môn phù hợp với đề tài hiện tại."
+        },
+        {
+          "question": "Em có cần kinh nghiệm nghiên cứu trước không?",
+          "answer": "Yêu cầu phụ thuộc từng nhóm. Bạn có thể giới thiệu kiến thức đang có, điều muốn học về cấu trúc vi mô và hỏi trực tiếp về cách bắt đầu."
+        }
+      ]
+    },
+    {
+      "slug": "rehab-engineering",
+      "name": "Nhóm Kỹ thuật phục hồi chức năng",
+      "faculty": "Hướng nghiên cứu minh họa · Y sinh",
+      "category": "Y sinh",
+      "summary": "Tìm hiểu thiết kế thiết bị hỗ trợ vận động và cách đánh giá trải nghiệm sử dụng trong tình huống mô phỏng.",
+      "topics": [
+        "Thiết bị hỗ trợ",
+        "Cảm biến chuyển động",
+        "Thiết kế lấy người dùng làm trung tâm"
+      ],
+      "eligibility": "Bạn có thể bắt đầu bằng kiến thức nền về thiết bị hỗ trợ và một bài tập nhỏ liên quan. Điều kiện của nhóm thật cần được xác nhận riêng.",
+      "recruitment": "Chưa có thông tin tuyển thành viên được xác minh.",
+      "rhythm": "Lịch sinh hoạt phụ thuộc từng nhóm và đề tài thực tế.",
+      "initials": "PH",
+      "story": "Tình huống mẫu: Một sinh viên tìm hiểu thiết bị hỗ trợ, rồi ghi lại câu hỏi về cảm biến chuyển động. Đây là gợi ý cách bắt đầu, không phải lời kể của thành viên thật.",
+      "faq": [
+        {
+          "question": "Nên chuẩn bị gì để tìm hiểu Nhóm Kỹ thuật phục hồi chức năng?",
+          "answer": "Hãy đọc khái niệm cơ bản về thiết bị hỗ trợ, thử một bài tập nhỏ và ghi lại điều chưa rõ. Khi liên hệ nhóm thật, hãy hỏi tài liệu nhập môn phù hợp với đề tài hiện tại."
+        },
+        {
+          "question": "Em có cần kinh nghiệm nghiên cứu trước không?",
+          "answer": "Yêu cầu phụ thuộc từng nhóm. Bạn có thể giới thiệu kiến thức đang có, điều muốn học về cảm biến chuyển động và hỏi trực tiếp về cách bắt đầu."
+        }
+      ]
+    },
+    {
+      "slug": "chip-design",
+      "name": "Nhóm Thiết kế mạch số",
+      "faculty": "Hướng nghiên cứu minh họa · Bán dẫn & Vi mạch",
+      "category": "Bán dẫn & Vi mạch",
+      "summary": "Khám phá quy trình mô tả, mô phỏng và kiểm thử một mạch số nhỏ trước khi triển khai phần cứng.",
+      "topics": ["Mạch số", "Mô phỏng logic", "Kiểm thử RTL"],
+      "eligibility": "Bạn có thể bắt đầu bằng kiến thức nền về mạch số và một bài tập nhỏ liên quan. Điều kiện của nhóm thật cần được xác nhận riêng.",
+      "recruitment": "Chưa có thông tin tuyển thành viên được xác minh.",
+      "rhythm": "Lịch sinh hoạt phụ thuộc từng nhóm và đề tài thực tế.",
+      "initials": "VM",
+      "story": "Tình huống mẫu: Một sinh viên tìm hiểu mạch số, rồi ghi lại câu hỏi về mô phỏng logic. Đây là gợi ý cách bắt đầu, không phải lời kể của thành viên thật.",
+      "faq": [
+        {
+          "question": "Nên chuẩn bị gì để tìm hiểu Nhóm Thiết kế mạch số?",
+          "answer": "Hãy đọc khái niệm cơ bản về mạch số, thử một bài tập nhỏ và ghi lại điều chưa rõ. Khi liên hệ nhóm thật, hãy hỏi tài liệu nhập môn phù hợp với đề tài hiện tại."
+        },
+        {
+          "question": "Em có cần kinh nghiệm nghiên cứu trước không?",
+          "answer": "Yêu cầu phụ thuộc từng nhóm. Bạn có thể giới thiệu kiến thức đang có, điều muốn học về mô phỏng logic và hỏi trực tiếp về cách bắt đầu."
+        }
+      ]
+    },
+    {
+      "slug": "scientific-computing",
+      "name": "Nhóm Tính toán khoa học",
+      "faculty": "Hướng nghiên cứu minh họa · Toán tin ứng dụng",
+      "category": "Toán tin ứng dụng",
+      "summary": "Tìm hiểu cách biến mô hình toán học thành phép mô phỏng có thể kiểm tra và lặp lại.",
+      "topics": ["Mô hình số", "Mô phỏng", "Phân tích sai số"],
+      "eligibility": "Bạn có thể bắt đầu bằng kiến thức nền về mô hình số và một bài tập nhỏ liên quan. Điều kiện của nhóm thật cần được xác nhận riêng.",
+      "recruitment": "Chưa có thông tin tuyển thành viên được xác minh.",
+      "rhythm": "Lịch sinh hoạt phụ thuộc từng nhóm và đề tài thực tế.",
+      "initials": "KH",
+      "story": "Tình huống mẫu: Một sinh viên tìm hiểu mô hình số, rồi ghi lại câu hỏi về mô phỏng. Đây là gợi ý cách bắt đầu, không phải lời kể của thành viên thật.",
+      "faq": [
+        {
+          "question": "Nên chuẩn bị gì để tìm hiểu Nhóm Tính toán khoa học?",
+          "answer": "Hãy đọc khái niệm cơ bản về mô hình số, thử một bài tập nhỏ và ghi lại điều chưa rõ. Khi liên hệ nhóm thật, hãy hỏi tài liệu nhập môn phù hợp với đề tài hiện tại."
+        },
+        {
+          "question": "Em có cần kinh nghiệm nghiên cứu trước không?",
+          "answer": "Yêu cầu phụ thuộc từng nhóm. Bạn có thể giới thiệu kiến thức đang có, điều muốn học về mô phỏng và hỏi trực tiếp về cách bắt đầu."
         }
       ]
     }

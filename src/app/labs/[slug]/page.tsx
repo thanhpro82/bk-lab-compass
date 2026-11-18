@@ -1,140 +1,103 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import ProgressStrip from "@/components/ProgressStrip";
 import ArrowIcon from "@/components/editorial/ArrowIcon";
-import Magnet from "@/components/editorial/Magnet";
-import QASection from "@/components/editorial/QASection";
-import { getLabBySlug, getLabCatalogData, getLabs } from "@/lib/labs";
+import { getLabBySlug, getLabs } from "@/lib/catalog";
 
-type Props = {
-  params: Promise<{ slug: string }>;
-};
+type Props = { params: Promise<{ slug: string }> };
 
 export async function generateStaticParams() {
-  const allLabs = await getLabs();
-  return allLabs.map((lab) => ({ slug: lab.slug }));
+  return (await getLabs()).map((lab) => ({ slug: lab.slug }));
 }
+
+export const dynamicParams = false;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const lab = await getLabBySlug(slug);
-  if (!lab) {
-    return { title: "Không tìm thấy phòng lab · HUST Lab Finder" };
-  }
+  if (!lab) return { title: "Không tìm thấy hồ sơ · labhust" };
+  const title = `Hồ sơ mẫu: ${lab.name} · labhust`;
+  const description = `${lab.summary} Nội dung minh họa, cần xác minh với nhóm nghiên cứu thực tế.`;
   return {
-    title: `${lab.name} · HUST Lab Finder`,
-    description: `${lab.summary} Xem chia sẻ từ tiền bối và đặt câu hỏi ẩn danh cho ${lab.name} (${lab.faculty}).`,
+    title,
+    description,
+    alternates: { canonical: `/labs/${slug}` },
+    openGraph: {
+      title,
+      description,
+      type: "article",
+      locale: "vi_VN",
+      images: [
+        { url: "/og-image.png", width: 1200, height: 630, alt: "HUST Lab Finder — bản minh họa" },
+      ],
+    },
+    twitter: { card: "summary_large_image", title, description, images: ["/og-image.png"] },
   };
 }
 
 export default async function LabDetailPage({ params }: Props) {
   const { slug } = await params;
-  const [lab, catalog] = await Promise.all([
-    getLabBySlug(slug),
-    getLabCatalogData(),
-  ]);
-
-  if (!lab) {
-    notFound();
-  }
-
-  const otherLabs = catalog.labs.filter((item) => item.slug !== lab.slug);
+  const lab = await getLabBySlug(slug);
+  if (!lab) notFound();
 
   return (
     <main>
-      {/* 4-Step Progress Strip (Step 02 Active) */}
-      <nav className="step-strip" aria-label="Tiến trình tìm hiểu phòng lab">
-        <div className="editorial-shell">
-          <ol className="step-strip-inner">
-            <li className="step-strip-item">
-              <span className="index-number">01</span>
-              <Link href="/" className="text-inherit no-underline hover:underline">
-                Khám phá danh bạ lab
-              </Link>
-            </li>
-            <li className="step-strip-item" data-active="true">
-              <span className="index-number">02</span>
-              <span>Tìm hiểu: {lab.name}</span>
-            </li>
-            <li className="step-strip-item">
-              <span className="index-number">03</span>
-              <Link
-                href={`/labs/${lab.slug}/ask`}
-                className="text-inherit no-underline hover:underline"
-              >
-                Soạn câu hỏi ẩn danh
-              </Link>
-            </li>
-            <li className="step-strip-item">
-              <span className="index-number">04</span>
-              <span>Xác nhận gửi &amp; hẹn phản hồi</span>
-            </li>
-          </ol>
-        </div>
-      </nav>
-
-      {/* Paper Page Hero */}
-      <section className="page-hero">
-        <div className="editorial-shell">
-          <div className="mb-4">
-            <Link className="text-link" href="/">
-              <ArrowIcon direction="left" />
-              <span>Quay lại danh bạ phòng lab</span>
-            </Link>
-          </div>
-          <div className="page-hero-grid">
-            <div>
-              <p className="text-sm font-semibold text-[#854D0E] mb-2">
-                {lab.faculty} · Lĩnh vực {lab.category}
-              </p>
-              <h1 id="lab-title">{lab.name}</h1>
+      <ProgressStrip active={2} lab={lab} />
+      <div className="shell detail-shell">
+        <Link className="back-link" href="/#danh-ba-lab">
+          <ArrowIcon direction="left" />
+          Khám phá hồ sơ khác
+        </Link>
+        <div className="detail-grid">
+          <article className="detail-main">
+            <div className="detail-meta">
+              <span>{lab.category}</span>
+              <span>Hồ sơ minh họa</span>
             </div>
-            <div>
-              <p>{lab.summary}</p>
-              <div className="hero-actions">
-                <Magnet>
-                  <Link
-                    className="editorial-button"
-                    href={`/labs/${lab.slug}/ask`}
-                  >
-                    <span>Hỏi ẩn danh lab này</span>
-                    <ArrowIcon />
-                  </Link>
-                </Magnet>
-                <a className="text-link" href="#faq-lab">
-                  <span>Xem câu hỏi thường gặp</span>
-                  <ArrowIcon direction="right" />
-                </a>
+            <div className="detail-title-row">
+              <span className="lab-initials lab-initials-large" aria-hidden="true">
+                {lab.initials}
+              </span>
+              <div>
+                <p>{lab.faculty}</p>
+                <h1>{lab.name}</h1>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Section 1: Service Matrix — Trước khi bạn hỏi */}
-      <section className="editorial-section" data-antigravity-surface>
-        <div className="editorial-shell section-grid">
-          <div className="section-intro lg:top-28">
-            <h2>Thông tin thực tế trước khi bạn đặt câu hỏi</h2>
-            <p>
-              Tổng hợp các thông tin nền tảng về điều kiện tham gia, nhịp sinh
-              hoạt hàng tuần và trạng thái tiếp nhận thành viên của {lab.name}.
-            </p>
-            <Magnet>
-              <Link
-                className="editorial-button"
-                href={`/labs/${lab.slug}/ask`}
-              >
-                <span>Gửi câu hỏi cho {lab.initials}</span>
-                <ArrowIcon />
-              </Link>
-            </Magnet>
-          </div>
-
-          <div>
-            <dl className="service-matrix">
+            <p className="detail-lead">{lab.summary}</p>
+            <ul className="detail-topics">
+              {lab.topics.map((topic) => (
+                <li key={topic}>{topic}</li>
+              ))}
+            </ul>
+            <section className="detail-story" aria-labelledby="story-title">
+              <h2 id="story-title">Nếu bạn mới bắt đầu</h2>
+              <p>{lab.story}</p>
+            </section>
+            <section className="detail-faq" aria-labelledby="detail-faq-title">
+              <h2 id="detail-faq-title">Điều bạn có thể hỏi thêm</h2>
+              <p>Câu trả lời dưới đây là gợi ý minh họa, không đại diện cho một lab cụ thể.</p>
+              <div className="faq-list">
+                {lab.faq.map((item) => (
+                  <details key={item.question}>
+                    <summary>
+                      {item.question}
+                      <span aria-hidden="true">+</span>
+                    </summary>
+                    <p>{item.answer}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          </article>
+          <aside className="detail-aside">
+            <div className="aside-heading">
+              <h2>Trước khi bạn liên hệ</h2>
+              <p>Dùng hồ sơ này để chuẩn bị, rồi xác minh thông tin với nhóm thật.</p>
+            </div>
+            <dl>
               <div>
-                <dt>Điều kiện tìm hiểu</dt>
+                <dt>Kiến thức khởi đầu</dt>
                 <dd>{lab.eligibility}</dd>
               </div>
               <div>
@@ -142,133 +105,17 @@ export default async function LabDetailPage({ params }: Props) {
                 <dd>{lab.rhythm}</dd>
               </div>
               <div>
-                <dt>Trạng thái tiếp nhận</dt>
+                <dt>Thông tin tuyển</dt>
                 <dd>{lab.recruitment}</dd>
               </div>
-              <div>
-                <dt>Đơn vị chuyên môn</dt>
-                <dd>{lab.faculty}</dd>
-              </div>
             </dl>
-
-            <div className="mt-10">
-              <h3 className="text-2xl font-semibold mb-4">
-                Các chủ đề nghiên cứu trọng tâm tại {lab.name}
-              </h3>
-              <ul className="editorial-points">
-                {lab.topics.map((topic, index) => (
-                  <li key={topic}>
-                    <span>
-                      <strong className="index-number mr-3">
-                        0{index + 1}
-                      </strong>
-                      {topic} — Tìm hiểu bài toán thực tế, công cụ sử dụng và
-                      hướng phát triển đề tài cùng các anh chị trong nhóm.
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Section 2: Senior Student Story — Góc nhìn từ người đi trước */}
-      <section className="editorial-section" data-antigravity-surface>
-        <div className="editorial-shell section-grid">
-          <div className="section-intro lg:top-28">
-            <h2>Chia sẻ từ tiền bối: Lúc đầu mình cũng chưa biết gì</h2>
-            <p>
-              Góc nhìn thực tế từ thành viên đã trải qua giai đoạn bỡ ngỡ ban
-              đầu khi mới bước chân vào phòng thí nghiệm.
-            </p>
-          </div>
-
-          <div>
-            <blockquote className="narrative-copy border-l-2 border-[#E7BB7C] pl-6">
-              &ldquo;{lab.story}&rdquo;
-            </blockquote>
-            <p className="text-[#52616B] mb-8">
-              {catalog.site.illustrativeDisclaimer}
-            </p>
-            <Link className="text-link" href={`/labs/${lab.slug}/ask`}>
-              <span>Hỏi thêm anh chị trong {lab.name}</span>
-              <ArrowIcon />
+            <Link className="button button-primary aside-cta" href={`/labs/${lab.slug}/ask`}>
+              Thử soạn câu hỏi <ArrowIcon direction="right" />
             </Link>
-          </div>
+            <p className="aside-note">Trang tiếp theo chỉ hiển thị bản nháp, không gửi câu hỏi.</p>
+          </aside>
         </div>
-      </section>
-
-      {/* Section 3: Lab FAQ Accordion */}
-      <QASection
-        id="faq-lab"
-        title="Điều nhiều bạn băn khoăn khi tìm hiểu lab"
-        desc={`Các câu trả lời mẫu cho những thắc mắc thường gặp nhất về ${lab.name}.`}
-        items={lab.faq}
-      />
-
-      {/* Section 4: Other HUST Labs to explore */}
-      <section className="editorial-section" data-antigravity-surface>
-        <div className="editorial-shell section-grid">
-          <div className="section-intro lg:top-28">
-            <h2>Khám phá các phòng lab khác tại HUST</h2>
-            <p>
-              So sánh thêm nhịp sinh hoạt và chủ đề nghiên cứu của các nhóm khác
-              trước khi đưa ra lựa chọn.
-            </p>
-          </div>
-
-          <ol className="process-rows">
-            {otherLabs.map((item, idx) => (
-              <li key={item.slug}>
-                <span className="index-number">0{idx + 1}</span>
-                <div>
-                  <h3>
-                    <Link
-                      href={`/labs/${item.slug}`}
-                      className="text-inherit no-underline hover:underline"
-                    >
-                      {item.name}
-                    </Link>
-                  </h3>
-                  <p>
-                    {item.faculty} — {item.summary}
-                  </p>
-                </div>
-                <Link
-                  href={`/labs/${item.slug}`}
-                  aria-label={`Xem ${item.name}`}
-                  className="process-mark no-underline"
-                >
-                  ↗
-                </Link>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* Navy Site CTA */}
-      <section className="site-cta">
-        <div className="editorial-shell site-cta-inner">
-          <div>
-            <h2>Bạn còn câu hỏi riêng cho {lab.name}?</h2>
-            <p>
-              Không cần để lại họ tên hay email. Hãy gửi câu hỏi ẩn danh để hiểu
-              rõ hơn về lộ trình bắt đầu tại lab.
-            </p>
-          </div>
-          <Magnet>
-            <Link
-              className="editorial-button"
-              href={`/labs/${lab.slug}/ask`}
-            >
-              <span>Hỏi ẩn danh lab này</span>
-              <ArrowIcon />
-            </Link>
-          </Magnet>
-        </div>
-      </section>
+      </div>
     </main>
   );
 }

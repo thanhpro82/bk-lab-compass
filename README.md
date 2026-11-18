@@ -1,56 +1,39 @@
 # HUST Lab Finder
 
-xây dựng web app để giải quyết vấn đề này 
+Bản demo frontend giúp sinh viên khám phá hướng nghiên cứu và chuẩn bị câu hỏi đầu tiên. Trang có **24 hồ sơ lab minh họa** trong `data.json`. Tên, mô tả, FAQ và thông tin tham gia chỉ là dữ liệu mẫu; đây không phải danh bạ chính thức của HUST.
 
+## Chạy tại máy
 
-flowchart LR
-
-    %% Khai báo Node màn hình
-
-    SCR01["<b>SCR-01: Khám phá & Chọn Lab</b><br/>(研究室一覧・選択画面)<br/>• Danh sách thẻ Lab HUST<br/>• Tag lọc nhanh lĩnh vực"]
-
-    
-
-    SCR02["<b>SCR-02: Chi tiết Lab & Tiền bối Q&A</b><br/>(研究室詳細・先輩Q&A画面)<br/>• Câu chuyện 'Lúc đầu chưa biết gì'<br/>• FAQ từ thành viên xác thực"]
-
-    
-
-    SCR03["<b>SCR-03: Soạn câu hỏi ẩn danh</b><br/>(匿名質問投稿画面)<br/>• Bảo chứng ẩn danh 100%<br/>• Thẻ gợi ý câu hỏi mẫu"]
-
-    
-
-    SCR04["<b>SCR-04: Gửi thành công & Hẹn phản hồi</b><br/>(質問送信完了画面)<br/>• Xác nhận gửi bảo mật<br/>• Hẹn thời gian trả lời 24-48h"]
-
-
-
-
-    %% Luồng chuyển tiếp chính (Happy Path)
-
-    SCR01 -->|1. Bấm 'Xem Q&A & Đặt câu hỏi'| SCR02
-
-    SCR02 -->|2. Bấm 'Hỏi ẩn danh Lab này'| SCR03
-
-    SCR03 -->|3. Bấm 'Gửi câu hỏi ẩn danh'| SCR04
-
-    SCR04 -->|4. Bấm 'Khám phá thêm Lab khác'| SCR01
-
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/d611640a-a9bf-4e0b-9f12-c79195a29c7d).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Yêu cầu Node.js 20.9 trở lên và npm.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm ci
 npm run dev
 ```
+
+Mở `http://localhost:3000`. Kiểm tra trước khi triển khai:
+
+```sh
+npm run lint
+npm test
+npm run build
+```
+
+## Cấu trúc
+
+- `data.json`: nội dung trang chủ, danh mục, gợi ý câu hỏi và 24 hồ sơ mẫu.
+- `src/lib/catalog.ts`: đọc và kiểm tra dữ liệu JSON trên server, cung cấp hồ sơ cho React Server Components.
+- `src/lib/labs.ts`: kiểu dữ liệu, lọc danh bạ và kiểm tra bản nháp câu hỏi.
+- `src/app/`: các route Next.js App Router: `/`, `/labs/[slug]` và `/labs/[slug]/ask`.
+- `src/components/editorial/`: phần lọc danh bạ và biểu mẫu xem trước bản nháp chạy trên client.
+- `public/og-image.png`: ảnh chia sẻ chung 1200 × 630; metadata riêng cho trang chủ và hồ sơ.
+
+Danh bạ được render sẵn lúc build. Bộ lọc tên, chủ đề và lĩnh vực hoạt động trong trình duyệt. Màn hình câu hỏi **chỉ hiển thị bản nháp cục bộ**: không gửi, không lưu lên server và không hứa thời gian phản hồi. Tải lại trang sẽ mất bản nháp. Không có cơ sở dữ liệu, API gửi câu hỏi hay biến môi trường bí mật.
+
+## Triển khai Vercel
+
+Import repository vào Vercel với preset **Next.js**; dùng lệnh cài đặt và build mặc định. Không cần cấu hình database. Bật **Automatically expose System Environment Variables** trong phần Environment Variables của dự án. `metadataBase` dùng `VERCEL_PROJECT_PRODUCTION_URL` để tạo URL tuyệt đối cho Open Graph; khi chạy local dùng `http://localhost:3000`.
+
+Các trang hiện có `noindex, nofollow` vì dữ liệu vẫn là minh họa. Khi thay bằng thông tin đã xác minh và có quy trình liên hệ thật, hãy cập nhật nội dung, chính sách lập chỉ mục và luồng câu hỏi cùng lúc.
+
+Repository này có liên kết với [Lovable](https://lovable.dev). Push commit mới lên `main` sẽ đồng bộ về editor; không viết lại lịch sử Git đã publish.

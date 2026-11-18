@@ -1,90 +1,28 @@
----
-name: HUST Lab Finder — Technical Editorial
-description: Hệ thống Technical Editorial (Weamis) cho cổng khám phá phòng thí nghiệm & hỏi đáp ẩn danh HUST.
-colors:
-  navy: "#0B2537"
-  gold: "#E7BB7C"
-  gold-interactive: "#854D0E"
-  body: "#52616B"
-  white: "#FFFFFF"
-  paper: "#F5F5F1"
-  hairline: "#D3DADD"
-typography:
-  display:
-    fontFamily: "Plus Jakarta Sans, sans-serif"
-    fontSize: "76px"
-    fontWeight: 500
-    lineHeight: 1.18
-    letterSpacing: "-0.035em"
-  heading:
-    fontFamily: "Plus Jakarta Sans, sans-serif"
-    fontSize: "46px"
-    fontWeight: 600
-    lineHeight: 1.18
-  body:
-    fontFamily: "Inter, sans-serif"
-    fontSize: "16px"
-    fontWeight: 400
-    lineHeight: 1.75
-  label:
-    fontFamily: "Inter, sans-serif"
-    fontSize: "11px"
-    fontWeight: 600
-  navigation:
-    fontFamily: "Inter, sans-serif"
-    fontSize: "14px"
-    fontWeight: 600
-rounded:
-  input: "3px"
-  card: "0px"
-  navigation: "100px"
-spacing:
-  header: "80px"
-  sticky: "112px"
-  section: "104px"
-components:
-  hero-button:
-    backgroundColor: "{colors.gold}"
-    textColor: "{colors.navy}"
-    rounded: "{rounded.input}"
-    padding: "14px 22px"
-  form-button:
-    backgroundColor: "{colors.gold}"
-    textColor: "{colors.navy}"
-    rounded: "{rounded.input}"
-    padding: "16px"
-  text-input:
-    backgroundColor: "{colors.white}"
-    textColor: "{colors.navy}"
-    rounded: "{rounded.input}"
-    padding: "12px 16px"
----
+# HUST Lab Finder — giao diện demo
 
-# Design system: Weamis — Technical Editorial (HUST Lab Finder)
+Giao diện giữ bố cục của bản ứng dụng đầu tiên: thanh đầu trang và tiến trình bốn bước, hero chữ/ảnh hai cột, tìm kiếm với bộ lọc lĩnh vực, lưới thẻ lab, trang chi tiết hai cột và màn hình câu hỏi tập trung ở giữa. Trên màn hình nhỏ, các cột xếp dọc và tiến trình cuộn ngang.
 
-## Direction and sources
+## Màu, chữ và hình khối
 
-Technical Editorial: bố cục bất đối xứng, tiêu đề ở cột trái và nội dung ở cột phải, phân tách bằng đường kẻ 1px. Trên desktop, tiêu đề section có thể sticky với `lg:top-28` (112px), nằm dưới header cố định 80px. Mobile đọc theo một cột, không sticky. Hero và section bắt đầu trực tiếp bằng tiêu đề; bỏ toàn bộ dòng nhãn chỉ mục trang trí kiểu `01 Technology services` (`section-index`).
+Chỉ lấy hệ màu, font và độ bo từ tham chiếu Weamis tại `C:\Users\ducnq\Code\weamis-monorepo\.impeccable\design.json` và `DESIGN.md` của dự án đó:
 
-Nguồn triển khai: `src/styles/editorial.css`, `src/app/globals.css`, `src/styles/local-fonts.css`; các khối tương tác dùng `src/components/editorial/`.
+| Vai trò                     | Giá trị   |
+| --------------------------- | --------- |
+| Mực chính / nền tối         | `#0B2537` |
+| Điểm nhấn                   | `#E7BB7C` |
+| Điểm nhấn đậm trên nền sáng | `#854D0E` |
+| Chữ phụ                     | `#52616B` |
+| Nền giấy                    | `#F5F5F1` |
+| Đường kẻ                    | `#D3DADD` |
 
-## Typography and casing
+Plus Jakarta Sans dùng cho tiêu đề; Inter dùng cho nội dung, điều hướng và form. Font được lưu cục bộ trong `public/fonts`. Nút và trường nhập bo `3px`, thẻ hồ sơ vuông, bộ lọc dạng pill. Dùng đường kẻ mảnh và khoảng trắng để phân nhóm; không dùng shadow trang trí. Token CSS nằm ở `src/app/globals.css` và bản mô tả máy đọc ở `.impeccable/design.json`.
 
-Inter cho nội dung; Plus Jakarta Sans cho tiêu đề, tự lưu tại `public/fonts`, có đủ glyph tiếng Việt. H1/H2/H3 dùng sentence case, line-height 1.18, không thấp hơn 1.15; không dùng `capitalize` hay `uppercase` trên heading. Tên riêng và acronym giữ cách viết chuẩn: HUST, AI, Robot, FAQ, Q&A.
+## Thành phần và hành vi
 
-Không dùng nhãn uppercase có số phía trên tiêu đề section/hero. Số `01, 02…` trong danh sách, quy trình và điều hướng dùng `tabular-nums`. Nhãn form hiện rõ, placeholder chỉ gợi ý.
+- **Hero:** một ảnh minh họa, tiêu đề và nút dẫn tới danh bạ. Không tự động đổi ảnh.
+- **Danh bạ:** 24 thẻ mẫu; tìm kiếm bỏ qua dấu tiếng Việt, bộ lọc theo lĩnh vực; có trạng thái không tìm thấy.
+- **Chi tiết:** thông tin minh họa, chủ đề, FAQ và khung gợi ý tham gia. Nhãn mẫu luôn hiện rõ.
+- **Câu hỏi:** nhãn trường nhập rõ ràng, gợi ý có thể chỉnh sửa, giới hạn 15–1.000 ký tự. Bước cuối là bản nháp chưa gửi; không có thông báo thành công hay cam kết phản hồi.
+- **Trợ năng:** thứ tự heading rõ ràng, điều khiển bằng bàn phím, focus ring dễ thấy, màu chữ đủ tương phản và giảm chuyển động theo tùy chọn hệ thống.
 
-## Color, shape and layout
-
-Navy `#0B2537` làm mực chính và nền tương phản; white/paper làm nền nội dung. Gold `#E7BB7C` dành cho CTA, dấu active và phản hồi tương tác; ngoại lệ trang trí là các capsule Antigravity theo cấu hình đã duyệt. Gold đậm `#854D0E` dành cho chi tiết trên nền sáng. Chữ trên gold dùng navy. Không dùng gradient gold mờ, glow, thẻ bo góc lớn kèm shadow, hoặc icon trong ô vuông nền nhạt.
-
-Container tối đa 1376px gồm padding 48px desktop, 28px tablet, 20px mobile. Section padding dọc 104px desktop, 72px tablet, 56px mobile. Grid chia khoảng 4/8, gap 80px desktop. Border `#D3DADD` 1px ngăn hàng/section; trên nền tối dùng white 19%. CTA và form bo 3px; pill chỉ dành cho điều hướng. Không có shadow trang trí.
-
-## Components and motion
-
-- Header 80px: logo SVG `labhust` trên nền trong suốt, chữ đen trên header trắng; footer dùng cùng biểu tượng với chữ trắng trên nền navy. PillNav có hiệu ứng hover lan từ vị trí con trỏ trên thiết bị fine pointer.
-- Hero giữ chữ/CTA cố định, luân phiên ba ảnh phòng thí nghiệm mỗi 6 giây. Ảnh kế tiếp trượt từ phải sang trái phủ lên ảnh trước trong 700ms.
-- Lenis + GSAP ticker: `smoothWheel: true`, `syncTouch: false`, `lerp: 0.1`.
-- Magnet: chỉ `(hover: hover) and (pointer: fine)`, dịch chuyển tối đa 6px/5px.
-- FAQ là hàng hairline, nút `aria-expanded/aria-controls`; dấu cộng xoay 180 độ với easing tăng rồi giảm tốc, đồng thời nét dọc thu lại thành dấu trừ; GSAP animate chiều cao 450ms với `power3.out`.
-- Antigravity dùng chuyển động `reference-flow` WebGL2 capsule `#0B2537`/`#E7BB7C` phía sau các vùng trắng được đánh dấu `data-antigravity-surface`.
+Ảnh chia sẻ `public/og-image.png` dùng cùng bảng màu và nhãn “Bản minh họa”. Metadata của mỗi hồ sơ mô tả đúng dữ liệu mẫu; các trang giữ `noindex` cho tới khi nội dung được xác minh.

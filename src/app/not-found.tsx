@@ -1,30 +1,18 @@
 import Link from "next/link";
+import ProgressStrip from "@/components/ProgressStrip";
 import ArrowIcon from "@/components/editorial/ArrowIcon";
-import Magnet from "@/components/editorial/Magnet";
 
 export default function NotFound() {
   return (
     <main>
-      <section className="page-hero">
-        <div className="editorial-shell page-hero-grid">
-          <div>
-            <h1>Không tìm thấy trang hoặc phòng lab bạn yêu cầu.</h1>
-          </div>
-          <div>
-            <p>
-              Đường dẫn có thể đã thay đổi hoặc mã phòng thí nghiệm không tồn
-              tại trong danh bạ HUST Lab Finder hiện tại.
-            </p>
-            <div className="hero-actions">
-              <Magnet>
-                <Link className="editorial-button" href="/">
-                  <span>Về trang khám phá lab</span>
-                  <ArrowIcon />
-                </Link>
-              </Magnet>
-            </div>
-          </div>
-        </div>
+      <ProgressStrip active={1} />
+      <section className="shell not-found">
+        <p className="sample-badge">Không tìm thấy trang</p>
+        <h1>Hướng này chưa có trong danh bạ mẫu.</h1>
+        <p>Đường dẫn có thể đã thay đổi. Bạn có thể quay lại danh sách để tìm một lĩnh vực khác.</p>
+        <Link className="button button-primary" href="/#danh-ba-lab">
+          Về danh bạ <ArrowIcon direction="right" />
+        </Link>
       </section>
     </main>
   );

@@ -1,10 +1,11 @@
 import js from "@eslint/js";
 import globals from "globals";
 import reactHooks from "eslint-plugin-react-hooks";
+import nextPlugin from "@next/eslint-plugin-next";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: [".next", "dist", "node_modules", "drizzle", "supabase"] },
+  { ignores: [".next", "dist", "node_modules", "next-env.d.ts"] },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ["**/*.{ts,tsx}"],
@@ -17,9 +18,11 @@ export default tseslint.config(
     },
     plugins: {
       "react-hooks": reactHooks,
+      "@next/next": nextPlugin,
     },
     rules: {
       ...reactHooks.configs.recommended.rules,
+      ...nextPlugin.configs.recommended.rules,
       "@typescript-eslint/no-unused-vars": "off",
     },
   },

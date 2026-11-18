@@ -3,10 +3,7 @@ type ArrowIconProps = {
   className?: string;
 };
 
-export default function ArrowIcon({
-  direction = "up-right",
-  className = "",
-}: ArrowIconProps) {
+export default function ArrowIcon({ direction = "up-right", className = "" }: ArrowIconProps) {
   return (
     <svg
       className={`arrow-icon ${className}`.trim()}
