@@ -149,52 +149,52 @@ export type LabCatalogData = SiteConfigData & {
 export const DEFAULT_SITE_CONFIG: SiteConfigData = {
   site: {
     name: "labhust",
-    title: "HUST Lab Finder · Tra cứu phòng lab chính thức ĐHBK Hà Nội",
+    title: "HUST Lab Finder | Tra cứu phòng lab ĐHBK Hà Nội",
     description:
-      "Tra cứu phòng thí nghiệm, trung tâm và nhóm nghiên cứu chính thức tại Đại học Bách khoa Hà Nội, so sánh tối đa 3 lab và đặt câu hỏi ẩn danh.",
+      "Tra cứu 36 phòng thí nghiệm và trung tâm nghiên cứu tại Đại học Bách khoa Hà Nội, so sánh tối đa 3 phòng và đặt câu hỏi ẩn danh.",
     privacyNote:
-      "Hệ thống không thu thập họ tên, email, mã số sinh viên hay địa chỉ IP khi bạn gửi câu hỏi ẩn danh.",
+      "Biểu mẫu hỏi đáp không yêu cầu đăng nhập và không lưu họ tên, email hay mã số sinh viên trong cơ sở dữ liệu câu hỏi. Câu hỏi hiển thị công khai trên trang hồ sơ lab nên tránh ghi thông tin cá nhân vào nội dung.",
     illustrativeDisclaimer:
-      "Thông tin phòng lab được tổng hợp trực tiếp từ các cổng thông tin chính thức của ĐHBK Hà Nội (SoICT, SEEE, SME, SCLS, SMSE, FaMI, SEP, SEM, Viện nghiên cứu). Các mục chưa công bố công khai đều gắn nhãn Chưa xác minh kèm link nguồn.",
+      "Thông tin phòng lab tổng hợp từ các cổng thông tin chính thức của ĐHBK Hà Nội (SoICT, SEEE, SME, SCLS, SMSE, FaMI, SEP, SEM và các viện nghiên cứu). Mục chưa công bố công khai đều gắn nhãn Chưa xác minh kèm đường dẫn nguồn.",
   },
   hero: {
-    title: "Tìm đúng phòng lab Bách Khoa. Hỏi ẩn danh trước khi gửi mail.",
+    title: "Phòng lab Bách khoa",
     description:
-      "Khám phá 36 phòng thí nghiệm và trung tâm nghiên cứu chính thức thuộc 9 đơn vị ĐHBK Hà Nội, xem nhiệm vụ mẫu cho sinh viên mới, so sánh tối đa 3 lab và hỏi đáp ẩn danh không cần đăng nhập.",
+      "Tra cứu 36 phòng thí nghiệm và trung tâm nghiên cứu thuộc 9 đơn vị ĐHBK Hà Nội. Đọc nhiệm vụ cho sinh viên mới, so sánh tối đa 3 phòng và đặt câu hỏi ẩn danh trước khi gửi mail.",
     primaryCta: {
-      label: "Xem danh bạ phòng lab",
+      label: "Xem danh bạ lab",
       href: "#danh-ba-lab",
     },
     secondaryCta: {
-      label: "Cách tra cứu nhanh",
+      label: "Cách dùng danh bạ",
       href: "#quy-trinh",
     },
     highlights: [
-      "36 phòng lab chính thức từ 9 đơn vị HUST",
-      "Gắn nhãn rõ mục chưa xác minh & link nguồn thật",
-      "Hỏi ẩn danh, không lưu tên, email hay IP",
+      "36 phòng lab từ 9 đơn vị HUST",
+      "Gắn nhãn rõ mục chưa xác minh kèm đường dẫn nguồn",
+      "Hỏi ẩn danh không cần đăng nhập, theo dõi bằng mã HLF-XXXX",
     ],
     image: "/images/lab-students.jpg",
-    imageAlt: "Sinh viên Bách Khoa thảo luận quanh mô hình kỹ thuật trong phòng lab",
+    imageAlt: "Sinh viên Bách khoa thảo luận quanh cánh tay robot trong phòng thí nghiệm",
   },
   process: [
     {
-      step: "01",
-      title: "Lọc & So sánh lab",
+      step: "1",
+      title: "Lọc và so sánh lab",
       description:
-        "Tìm theo từ khóa, trường/khoa, lĩnh vực và trạng thái tuyển rồi chọn tối đa 3 lab để đối chiếu cạnh nhau.",
+        "Tìm theo từ khóa, trường, khoa, lĩnh vực và trạng thái tuyển. Chọn tối đa 3 phòng lab để đối chiếu cạnh nhau theo cùng 8 tiêu chí.",
     },
     {
-      step: "02",
+      step: "2",
       title: "Đọc hồ sơ chính thức",
       description:
-        "Kiểm tra trưởng phòng, hướng nghiên cứu, bài tập làm quen, đường dẫn nguồn HUST và các mục chưa xác minh.",
+        "Xem trưởng phòng, địa điểm, bài tập làm quen cho sinh viên mới, đường dẫn nguồn HUST và các mục còn thiếu công bố.",
     },
     {
-      step: "03",
-      title: "Hỏi ẩn danh & Liên hệ",
+      step: "3",
+      title: "Hỏi ẩn danh và liên hệ",
       description:
-        "Gửi câu hỏi ẩn danh để nhận phản hồi trong 24-48 giờ, rồi dùng mẫu email có sẵn khi liên hệ giảng viên.",
+        "Gửi câu hỏi ẩn danh không cần đăng nhập để nhận mã theo dõi HLF-XXXX công khai trên trang lab, rồi chỉnh sửa mẫu email có sẵn khi muốn liên hệ giảng viên.",
     },
   ],
   categories: [...labCategories],
@@ -208,34 +208,34 @@ export const DEFAULT_SITE_CONFIG: SiteConfigData = {
   ],
   generalFaq: [
     {
-      question: "Dữ liệu các phòng lab trên trang lấy từ đâu?",
+      question: "Dữ liệu phòng lab lấy từ đâu?",
       answer:
-        "Toàn bộ danh sách phòng thí nghiệm, trung tâm, tên trưởng phòng, địa chỉ phòng và email liên hệ (nếu có) được tổng hợp trực tiếp từ cổng thông tin chính thức của các trường, khoa và viện thuộc ĐHBK Hà Nội.",
+        "Danh sách phòng thí nghiệm, trung tâm, trưởng phòng, địa chỉ phòng và email liên hệ (nếu có) tổng hợp từ cổng thông tin chính thức của 9 trường, khoa và viện thuộc ĐHBK Hà Nội.",
     },
     {
-      question: "Câu hỏi ẩn danh có lưu tên, email hay địa chỉ IP của mình không?",
+      question: "Câu hỏi ẩn danh có cần đăng nhập hoặc lưu thông tin cá nhân không?",
       answer:
-        "Không. Hệ thống chỉ lưu mã phòng lab, nội dung câu hỏi, mã theo dõi (HLF-XXXX) và thời điểm gửi. Bạn không cần đăng nhập hay để lại thông tin cá nhân.",
+        "Không cần đăng nhập. Cơ sở dữ liệu chỉ lưu mã phòng lab, nội dung câu hỏi, mã theo dõi (HLF-XXXX) và thời điểm gửi. Vì nội dung hiển thị công khai trên trang hồ sơ lab, bạn không nên ghi họ tên, MSSV hay email trong câu hỏi.",
     },
     {
-      question: "Nhãn Chưa xác minh trên một số hồ sơ nghĩa là gì?",
+      question: "Nhãn Chưa xác minh nghĩa là gì?",
       answer:
-        "Nhiều trang giới thiệu lab chính thức không đăng email trực tiếp của trưởng phòng hoặc lịch tuyển sinh viên kỳ tới. Hệ thống không tự suy đoán mà gắn nhãn Chưa xác minh để bạn chủ động kiểm tra qua link nguồn hoặc đặt câu hỏi ẩn danh.",
+        "Nhiều trang giới thiệu lab của trường không đăng email trưởng phòng hoặc lịch tuyển kỳ tới. Thay vì tự đoán, trang gắn nhãn Chưa xác minh để bạn kiểm tra qua đường dẫn nguồn hoặc gửi câu hỏi ẩn danh.",
     },
     {
-      question: "Chức năng So sánh lab có tự chấm điểm hay xếp hạng không?",
+      question: "Bảng so sánh có chấm điểm hay xếp hạng không?",
       answer:
-        "Không. Bảng so sánh đặt tối đa 3 lab cạnh nhau theo cùng bộ tiêu chí trung lập (hướng nghiên cứu, nhiệm vụ mẫu, điều kiện, nhịp hoạt động, nguồn cập nhật) để bạn tự quyết định.",
+        "Không. Bảng đặt tối đa 3 phòng lab cạnh nhau theo cùng bộ tiêu chí (hướng nghiên cứu, nhiệm vụ mẫu, điều kiện, nhịp hoạt động, nguồn cập nhật) để bạn tự cân nhắc.",
     },
     {
-      question: "Mình học năm 1 hoặc năm 2 chưa từng làm nghiên cứu có nên hỏi lab không?",
+      question: "Sinh viên năm 1 hoặc năm 2 chưa từng nghiên cứu có nên hỏi lab không?",
       answer:
-        "Có. Nhiều lab và trung tâm nhận sinh viên từ năm 2 để làm quen qua bài tập nhỏ 3-4 tuần hoặc seminar mở. Bạn hãy xem mục Nhiệm vụ mẫu rồi gửi câu hỏi ẩn danh trước.",
+        "Có. Nhiều lab nhận sinh viên từ năm 2 qua bài tập làm quen 3-4 tuần hoặc seminar mở. Bạn hãy xem mục Ví dụ nhiệm vụ rồi gửi câu hỏi ẩn danh trước.",
     },
     {
-      question: "Khi muốn gửi email cho lab, mình cần chú ý gì?",
+      question: "Cần chú ý gì trước khi gửi email cho lab?",
       answer:
-        "Mở mục Mẫu email trên trang chi tiết lab. Nếu lab đã công bố email chính thức trên trang HUST, bạn có thể nhấn mở thẳng ứng dụng email; nếu chưa có email trực tiếp, hãy xem mục Kênh liên hệ hoặc gửi câu hỏi ẩn danh.",
+        "Mở mục Mẫu email trên trang chi tiết lab. Nếu trang trường có đăng email chính thức, bạn mở thẳng ứng dụng email; nếu chưa có email, hãy xem mục Kênh liên hệ hoặc gửi câu hỏi ẩn danh.",
     },
   ],
 };

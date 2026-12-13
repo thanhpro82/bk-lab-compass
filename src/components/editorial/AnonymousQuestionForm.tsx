@@ -1,30 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import Paper from "@mui/material/Paper";
-import Card from "@mui/material/Card";
-import CardContent from "@mui/material/CardContent";
 import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
 import Chip from "@mui/material/Chip";
 import Alert from "@mui/material/Alert";
 import AlertTitle from "@mui/material/AlertTitle";
-import Divider from "@mui/material/Divider";
 import CircularProgress from "@mui/material/CircularProgress";
 import Snackbar from "@mui/material/Snackbar";
 import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
-import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
-import SendRoundedIcon from "@mui/icons-material/SendRounded";
-import ShieldOutlinedIcon from "@mui/icons-material/ShieldOutlined";
-import CheckCircleRoundedIcon from "@mui/icons-material/CheckCircleRounded";
-import ContentCopyRoundedIcon from "@mui/icons-material/ContentCopyRounded";
-import ScheduleRoundedIcon from "@mui/icons-material/ScheduleRounded";
-import AutoAwesomeRoundedIcon from "@mui/icons-material/AutoAwesomeRounded";
 import JourneyStepper from "@/components/JourneyStepper";
 import { CACHE_KEYS, invalidateCache } from "@/lib/client-cache";
 import {
@@ -45,7 +34,11 @@ export default function AnonymousQuestionForm({
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submittedRecord, setSubmittedRecord] = useState<AnonymousQuestionRecord | null>(null);
-  const [copiedCode, setCopiedCode] = useState(false);
+  const [copyNotice, setCopyNotice] = useState<{
+    message: string;
+    severity: "success" | "warning";
+  } | null>(null);
+  const questionInputRef = useRef<HTMLTextAreaElement | null>(null);
 
   const trimmedLength = question.trim().length;
   const isLengthValid = trimmedLength >= 15 && trimmedLength <= 1000;
@@ -54,7 +47,8 @@ export default function AnonymousQuestionForm({
     event.preventDefault();
     const parsed = anonymousQuestionSchema.safeParse(question);
     if (!parsed.success) {
-      setError(parsed.error.issues[0]?.message ?? "Vui lòng kiểm tra lại nội dung câu hỏi.");
+      setError(parsed.error.issues[0]?.message ?? "Kiểm tra lại nội dung câu hỏi trước khi gửi.");
+      questionInputRef.current?.focus();
       return;
     }
 
@@ -78,7 +72,7 @@ export default function AnonymousQuestionForm({
       };
 
       if (!response.ok || !payload.ok || !payload.question) {
-        setError(payload.error ?? "Không thể gửi câu hỏi lúc này. Vui lòng thử lại sau.");
+        setError(payload.error ?? "Chưa gửi được câu hỏi lúc này. Thử lại sau vài phút.");
         return;
       }
 
@@ -86,7 +80,7 @@ export default function AnonymousQuestionForm({
       setSubmittedRecord(payload.question);
       setQuestion("");
     } catch {
-      setError("Không thể kết nối máy chủ. Vui lòng kiểm tra mạng và thử gửi lại.");
+      setError("Không kết nối được tới máy chủ. Kiểm tra mạng rồi thử gửi lại.");
     } finally {
       setSubmitting(false);
     }
@@ -95,194 +89,140 @@ export default function AnonymousQuestionForm({
   async function handleCopyReference(code: string) {
     try {
       await navigator.clipboard.writeText(code);
-      setCopiedCode(true);
+      setCopyNotice({
+        message: "Đã sao chép mã theo dõi.",
+        severity: "success",
+      });
     } catch {
-      setCopiedCode(false);
+      setCopyNotice({
+        message: "Trình duyệt chưa cấp quyền sao chép tự động. Hãy bôi đen mã để copy thủ công.",
+        severity: "warning",
+      });
     }
   }
 
   return (
-    <Box component="main">
+    <Box component="main" id="main-content">
       <JourneyStepper activeStep={2} />
 
-      <Container maxWidth="md" sx={{ pt: { xs: 2.5, md: 3.5 } }}>
+      <Container maxWidth="md" sx={{ pt: { xs: 3, md: 5 }, pb: { xs: 8, md: 12 } }}>
         <Button
           component={Link}
           href={`/labs/${lab.slug}`}
           size="small"
           startIcon={<ArrowBackRoundedIcon fontSize="small" />}
-          sx={{ mb: 2.5, color: paletteTokens.textSecondary }}
+          sx={{ mb: 3, px: 0, color: paletteTokens.textSecondary }}
         >
           Quay lại hồ sơ {lab.name}
         </Button>
 
-        <Paper variant="outlined" sx={{ p: { xs: 2.5, sm: 3.5 }, borderRadius: 5, bgcolor: paletteTokens.card, mb: 3 }}>
-          <Stack
-            direction={{ xs: "column", sm: "row" }}
-            spacing={2}
-            sx={{
-              justifyContent: "space-between",
-              alignItems: { xs: "flex-start", sm: "center" },
-            }}
-          >
-            <Box>
-              <Chip
-                size="small"
-                label={`${lab.category} · Hỏi đáp ẩn danh`}
-                sx={{ bgcolor: paletteTokens.tonal, color: paletteTokens.navy, mb: 1.5 }}
-              />
-              <Typography variant="h1" sx={{ fontSize: { xs: "1.7rem", sm: "2.2rem" } }}>
-                Đặt câu hỏi ẩn danh cho {lab.name}
-              </Typography>
-              <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
-                {lab.faculty}
-              </Typography>
-            </Box>
-
-            <Box
-              aria-hidden="true"
-              sx={{
-                width: 56,
-                height: 56,
-                borderRadius: "16px",
-                display: "grid",
-                placeItems: "center",
-                bgcolor: paletteTokens.navy,
-                color: "#FFFFFF",
-                fontFamily: 'var(--font-heading, "Plus Jakarta Sans"), sans-serif',
-                fontWeight: 800,
-                fontSize: "1rem",
-                flexShrink: 0,
-              }}
-            >
-              {lab.initials}
-            </Box>
-          </Stack>
-        </Paper>
+        <Box sx={{ mb: 4 }}>
+          <Typography variant="h1" sx={{ fontSize: { xs: "2rem", sm: "2.75rem" } }}>
+            Đặt câu hỏi ẩn danh cho {lab.name}
+          </Typography>
+          <Typography variant="body1" color="text.secondary" sx={{ mt: 1.5 }}>
+            {lab.faculty}, lĩnh vực {lab.category}.
+          </Typography>
+        </Box>
 
         {submittedRecord ? (
-          <Card sx={{ borderRadius: 5, borderColor: paletteTokens.successMain }}>
-            <CardContent sx={{ p: { xs: 3, sm: 4 } }}>
-              <Stack spacing={2.5} aria-live="polite">
-                <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
-                  <CheckCircleRoundedIcon sx={{ fontSize: 34, color: paletteTokens.successMain }} />
-                  <Box>
-                    <Chip
-                      size="small"
-                      label="Đã gửi ẩn danh thành công"
-                      sx={{
-                        bgcolor: paletteTokens.successBg,
-                        color: paletteTokens.successMain,
-                        mb: 0.75,
-                      }}
-                    />
-                    <Typography variant="h4" sx={{ fontSize: { xs: "1.35rem", sm: "1.6rem" } }}>
-                      Biên nhận câu hỏi ẩn danh
-                    </Typography>
-                  </Box>
-                </Stack>
+          <Box sx={{ p: { xs: 3, sm: 4.5 }, bgcolor: paletteTokens.card }}>
+            <Stack spacing={3} aria-live="polite">
+              <Box>
+                <Typography variant="h2">Biên nhận câu hỏi ẩn danh</Typography>
+                <Typography variant="body1" color="text.secondary" sx={{ mt: 1, maxWidth: "56ch" }}>
+                  Câu hỏi đã hiển thị công khai tại mục Hỏi đáp trên trang hồ sơ {lab.name}. Lưu mã
+                  bên dưới để đối chiếu khi có phản hồi.
+                </Typography>
+              </Box>
 
-                <Paper
+              <Box
+                sx={{
+                  p: 3,
+                  bgcolor: paletteTokens.tonal,
+                  display: "flex",
+                  flexDirection: { xs: "column", sm: "row" },
+                  justifyContent: "space-between",
+                  alignItems: { xs: "flex-start", sm: "center" },
+                  gap: 2,
+                }}
+              >
+                <Box>
+                  <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700 }}>
+                    Mã theo dõi câu hỏi
+                  </Typography>
+                  <Typography
+                    variant="h2"
+                    className="hlf-tabular"
+                    sx={{ letterSpacing: "0.04em", color: paletteTokens.navy, mt: 0.5 }}
+                  >
+                    {submittedRecord.referenceCode}
+                  </Typography>
+                </Box>
+
+                <Button
+                  size="small"
                   variant="outlined"
-                  sx={{
-                    p: 2.5,
-                    borderRadius: 4,
-                    bgcolor: paletteTokens.tonal,
-                    display: "flex",
-                    flexDirection: { xs: "column", sm: "row" },
-                    justifyContent: "space-between",
-                    alignItems: { xs: "flex-start", sm: "center" },
-                    gap: 2,
-                  }}
+                  onClick={() => void handleCopyReference(submittedRecord.referenceCode)}
                 >
-                  <Box>
-                    <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700 }}>
-                      Mã theo dõi câu hỏi
-                    </Typography>
-                    <Typography
-                      variant="h4"
-                      sx={{
-                        fontFamily: 'var(--font-heading, "Plus Jakarta Sans"), sans-serif',
-                        fontWeight: 800,
-                        letterSpacing: "0.04em",
-                        color: paletteTokens.navy,
-                      }}
-                    >
-                      {submittedRecord.referenceCode}
-                    </Typography>
-                  </Box>
+                  Sao chép mã
+                </Button>
+              </Box>
 
-                  <Button
-                    size="small"
-                    variant="outlined"
-                    startIcon={<ContentCopyRoundedIcon fontSize="small" />}
-                    onClick={() => void handleCopyReference(submittedRecord.referenceCode)}
-                  >
-                    Sao chép mã
-                  </Button>
-                </Paper>
+              <Box sx={{ p: 3, bgcolor: paletteTokens.paper }}>
+                <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700, display: "block", mb: 1 }}>
+                  Nội dung bạn đã gửi
+                </Typography>
+                <Typography variant="body1" sx={{ color: paletteTokens.navy, whiteSpace: "pre-line" }}>
+                  {submittedRecord.question}
+                </Typography>
+              </Box>
 
-                <Alert severity="info" icon={<ScheduleRoundedIcon />}>
-                  <AlertTitle sx={{ fontWeight: 700 }}>Dự kiến phản hồi trong 24-48 giờ</AlertTitle>
-                  Thành viên xác minh của {lab.name} sẽ trả lời công khai ngay trên mục Hỏi đáp của trang hồ sơ lab. Hãy lưu lại mã{" "}
-                  <strong>{submittedRecord.referenceCode}</strong> để tiện đối chiếu.
-                </Alert>
-
-                <Paper variant="outlined" sx={{ p: 2.5, borderRadius: 4, bgcolor: paletteTokens.paper }}>
-                  <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700, display: "block", mb: 0.75 }}>
-                    Nội dung bạn đã gửi
-                  </Typography>
-                  <Typography variant="body1" sx={{ color: paletteTokens.navy, whiteSpace: "pre-line" }}>
-                    {submittedRecord.question}
-                  </Typography>
-                </Paper>
-
-                <Divider />
-
-                <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5}>
-                  <Button
-                    component={Link}
-                    href={`/labs/${lab.slug}#qa`}
-                    variant="contained"
-                    color="primary"
-                    size="large"
-                    endIcon={<ArrowForwardRoundedIcon />}
-                  >
-                    Xem câu hỏi trên trang lab
-                  </Button>
-                  <Button
-                    variant="outlined"
-                    color="primary"
-                    size="large"
-                    onClick={() => setSubmittedRecord(null)}
-                  >
-                    Đặt câu hỏi khác
-                  </Button>
-                </Stack>
+              <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+                <Button
+                  component={Link}
+                  href={`/labs/${lab.slug}#qa`}
+                  variant="contained"
+                  color="primary"
+                  size="large"
+                >
+                  Xem câu hỏi trên trang lab
+                </Button>
+                <Button
+                  variant="outlined"
+                  color="primary"
+                  size="large"
+                  onClick={() => setSubmittedRecord(null)}
+                >
+                  Đặt câu hỏi khác
+                </Button>
               </Stack>
-            </CardContent>
-          </Card>
+            </Stack>
+          </Box>
         ) : (
           <Stack spacing={3}>
-            <Alert severity="info" icon={<ShieldOutlinedIcon />}>
-              <AlertTitle sx={{ fontWeight: 700 }}>Cam kết ẩn danh tuyệt đối</AlertTitle>
-              Hệ thống không yêu cầu đăng nhập và không lưu họ tên, email, mã số sinh viên hay địa chỉ IP. Chỉ mã phòng lab, nội dung câu hỏi và mã theo dõi ngẫu nhiên được lưu để thành viên lab giải đáp.
+            <Alert severity="info">
+              <AlertTitle sx={{ fontWeight: 700 }}>Không cần đăng nhập, câu hỏi hiển thị công khai</AlertTitle>
+              Biểu mẫu không thu thập họ tên, email hay mã số sinh viên; cơ sở dữ liệu chỉ lưu mã
+              phòng lab, nội dung câu hỏi, mã theo dõi ngẫu nhiên và thời điểm gửi. Vì câu hỏi sẽ
+              hiển thị công khai trên trang hồ sơ lab, bạn không nên ghi tên thật, MSSV, số điện
+              thoại hay email trong nội dung.
             </Alert>
 
-            <Paper
+            <Box
               component="form"
               onSubmit={(event) => void handleSubmit(event)}
               noValidate
-              variant="outlined"
-              sx={{ p: { xs: 2.5, sm: 3.5 }, borderRadius: 5, bgcolor: paletteTokens.card }}
+              sx={{ p: { xs: 3, sm: 4 }, bgcolor: paletteTokens.card }}
             >
-              <Stack spacing={2.5}>
+              <Stack spacing={3}>
                 <Box>
-                  <Typography variant="h6" gutterBottom>
+                  <Typography variant="h2" gutterBottom>
                     Viết câu hỏi của bạn
                   </Typography>
-                  <Typography variant="body2" color="text.secondary">
-                    Nêu rõ năm học hoặc môn nền hiện có để thành viên {lab.name} tư vấn sát thực tế nhất.
+                  <Typography variant="body1" color="text.secondary" sx={{ maxWidth: "56ch" }}>
+                    Ghi rõ năm học và các môn bạn đã học để thành viên {lab.name} trả lời sát với
+                    trình độ hiện tại.
                   </Typography>
                 </Box>
 
@@ -294,9 +234,12 @@ export default function AnonymousQuestionForm({
 
                 <TextField
                   id="lab-question"
+                  name="question"
                   label="Nội dung câu hỏi của bạn"
-                  placeholder="Ví dụ: Em học năm 2 ngành Kỹ thuật máy tính, mới biết C++ cơ bản. Em cần chuẩn bị thêm gì để tham gia bài tập thử việc 3 tuần đầu của lab ạ?"
+                  placeholder="Ví dụ: Em học năm 2 ngành Kỹ thuật máy tính, mới biết C++ cơ bản. Em cần chuẩn bị thêm gì cho bài tập làm quen 3 tuần đầu của lab ạ?"
                   value={question}
+                  inputRef={questionInputRef}
+                  required
                   onChange={(event) => {
                     setQuestion(event.target.value);
                     if (error) setError("");
@@ -319,12 +262,13 @@ export default function AnonymousQuestionForm({
                         justifyContent: "space-between",
                         alignItems: "center",
                         width: "100%",
-                        mt: 0.5,
+                        mt: 0.75,
                       }}
                     >
                       <span>Độ dài hợp lệ: 15 đến 1.000 ký tự.</span>
                       <Box
                         component="span"
+                        className="hlf-tabular"
                         sx={{
                           fontWeight: 700,
                           color: isLengthValid
@@ -341,35 +285,31 @@ export default function AnonymousQuestionForm({
                 />
 
                 <Box>
-                  <Stack direction="row" spacing={0.75} sx={{ alignItems: "center", mb: 1.25 }}>
-                    <AutoAwesomeRoundedIcon sx={{ fontSize: 18, color: paletteTokens.goldDark }} />
-                    <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
-                      Gợi ý câu hỏi nhanh (chọn để điền sẵn)
-                    </Typography>
-                  </Stack>
+                  <Typography component="h3" variant="subtitle2" sx={{ mb: 1.5, color: paletteTokens.navy }}>
+                    Câu hỏi gợi ý (chọn để điền nhanh)
+                  </Typography>
                   <Stack direction="row" useFlexGap spacing={1} sx={{ flexWrap: "wrap" }}>
                     {suggestions.map((suggestion) => (
                       <Chip
                         key={suggestion}
                         label={suggestion}
                         clickable
-                        variant="outlined"
                         onClick={() => {
                           setQuestion(suggestion);
                           setError("");
                         }}
                         sx={{
-                          height: "auto",
-                          py: 0.75,
+                          py: 1,
                           px: 0.5,
-                          borderRadius: "12px",
+                          bgcolor: paletteTokens.paper,
+                          color: paletteTokens.navy,
+                          fontWeight: 500,
                           "& .MuiChip-label": {
                             whiteSpace: "normal",
-                            lineHeight: 1.4,
+                            lineHeight: 1.45,
                           },
                           "&:hover": {
                             bgcolor: paletteTokens.tonal,
-                            borderColor: paletteTokens.navy,
                           },
                         }}
                       />
@@ -377,18 +317,17 @@ export default function AnonymousQuestionForm({
                   </Stack>
                 </Box>
 
-                <Divider />
-
                 <Stack
                   direction={{ xs: "column", sm: "row" }}
                   spacing={2}
                   sx={{
                     justifyContent: "space-between",
                     alignItems: { xs: "stretch", sm: "center" },
+                    pt: 1,
                   }}
                 >
-                  <Typography variant="caption" color="text.secondary">
-                    Câu hỏi sau khi gửi sẽ nhận mã HLF-XXXX và hiển thị ở mục Hỏi đáp của lab.
+                  <Typography variant="caption" color="text.secondary" sx={{ maxWidth: "42ch" }}>
+                    Sau khi gửi, câu hỏi nhận mã HLF-XXXX và hiển thị ở mục Hỏi đáp của trang lab.
                   </Typography>
 
                   <Button
@@ -397,32 +336,30 @@ export default function AnonymousQuestionForm({
                     color="primary"
                     size="large"
                     disabled={submitting}
-                    endIcon={
-                      submitting ? (
-                        <CircularProgress size={18} color="inherit" />
-                      ) : (
-                        <SendRoundedIcon fontSize="small" />
-                      )
-                    }
+                    startIcon={submitting ? <CircularProgress size={18} color="inherit" /> : undefined}
                     sx={{ flexShrink: 0 }}
                   >
                     {submitting ? "Đang gửi..." : "Gửi câu hỏi ẩn danh"}
                   </Button>
                 </Stack>
               </Stack>
-            </Paper>
+            </Box>
           </Stack>
         )}
       </Container>
 
       <Snackbar
-        open={copiedCode}
-        autoHideDuration={2500}
-        onClose={() => setCopiedCode(false)}
+        open={Boolean(copyNotice)}
+        autoHideDuration={3000}
+        onClose={() => setCopyNotice(null)}
         anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
       >
-        <Alert severity="success" variant="filled" onClose={() => setCopiedCode(false)}>
-          Đã sao chép mã theo dõi.
+        <Alert
+          severity={copyNotice?.severity ?? "success"}
+          variant="filled"
+          onClose={() => setCopyNotice(null)}
+        >
+          {copyNotice?.message}
         </Alert>
       </Snackbar>
     </Box>

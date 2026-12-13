@@ -3,6 +3,10 @@ import { createElement } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import MuiProvider from "@/components/MuiProvider";
 import AnonymousQuestionForm from "@/components/editorial/AnonymousQuestionForm";
+import { RecruitmentBadge, VerificationBadge } from "@/components/LabBadges";
+import { filterCompareOptions } from "@/components/LabCompareView";
+import { buildDefaultAnsweredBy } from "@/components/LabQaSection";
+import { memberReplyInputSchema } from "@/lib/labs";
 import {
   CACHE_KEYS,
   CACHE_TTL_MS,
@@ -88,7 +92,7 @@ describe("anonymous question submission form (MUI)", () => {
     });
 
     expect(screen.getAllByText("HLF-7K2M").length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText(/24-48 giờ/i)).toBeInTheDocument();
+    expect(screen.getByText(/hiển thị công khai tại mục Hỏi đáp/i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /xem câu hỏi trên trang lab/i })).toHaveAttribute(
       "href",
       `/labs/${sampleLab.slug}#qa`,
@@ -104,5 +108,47 @@ describe("anonymous question submission form (MUI)", () => {
       labSlug: sampleLab.slug,
       question: submittedText,
     });
+  });
+
+  it("filters compare autocomplete options by faculty, head, and Vietnamese accent-insensitive keywords", () => {
+    const byFaculty = filterCompareOptions(HUST_REAL_LABS, "SoICT");
+    expect(byFaculty.some((lab) => lab.slug === "bk-ai")).toBe(true);
+    expect(byFaculty.some((lab) => lab.slug === "bkcs")).toBe(true);
+
+    const byTopicWithoutAccents = filterCompareOptions(HUST_REAL_LABS, "cam bien");
+    expect(byTopicWithoutAccents.some((lab) => lab.slug === "sensor-lab")).toBe(true);
+  });
+
+  it("keeps default reply attribution within 80-char schema limits for every HUST lab", () => {
+    for (const lab of HUST_REAL_LABS) {
+      const answeredBy = buildDefaultAnsweredBy(lab.name);
+      expect(answeredBy.length).toBeLessThanOrEqual(80);
+      expect(
+        memberReplyInputSchema.safeParse({
+          answeredBy,
+          answer: "Nhóm mở đợt trao đổi đầu kỳ và gửi bài tập làm quen sau buổi gặp.",
+        }).success,
+      ).toBe(true);
+    }
+  });
+
+  it("disambiguates recruitment and verification badges on partial labs", () => {
+    render(
+      createElement(
+        MuiProvider,
+        null,
+        createElement("div", null, [
+          createElement(RecruitmentBadge, { key: "rec", status: "Chưa xác minh" }),
+          createElement(VerificationBadge, {
+            key: "ver",
+            status: "partial",
+            unverifiedFields: ["Email liên hệ", "Lịch tuyển"],
+          }),
+        ]),
+      ),
+    );
+
+    expect(screen.getByText("Lịch tuyển: Chưa rõ")).toBeInTheDocument();
+    expect(screen.getByText("Thiếu 2 mục")).toBeInTheDocument();
   });
 });

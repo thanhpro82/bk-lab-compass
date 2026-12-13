@@ -26,7 +26,7 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "HUST Lab Finder, cổng tra cứu phòng lab Đại học Bách khoa Hà Nội",
+        alt: "HUST Lab Finder, danh bạ phòng lab Đại học Bách khoa Hà Nội",
       },
     ],
   },
@@ -45,6 +45,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <AppRouterCacheProvider>
           <MuiProvider>
+            <a href="#main-content" className="hlf-skip-link">
+              Bỏ qua điều hướng
+            </a>
             <SiteHeader />
             {children}
             <SiteFooter

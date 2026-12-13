@@ -2,17 +2,17 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import Paper from "@mui/material/Paper";
 import Autocomplete from "@mui/material/Autocomplete";
 import TextField from "@mui/material/TextField";
 import Chip from "@mui/material/Chip";
 import Button from "@mui/material/Button";
 import Alert from "@mui/material/Alert";
+import Snackbar from "@mui/material/Snackbar";
 import Table from "@mui/material/Table";
 import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
@@ -20,25 +20,32 @@ import TableBody from "@mui/material/TableBody";
 import TableRow from "@mui/material/TableRow";
 import TableCell from "@mui/material/TableCell";
 import IconButton from "@mui/material/IconButton";
-import Divider from "@mui/material/Divider";
 import Tooltip from "@mui/material/Tooltip";
 import CircularProgress from "@mui/material/CircularProgress";
 import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
-import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
-import CompareArrowsRoundedIcon from "@mui/icons-material/CompareArrowsRounded";
-import BalanceRoundedIcon from "@mui/icons-material/BalanceRounded";
-import WarningAmberRoundedIcon from "@mui/icons-material/WarningAmberRounded";
-import CheckCircleOutlineRoundedIcon from "@mui/icons-material/CheckCircleOutlineRounded";
+import OpenInNewRoundedIcon from "@mui/icons-material/OpenInNewRounded";
 import RefreshRoundedIcon from "@mui/icons-material/RefreshRounded";
-import BoltRoundedIcon from "@mui/icons-material/BoltRounded";
 import JourneyStepper from "@/components/JourneyStepper";
 import { formatDateVi, RecruitmentBadge, VerificationBadge } from "@/components/LabBadges";
-import type { Lab } from "@/lib/labs";
+import { filterLabs, type Lab } from "@/lib/labs";
 import { useCachedCatalog, type CachedCatalogPayload } from "@/lib/use-cached-data";
 import { paletteTokens } from "@/theme/theme";
 
 const MAX_LABS = 3;
+
+const COMPARE_PRESETS = [
+  { label: "BK.AI, SIGM và AI4LIFE", slugs: ["bk-ai", "sigm", "ai4life-hust"] },
+  { label: "MOCAR, Robot SME và BK-IAV", slugs: ["mocar", "robot-thong-minh-sme", "bk-iav"] },
+  { label: "BKCS, Sensor Lab và MNC Lab", slugs: ["bkcs", "sensor-lab", "mnc-lab"] },
+] as const;
+
+export function filterCompareOptions(options: Lab[], inputValue: string): Lab[] {
+  const trimmed = inputValue.trim();
+  if (!trimmed) return options;
+  const matchedSlugs = new Set(filterLabs(trimmed, "Tất cả", options).map((lab) => lab.slug));
+  return options.filter((lab) => matchedSlugs.has(lab.slug));
+}
 
 export default function LabCompareView({
   initialCatalog,
@@ -51,14 +58,26 @@ export default function LabCompareView({
   const {
     data: catalog,
     isRefreshing,
-    isFromCache,
     refresh,
   } = useCachedCatalog(initialCatalog);
 
   const allLabs = catalog.labs;
+  const initialSelectionKey = initialSelectedSlugs.join(",");
   const [selectedSlugs, setSelectedSlugs] = useState<string[]>(
     initialSelectedSlugs.slice(0, MAX_LABS),
   );
+  const [refreshNotice, setRefreshNotice] = useState<{
+    message: string;
+    severity: "info" | "warning";
+  } | null>(null);
+
+  useEffect(() => {
+    setSelectedSlugs(
+      initialSelectionKey
+        ? initialSelectionKey.split(",").filter(Boolean).slice(0, MAX_LABS)
+        : [],
+    );
+  }, [initialSelectionKey]);
 
   const selectedLabs = useMemo(
     () =>
@@ -68,82 +87,93 @@ export default function LabCompareView({
     [selectedSlugs, allLabs],
   );
 
+  const selectedValidSlugs = useMemo(
+    () => selectedLabs.map((lab) => lab.slug),
+    [selectedLabs],
+  );
+
   function updateSelection(nextSlugs: string[]) {
-    const uniqueLimited = Array.from(new Set(nextSlugs)).slice(0, MAX_LABS);
+    const validLookup = new Set(allLabs.map((lab) => lab.slug));
+    const uniqueLimited = Array.from(new Set(nextSlugs))
+      .filter((slug) => validLookup.has(slug))
+      .slice(0, MAX_LABS);
     setSelectedSlugs(uniqueLimited);
     const queryString = uniqueLimited.length > 0 ? `?labs=${uniqueLimited.join(",")}` : "";
     router.replace(`/compare${queryString}`, { scroll: false });
   }
 
   function removeLab(slug: string) {
-    updateSelection(selectedSlugs.filter((item) => item !== slug));
+    updateSelection(selectedValidSlugs.filter((item) => item !== slug));
   }
 
-  const quickPresets = useMemo(
-    () => [
-      { label: "BK.AI + SIGM + AI4LIFE", slugs: ["bk-ai", "sigm", "ai4life-hust"] },
-      { label: "MOCAR + Robot SME + BK-IAV", slugs: ["mocar", "robot-thong-minh-sme", "bk-iav"] },
-      { label: "BKCS + Sensor Lab + MNC Lab", slugs: ["bkcs", "sensor-lab", "mnc-lab"] },
-    ],
-    [],
-  );
+  async function handleRefresh() {
+    try {
+      await refresh();
+      setRefreshNotice({
+        message: "Đã cập nhật dữ liệu danh bạ so sánh.",
+        severity: "info",
+      });
+    } catch {
+      setRefreshNotice({
+        message: "Không thể làm mới danh bạ lúc này. Đang giữ dữ liệu hiện có.",
+        severity: "warning",
+      });
+    }
+  }
+
+  const quickPresets = useMemo(() => {
+    const validLookup = new Set(allLabs.map((lab) => lab.slug));
+    return COMPARE_PRESETS.map((preset) => ({
+      label: preset.label,
+      slugs: preset.slugs.filter((slug) => validLookup.has(slug)),
+    })).filter((preset) => preset.slugs.length >= 2);
+  }, [allLabs]);
+
+  const starterSlugs = useMemo(() => {
+    const preferred = ["bk-ai", "sensor-lab", "mnc-lab"].filter((slug) =>
+      allLabs.some((lab) => lab.slug === slug),
+    );
+    if (preferred.length >= 2) return preferred;
+    return allLabs.slice(0, MAX_LABS).map((lab) => lab.slug);
+  }, [allLabs]);
 
   return (
-    <Box component="main">
+    <Box component="main" id="main-content">
       <JourneyStepper activeStep={0} />
 
-      <Container maxWidth="lg" sx={{ pt: { xs: 2.5, md: 3.5 } }}>
+      <Container maxWidth="lg" sx={{ pt: { xs: 3, md: 4.5 }, pb: { xs: 8, md: 12 } }}>
         <Button
           component={Link}
           href="/#danh-ba-lab"
           size="small"
           startIcon={<ArrowBackRoundedIcon fontSize="small" />}
-          sx={{ mb: 2.5, color: paletteTokens.textSecondary }}
+          sx={{ mb: 3, px: 0, color: paletteTokens.textSecondary }}
         >
           Quay lại danh bạ {allLabs.length} lab
         </Button>
 
-        <Paper variant="outlined" sx={{ p: { xs: 2.5, sm: 3.5 }, borderRadius: 5, bgcolor: paletteTokens.card, mb: 3 }}>
-          <Stack spacing={2.25}>
+        <Box sx={{ p: { xs: 3, sm: 4.5 }, bgcolor: paletteTokens.card, mb: 4 }}>
+          <Stack spacing={3}>
             <Box>
               <Stack
                 direction="row"
-                useFlexGap
-                spacing={1}
-                sx={{ flexWrap: "wrap", alignItems: "center", mb: 1.5 }}
+                spacing={1.5}
+                sx={{ justifyContent: "space-between", alignItems: "flex-start" }}
               >
-                <Chip
-                  size="small"
-                  icon={<CompareArrowsRoundedIcon sx={{ fontSize: "16px !important" }} />}
-                  label="So sánh trung lập tối đa 3 phòng lab"
-                  sx={{ bgcolor: paletteTokens.tonal, color: paletteTokens.navy }}
-                />
-                <Tooltip
-                  title={
-                    isFromCache
-                      ? "Đang dùng danh bạ lưu đệm trình duyệt (10 phút)."
-                      : "Đã đồng bộ trực tiếp từ MongoDB Atlas."
-                  }
-                  arrow
-                >
-                  <Chip
-                    size="small"
-                    icon={<BoltRoundedIcon sx={{ fontSize: "15px !important" }} />}
-                    label={isFromCache ? "Cache trình duyệt" : "MongoDB trực tiếp"}
-                    variant="outlined"
-                    sx={{ fontSize: "0.75rem" }}
-                  />
-                </Tooltip>
-                <Tooltip title="Làm mới danh sách lab từ MongoDB" arrow>
+                <Typography variant="h1" sx={{ fontSize: { xs: "2rem", sm: "2.75rem" } }}>
+                  So sánh phòng lab cạnh nhau
+                </Typography>
+
+                <Tooltip title="Cập nhật danh sách lab mới nhất" arrow>
                   <IconButton
                     size="small"
                     aria-label="Làm mới dữ liệu so sánh"
-                    onClick={() => void refresh()}
+                    onClick={() => void handleRefresh()}
                     disabled={isRefreshing}
-                    sx={{ border: `1px solid ${paletteTokens.hairline}` }}
+                    sx={{ bgcolor: paletteTokens.paper, borderRadius: "2px", mt: 0.5 }}
                   >
                     {isRefreshing ? (
-                      <CircularProgress size={15} color="inherit" />
+                      <CircularProgress size={16} color="inherit" />
                     ) : (
                       <RefreshRoundedIcon fontSize="small" />
                     )}
@@ -151,16 +181,15 @@ export default function LabCompareView({
                 </Tooltip>
               </Stack>
 
-              <Typography variant="h1" sx={{ fontSize: { xs: "1.75rem", sm: "2.35rem" } }}>
-                So sánh phòng lab cạnh nhau
-              </Typography>
-              <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
-                Chọn tối đa 3 phòng lab HUST trong số {allLabs.length} đơn vị để đối chiếu cùng bộ 8 tiêu chí thực tế trước khi đặt câu hỏi hoặc nộp hồ sơ.
+              <Typography variant="body1" color="text.secondary" sx={{ mt: 1.5, maxWidth: "60ch" }}>
+                Chọn tối đa 3 trong số {allLabs.length} phòng lab HUST để đối chiếu 8 tiêu chí thực
+                tế trước khi đặt câu hỏi hoặc gửi mail.
               </Typography>
             </Box>
 
-            <Alert severity="info" icon={<BalanceRoundedIcon />}>
-              Bảng so sánh chỉ trình bày dữ liệu trung lập từ hồ sơ lab. Hệ thống không tự chấm điểm, không gắn nhãn lab tốt nhất và không xếp hạng.
+            <Alert severity="info">
+              Bảng đặt tối đa 3 phòng lab cạnh nhau theo cùng tiêu chí. Trang không chấm điểm hay
+              xếp hạng.
             </Alert>
 
             <Autocomplete
@@ -168,9 +197,10 @@ export default function LabCompareView({
               options={allLabs}
               value={selectedLabs}
               getOptionLabel={(option) => `${option.name} (${option.category})`}
+              filterOptions={(options, state) => filterCompareOptions(options, state.inputValue)}
               isOptionEqualToValue={(option, value) => option.slug === value.slug}
               getOptionDisabled={(option) =>
-                selectedSlugs.length >= MAX_LABS && !selectedSlugs.includes(option.slug)
+                selectedLabs.length >= MAX_LABS && !selectedValidSlugs.includes(option.slug)
               }
               onChange={(_event, newValue) => {
                 updateSelection(newValue.slice(0, MAX_LABS).map((lab) => lab.slug));
@@ -183,7 +213,7 @@ export default function LabCompareView({
                   placeholder={
                     selectedLabs.length >= MAX_LABS
                       ? "Đã chọn đủ 3 phòng lab"
-                      : "Gõ tên lab, viện hoặc lĩnh vực để thêm vào bảng..."
+                      : "Gõ tên lab, viện hoặc lĩnh vực để thêm vào bảng"
                   }
                 />
               )}
@@ -192,11 +222,11 @@ export default function LabCompareView({
                 return (
                   <Box component="li" key={key} {...rest}>
                     <Stack sx={{ width: "100%" }}>
-                      <Typography variant="body2" sx={{ fontWeight: 700, color: paletteTokens.navy }}>
+                      <Typography variant="body1" sx={{ fontWeight: 700, color: paletteTokens.navy }}>
                         {option.name}
                       </Typography>
                       <Typography variant="caption" color="text.secondary">
-                        {option.faculty} · {option.category} · {option.recruitmentStatus}
+                        {option.faculty}, {option.category} ({option.recruitmentStatus})
                       </Typography>
                     </Stack>
                   </Box>
@@ -214,9 +244,12 @@ export default function LabCompareView({
                   label={preset.label}
                   size="small"
                   clickable
-                  variant="outlined"
                   onClick={() => updateSelection(preset.slugs)}
-                  sx={{ "&:hover": { bgcolor: paletteTokens.tonal } }}
+                  sx={{
+                    bgcolor: paletteTokens.paper,
+                    color: paletteTokens.navy,
+                    "&:hover": { bgcolor: paletteTokens.tonal },
+                  }}
                 />
               ))}
               {selectedLabs.length > 0 && (
@@ -226,63 +259,76 @@ export default function LabCompareView({
               )}
             </Stack>
           </Stack>
-        </Paper>
+        </Box>
 
         {selectedLabs.length === 0 ? (
-          <Paper
-            variant="outlined"
-            sx={{
-              p: { xs: 4, sm: 6 },
-              borderRadius: 5,
-              textAlign: "center",
-              bgcolor: paletteTokens.card,
-              borderStyle: "dashed",
-            }}
-          >
-            <Typography variant="h5" gutterBottom>
-              Bạn chưa chọn phòng lab nào để đối chiếu.
+          <Box sx={{ p: { xs: 4, sm: 6 }, bgcolor: paletteTokens.card }}>
+            <Typography variant="h2" gutterBottom>
+              Bạn chưa chọn phòng lab nào
             </Typography>
-            <Typography variant="body2" color="text.secondary" sx={{ mb: 3, maxWidth: 480, mx: "auto" }}>
-              Chọn 2 hoặc 3 phòng lab ở ô tìm kiếm phía trên hoặc bấm một bộ gợi ý để xem bảng so sánh chi tiết.
+            <Typography variant="body1" color="text.secondary" sx={{ mb: 3, maxWidth: "54ch" }}>
+              Chọn 2 hoặc 3 phòng lab ở ô tìm kiếm phía trên, hoặc chọn một tổ hợp gợi ý để mở bảng
+              đối chiếu.
             </Typography>
             <Button
               variant="contained"
-              onClick={() => updateSelection(["bk-ai", "sensor-lab", "mnc-lab"])}
+              onClick={() => updateSelection(starterSlugs)}
+              disabled={starterSlugs.length === 0}
             >
               Xem thử BK.AI, Sensor Lab và MNC Lab
             </Button>
-          </Paper>
+          </Box>
         ) : (
-          <TableContainer
-            component={Paper}
-            variant="outlined"
-            sx={{ borderRadius: 5, bgcolor: paletteTokens.card, overflowX: "auto" }}
-          >
-            <Table aria-label="Bảng so sánh phòng lab HUST" sx={{ minWidth: 680 }}>
-              <TableHead>
-                <TableRow>
-                  <TableCell sx={{ width: 200, minWidth: 175 }}>Tiêu chí đối chiếu</TableCell>
-                  {selectedLabs.map((lab) => (
-                    <TableCell key={lab.slug} sx={{ minWidth: 250 }}>
-                      <Stack
-                        direction="row"
-                        spacing={1}
-                        sx={{ justifyContent: "space-between", alignItems: "flex-start" }}
+          <Box>
+            <Typography
+              variant="caption"
+              color="text.secondary"
+              sx={{ display: { xs: "block", md: "none" }, mb: 1.5 }}
+            >
+              Vuốt ngang bảng để xem đầy đủ các cột so sánh.
+            </Typography>
+            <TableContainer sx={{ bgcolor: paletteTokens.card, overflowX: "auto" }}>
+              <Table
+                aria-label="Bảng so sánh phòng lab HUST"
+                sx={{ minWidth: { xs: 680, lg: "100%" }, tableLayout: { lg: "fixed" } }}
+              >
+                <TableHead>
+                  <TableRow>
+                    <TableCell
+                      scope="col"
+                      sx={{
+                        width: { lg: 190 },
+                        minWidth: 160,
+                        position: { sm: "sticky" },
+                        left: 0,
+                        zIndex: 2,
+                      }}
+                    >
+                      Tiêu chí đối chiếu
+                    </TableCell>
+                    {selectedLabs.map((lab) => (
+                      <TableCell
+                        key={lab.slug}
+                        scope="col"
+                        sx={{ minWidth: 210, overflowWrap: "anywhere" }}
                       >
-                        <Box>
-                          <Chip
-                            size="small"
-                            label={lab.category}
-                            sx={{ bgcolor: paletteTokens.card, color: paletteTokens.navy, mb: 0.75 }}
-                          />
-                          <Typography variant="subtitle1" sx={{ fontWeight: 800, color: paletteTokens.navy }}>
-                            <Link href={`/labs/${lab.slug}`}>{lab.name}</Link>
-                          </Typography>
-                          <Typography variant="caption" color="text.secondary" sx={{ display: "block" }}>
+                        <Stack
+                          direction="row"
+                          spacing={1}
+                          sx={{ justifyContent: "space-between", alignItems: "flex-start" }}
+                        >
+                          <Box>
+                            <Typography variant="caption" color="text.secondary" sx={{ display: "block", mb: 0.5 }}>
+                              {lab.category}
+                            </Typography>
+                            <Typography component="h2" variant="h3" sx={{ color: paletteTokens.navy }}>
+                              <Link href={`/labs/${lab.slug}`}>{lab.name}</Link>
+                            </Typography>
+                          <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 0.5 }}>
                             {lab.faculty}
                           </Typography>
                           {lab.labHead && (
-                            <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 0.25 }}>
+                            <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 0.5 }}>
                               Phụ trách: {lab.labHead}
                             </Typography>
                           )}
@@ -302,12 +348,12 @@ export default function LabCompareView({
 
               <TableBody>
                 <TableRow>
-                  <TableCell sx={{ fontWeight: 700, bgcolor: paletteTokens.paper }}>
+                  <TableCell component="th" scope="row" sx={{ fontWeight: 700, bgcolor: paletteTokens.paper }}>
                     Hướng nghiên cứu
                   </TableCell>
                   {selectedLabs.map((lab) => (
                     <TableCell key={lab.slug}>
-                      <Typography variant="body2" sx={{ mb: 1.5 }}>
+                      <Typography variant="body1" sx={{ mb: 1.5 }}>
                         {lab.summary}
                       </Typography>
                       <Stack direction="row" useFlexGap spacing={0.75} sx={{ flexWrap: "wrap" }}>
@@ -316,13 +362,7 @@ export default function LabCompareView({
                             key={topic}
                             label={topic}
                             size="small"
-                            sx={{
-                              borderRadius: "8px",
-                              bgcolor: paletteTokens.tonal,
-                              color: paletteTokens.navy,
-                              fontSize: "0.75rem",
-                              height: 25,
-                            }}
+                            sx={{ bgcolor: paletteTokens.paper, color: paletteTokens.navy, fontWeight: 500 }}
                           />
                         ))}
                       </Stack>
@@ -331,7 +371,7 @@ export default function LabCompareView({
                 </TableRow>
 
                 <TableRow>
-                  <TableCell sx={{ fontWeight: 700, bgcolor: paletteTokens.paper }}>
+                  <TableCell component="th" scope="row" sx={{ fontWeight: 700, bgcolor: paletteTokens.paper }}>
                     Trạng thái tuyển
                   </TableCell>
                   {selectedLabs.map((lab) => (
@@ -339,29 +379,27 @@ export default function LabCompareView({
                       <Box sx={{ mb: 1 }}>
                         <RecruitmentBadge status={lab.recruitmentStatus} />
                       </Box>
-                      <Typography variant="body2" color="text.secondary">
-                        {lab.recruitment}
-                      </Typography>
+                      <Typography variant="body1">{lab.recruitment}</Typography>
                     </TableCell>
                   ))}
                 </TableRow>
 
                 <TableRow>
-                  <TableCell sx={{ fontWeight: 700, bgcolor: paletteTokens.paper }}>
+                  <TableCell component="th" scope="row" sx={{ fontWeight: 700, bgcolor: paletteTokens.paper }}>
                     Ví dụ nhiệm vụ
                   </TableCell>
                   {selectedLabs.map((lab) => (
                     <TableCell key={lab.slug}>
-                      <Stack spacing={1.5} divider={<Divider flexItem />}>
+                      <Stack spacing={2}>
                         {lab.sampleTasks.map((task) => (
-                          <Box key={task.title}>
-                            <Typography variant="body2" sx={{ fontWeight: 700, color: paletteTokens.navy }}>
+                          <Box key={task.title} sx={{ p: 2, bgcolor: paletteTokens.paper }}>
+                            <Typography variant="subtitle1" sx={{ color: paletteTokens.navy }}>
                               {task.title}
                             </Typography>
-                            <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 0.25 }}>
-                              Thời lượng: {task.duration} · Kỹ năng: {task.skills.join(", ")}
+                            <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 0.5 }}>
+                              Thời lượng: {task.duration}. Kỹ năng: {task.skills.join(", ")}.
                             </Typography>
-                            <Typography variant="caption" sx={{ display: "block", mt: 0.5, color: paletteTokens.navy }}>
+                            <Typography variant="caption" sx={{ display: "block", mt: 0.75, color: paletteTokens.navy }}>
                               Đầu ra: {task.output}
                             </Typography>
                           </Box>
@@ -372,36 +410,36 @@ export default function LabCompareView({
                 </TableRow>
 
                 <TableRow>
-                  <TableCell sx={{ fontWeight: 700, bgcolor: paletteTokens.paper }}>
-                    Điều kiện & kiến thức nền
+                  <TableCell component="th" scope="row" sx={{ fontWeight: 700, bgcolor: paletteTokens.paper }}>
+                    Điều kiện và kiến thức nền
                   </TableCell>
                   {selectedLabs.map((lab) => (
                     <TableCell key={lab.slug}>
-                      <Typography variant="body2">{lab.eligibility}</Typography>
+                      <Typography variant="body1">{lab.eligibility}</Typography>
                     </TableCell>
                   ))}
                 </TableRow>
 
                 <TableRow>
-                  <TableCell sx={{ fontWeight: 700, bgcolor: paletteTokens.paper }}>
+                  <TableCell component="th" scope="row" sx={{ fontWeight: 700, bgcolor: paletteTokens.paper }}>
                     Nhịp hoạt động
                   </TableCell>
                   {selectedLabs.map((lab) => (
                     <TableCell key={lab.slug}>
-                      <Typography variant="body2">{lab.rhythm}</Typography>
+                      <Typography variant="body1">{lab.rhythm}</Typography>
                     </TableCell>
                   ))}
                 </TableRow>
 
                 <TableRow>
-                  <TableCell sx={{ fontWeight: 700, bgcolor: paletteTokens.paper }}>
+                  <TableCell component="th" scope="row" sx={{ fontWeight: 700, bgcolor: paletteTokens.paper }}>
                     Kênh liên hệ
                   </TableCell>
                   {selectedLabs.map((lab) => (
                     <TableCell key={lab.slug}>
-                      <Typography variant="body2">{lab.contactChannel}</Typography>
+                      <Typography variant="body1">{lab.contactChannel}</Typography>
                       {lab.location && (
-                        <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 0.5 }}>
+                        <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 0.75 }}>
                           Địa điểm: {lab.location}
                         </Typography>
                       )}
@@ -413,8 +451,8 @@ export default function LabCompareView({
                 </TableRow>
 
                 <TableRow>
-                  <TableCell sx={{ fontWeight: 700, bgcolor: paletteTokens.paper }}>
-                    Nguồn & cập nhật
+                  <TableCell component="th" scope="row" sx={{ fontWeight: 700, bgcolor: paletteTokens.paper }}>
+                    Nguồn và cập nhật
                   </TableCell>
                   {selectedLabs.map((lab) => (
                     <TableCell key={lab.slug}>
@@ -424,8 +462,28 @@ export default function LabCompareView({
                           unverifiedFields={lab.unverifiedFields}
                         />
                       </Box>
-                      <Typography variant="body2">{lab.source}</Typography>
-                      <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 0.5 }}>
+                      {lab.sourceUrl ? (
+                        <Box
+                          component="a"
+                          href={lab.sourceUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          sx={{
+                            color: paletteTokens.navy,
+                            fontWeight: 600,
+                            textDecoration: "underline",
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: 0.5,
+                          }}
+                        >
+                          {lab.source}
+                          <OpenInNewRoundedIcon sx={{ fontSize: 14, flexShrink: 0 }} />
+                        </Box>
+                      ) : (
+                        <Typography variant="body1">{lab.source}</Typography>
+                      )}
+                      <Typography variant="caption" color="text.secondary" className="hlf-tabular" sx={{ display: "block", mt: 0.5 }}>
                         Cập nhật: {formatDateVi(lab.updatedAt)}
                       </Typography>
                     </TableCell>
@@ -433,7 +491,7 @@ export default function LabCompareView({
                 </TableRow>
 
                 <TableRow>
-                  <TableCell sx={{ fontWeight: 700, bgcolor: paletteTokens.paper }}>
+                  <TableCell component="th" scope="row" sx={{ fontWeight: 700, bgcolor: paletteTokens.paper }}>
                     Mục chưa xác minh
                   </TableCell>
                   {selectedLabs.map((lab) => (
@@ -444,52 +502,34 @@ export default function LabCompareView({
                             <Chip
                               key={field}
                               size="small"
-                              icon={<WarningAmberRoundedIcon sx={{ fontSize: "15px !important" }} />}
                               label={field}
                               sx={{
                                 bgcolor: paletteTokens.warningBg,
                                 color: paletteTokens.warningMain,
-                                "& .MuiChip-icon": { color: paletteTokens.warningMain },
                               }}
                             />
                           ))}
                         </Stack>
                       ) : (
-                        <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
-                          <CheckCircleOutlineRoundedIcon
-                            sx={{ fontSize: 17, color: paletteTokens.successMain }}
-                          />
-                          <Typography variant="body2" sx={{ color: paletteTokens.successMain, fontWeight: 600 }}>
-                            Đã xác minh các mục chính
-                          </Typography>
-                        </Stack>
+                        <Typography variant="body1" sx={{ color: paletteTokens.successMain, fontWeight: 600 }}>
+                          Đã xác minh các mục chính
+                        </Typography>
                       )}
                     </TableCell>
                   ))}
                 </TableRow>
 
                 <TableRow>
-                  <TableCell sx={{ fontWeight: 700, bgcolor: paletteTokens.paper }}>
-                    Bước tiếp theo
+                  <TableCell component="th" scope="row" sx={{ fontWeight: 700, bgcolor: paletteTokens.paper }}>
+                    Hành động
                   </TableCell>
                   {selectedLabs.map((lab) => (
                     <TableCell key={lab.slug}>
-                      <Stack spacing={1}>
-                        <Button
-                          component={Link}
-                          href={`/labs/${lab.slug}`}
-                          size="small"
-                          variant="contained"
-                          endIcon={<ArrowForwardRoundedIcon fontSize="small" />}
-                        >
+                      <Stack spacing={1.25}>
+                        <Button component={Link} href={`/labs/${lab.slug}`} size="small" variant="contained">
                           Xem hồ sơ chi tiết
                         </Button>
-                        <Button
-                          component={Link}
-                          href={`/labs/${lab.slug}/ask`}
-                          size="small"
-                          variant="outlined"
-                        >
+                        <Button component={Link} href={`/labs/${lab.slug}/ask`} size="small" variant="outlined">
                           Hỏi ẩn danh lab này
                         </Button>
                       </Stack>
@@ -499,8 +539,24 @@ export default function LabCompareView({
               </TableBody>
             </Table>
           </TableContainer>
+          </Box>
         )}
       </Container>
+
+      <Snackbar
+        open={Boolean(refreshNotice)}
+        autoHideDuration={3500}
+        onClose={() => setRefreshNotice(null)}
+        anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
+      >
+        <Alert
+          severity={refreshNotice?.severity ?? "info"}
+          variant="filled"
+          onClose={() => setRefreshNotice(null)}
+        >
+          {refreshNotice?.message}
+        </Alert>
+      </Snackbar>
     </Box>
   );
 }

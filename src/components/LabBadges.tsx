@@ -2,11 +2,6 @@
 
 import Chip from "@mui/material/Chip";
 import Tooltip from "@mui/material/Tooltip";
-import VerifiedRoundedIcon from "@mui/icons-material/VerifiedRounded";
-import WarningAmberRoundedIcon from "@mui/icons-material/WarningAmberRounded";
-import EventAvailableRoundedIcon from "@mui/icons-material/EventAvailableRounded";
-import MailOutlineRoundedIcon from "@mui/icons-material/MailOutlineRounded";
-import HelpOutlineRoundedIcon from "@mui/icons-material/HelpOutlineRounded";
 import type { RecruitmentStatus, VerificationStatus } from "@/lib/labs";
 import { paletteTokens } from "@/theme/theme";
 
@@ -27,12 +22,10 @@ export function VerificationBadge({
     return (
       <Chip
         size="small"
-        icon={<VerifiedRoundedIcon sx={{ fontSize: "16px !important" }} />}
-        label="Đã xác minh"
+        label="Hồ sơ đủ mục"
         sx={{
           bgcolor: paletteTokens.successBg,
           color: paletteTokens.successMain,
-          "& .MuiChip-icon": { color: paletteTokens.successMain },
         }}
       />
     );
@@ -40,19 +33,21 @@ export function VerificationBadge({
 
   const tooltipText =
     unverifiedFields.length > 0
-      ? `Mục chưa xác minh: ${unverifiedFields.join(", ")}`
+      ? `Chưa xác minh: ${unverifiedFields.join(", ")}`
       : "Một số thông tin cần xác minh lại với phòng lab.";
 
   return (
     <Tooltip title={tooltipText} arrow>
       <Chip
         size="small"
-        icon={<WarningAmberRoundedIcon sx={{ fontSize: "16px !important" }} />}
-        label={`Chưa xác minh (${unverifiedFields.length})`}
+        label={
+          unverifiedFields.length > 0
+            ? `Thiếu ${unverifiedFields.length} mục`
+            : "Cần xác minh thêm"
+        }
         sx={{
           bgcolor: paletteTokens.warningBg,
           color: paletteTokens.warningMain,
-          "& .MuiChip-icon": { color: paletteTokens.warningMain },
         }}
       />
     </Tooltip>
@@ -64,12 +59,10 @@ export function RecruitmentBadge({ status }: { status: RecruitmentStatus }) {
     return (
       <Chip
         size="small"
-        icon={<EventAvailableRoundedIcon sx={{ fontSize: "16px !important" }} />}
-        label={status}
+        label="Tuyển: Đang mở"
         sx={{
           bgcolor: paletteTokens.successBg,
           color: paletteTokens.successMain,
-          "& .MuiChip-icon": { color: paletteTokens.successMain },
         }}
       />
     );
@@ -79,12 +72,10 @@ export function RecruitmentBadge({ status }: { status: RecruitmentStatus }) {
     return (
       <Chip
         size="small"
-        icon={<MailOutlineRoundedIcon sx={{ fontSize: "16px !important" }} />}
-        label={status}
+        label="Tuyển: Hỏi lịch"
         sx={{
           bgcolor: paletteTokens.tonal,
           color: paletteTokens.navy,
-          "& .MuiChip-icon": { color: paletteTokens.navyLight },
         }}
       />
     );
@@ -93,12 +84,10 @@ export function RecruitmentBadge({ status }: { status: RecruitmentStatus }) {
   return (
     <Chip
       size="small"
-      icon={<HelpOutlineRoundedIcon sx={{ fontSize: "16px !important" }} />}
-      label={status}
+      label="Lịch tuyển: Chưa rõ"
       sx={{
         bgcolor: paletteTokens.warningBg,
         color: paletteTokens.warningMain,
-        "& .MuiChip-icon": { color: paletteTokens.warningMain },
       }}
     />
   );

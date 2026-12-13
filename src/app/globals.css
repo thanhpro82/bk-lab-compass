@@ -1,13 +1,162 @@
+:root {
+  --hlf-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --hlf-ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+  --hlf-t-press: 140ms;
+  --hlf-t-hover: 180ms;
+  --hlf-t-reveal: 760ms;
+}
+
 html {
   scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 a {
   color: inherit;
   text-decoration: none;
+  text-underline-offset: 0.22em;
 }
 
 img {
   display: block;
   max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+:where(a, button, input, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #854d0e;
+  outline-offset: 3px;
+}
+
+.hlf-skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 1600;
+  padding: 10px 16px;
+  background: #0b2537;
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.hlf-skip-link:not(:focus-visible):not(:active) {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px; /* taste-skill-ignore */
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.hlf-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.hlf-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+.hlf-line-inner {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hlf-line-inner {
+    animation: hlf-line-up 820ms var(--hlf-ease-out) both;
+    animation-delay: calc(var(--i, 0) * 95ms + 80ms);
+  }
+
+  .hlf-hero-rise {
+    animation: hlf-rise var(--hlf-t-reveal) var(--hlf-ease-out) both;
+    animation-delay: calc(var(--i, 0) * 85ms + 140ms);
+  }
+
+  .hlf-shutter {
+    overflow: hidden;
+    animation: hlf-photo-settle 900ms var(--hlf-ease-soft) both;
+  }
+
+  .hlf-js .hlf-reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 640ms var(--hlf-ease-out),
+      transform 760ms var(--hlf-ease-out);
+    transition-delay: calc(var(--i, 0) * 70ms);
+  }
+
+  .hlf-js .hlf-reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  @supports (animation-timeline: view()) {
+    .hlf-drift {
+      animation: hlf-drift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+
+@keyframes hlf-line-up {
+  from {
+    transform: translateY(104%);
+    opacity: 0.001;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes hlf-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hlf-photo-settle {
+  from {
+    transform: scale(1.03);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes hlf-drift {
+  from {
+    transform: translateY(-3%);
+  }
+  to {
+    transform: translateY(3%);
+  }
 }

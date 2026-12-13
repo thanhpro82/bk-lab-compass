@@ -1,13 +1,14 @@
 # HUST Lab Finder
 
-Bản demo frontend giúp sinh viên khám phá hướng nghiên cứu và chuẩn bị câu hỏi đầu tiên. Trang có **24 hồ sơ lab minh họa** trong `data.json`. Tên, mô tả, FAQ và thông tin tham gia chỉ là dữ liệu mẫu; đây không phải danh bạ chính thức của HUST.
+Cổng tra cứu 36 phòng thí nghiệm và trung tâm nghiên cứu thuộc 9 đơn vị của Đại học Bách khoa Hà Nội. Sinh viên có thể lọc theo lĩnh vực, so sánh tối đa 3 phòng lab cạnh nhau, đọc nhiệm vụ mẫu cho thành viên mới, chỉnh sửa mẫu email liên hệ và đặt câu hỏi ẩn danh không cần đăng nhập.
 
 ## Chạy tại máy
 
-Yêu cầu Node.js 20.9 trở lên và npm.
+Yêu cầu Node.js 20.9 trở lên, npm và biến môi trường `MONGODB_URI` trong `.env.local` (xem `.env.example`).
 
 ```sh
 npm ci
+npm run seed
 npm run dev
 ```
 
@@ -21,19 +22,16 @@ npm run build
 
 ## Cấu trúc
 
-- `data.json`: nội dung trang chủ, danh mục, gợi ý câu hỏi và 24 hồ sơ mẫu.
-- `src/lib/catalog.ts`: đọc và kiểm tra dữ liệu JSON trên server, cung cấp hồ sơ cho React Server Components.
-- `src/lib/labs.ts`: kiểu dữ liệu, lọc danh bạ và kiểm tra bản nháp câu hỏi.
-- `src/app/`: các route Next.js App Router: `/`, `/labs/[slug]` và `/labs/[slug]/ask`.
-- `src/components/editorial/`: phần lọc danh bạ và biểu mẫu xem trước bản nháp chạy trên client.
-- `public/og-image.png`: ảnh chia sẻ chung 1200 × 630; metadata riêng cho trang chủ và hồ sơ.
+- `scripts/hust-labs-seed.ts` và `scripts/seed-mongodb.ts`: tập dữ liệu 36 phòng lab từ 9 đơn vị HUST (SoICT, SEEE, SME, SCLS, SMSE, FaMI, SEP, SEM và các viện nghiên cứu) cùng script đồng bộ vào MongoDB (upsert 36 bản ghi chuẩn và xóa bản ghi cũ ngoài danh sách seed).
+- `src/lib/labs.ts`: schema Zod, bộ lọc tiếng Việt không phụ thuộc dấu, tạo mẫu email và kiểm tra câu hỏi ẩn danh.
+- `src/lib/catalog.ts` và `src/lib/mongodb.ts`: đọc danh bạ, hồ sơ và câu hỏi ẩn danh từ MongoDB kèm lớp cache trên server.
+- `src/app/`: các route App Router gồm `/`, `/compare`, `/labs/[slug]`, `/labs/[slug]/ask` và API routes trong `src/app/api/`.
+- `src/components/`: giao diện danh bạ, so sánh, hồ sơ chi tiết, hỏi đáp ẩn danh và soạn mẫu email.
 
-Danh bạ được render sẵn lúc build. Bộ lọc tên, chủ đề và lĩnh vực hoạt động trong trình duyệt. Màn hình câu hỏi **chỉ hiển thị bản nháp cục bộ**: không gửi, không lưu lên server và không hứa thời gian phản hồi. Tải lại trang sẽ mất bản nháp. Không có cơ sở dữ liệu, API gửi câu hỏi hay biến môi trường bí mật.
+## Chính sách dữ liệu và ẩn danh
 
-## Triển khai Vercel
+Biểu mẫu hỏi đáp không yêu cầu đăng nhập và từ chối mọi trường định danh cá nhân (họ tên, email, MSSV). Cơ sở dữ liệu câu hỏi chỉ lưu mã phòng lab, nội dung câu hỏi, mã theo dõi `HLF-XXXX` và thời điểm gửi. Nội dung hỏi đáp hiển thị công khai trên trang hồ sơ lab; tính năng xác thực tài khoản đại diện phòng lab chưa bật ở bản hiện tại (xem `roadmap.md`).
 
-Import repository vào Vercel với preset **Next.js**; dùng lệnh cài đặt và build mặc định. Không cần cấu hình database. Bật **Automatically expose System Environment Variables** trong phần Environment Variables của dự án. `metadataBase` dùng `VERCEL_PROJECT_PRODUCTION_URL` để tạo URL tuyệt đối cho Open Graph; khi chạy local dùng `http://localhost:3000`.
+Các mục chưa có công bố công khai trên cổng thông tin HUST (như email trưởng phòng hoặc lịch tuyển kỳ tới) đều gắn nhãn `Chưa xác minh` kèm đường dẫn nguồn gốc.
 
-Các trang hiện có `noindex, nofollow` vì dữ liệu vẫn là minh họa. Khi thay bằng thông tin đã xác minh và có quy trình liên hệ thật, hãy cập nhật nội dung, chính sách lập chỉ mục và luồng câu hỏi cùng lúc.
-
-Repository này có liên kết với [Lovable](https://lovable.dev). Push commit mới lên `main` sẽ đồng bộ về editor; không viết lại lịch sử Git đã publish.
+Repository này liên kết với [Lovable](https://lovable.dev). Push commit mới lên `main` sẽ đồng bộ về editor; không viết lại lịch sử Git đã publish.

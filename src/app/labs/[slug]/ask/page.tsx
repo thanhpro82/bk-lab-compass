@@ -10,9 +10,9 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const lab = await getLabBySlug(slug);
-  if (!lab) return { title: "Không tìm thấy hồ sơ · labhust" };
-  const title = `Hỏi ẩn danh ${lab.name} · labhust`;
-  const description = `Gửi câu hỏi ẩn danh tới thành viên ${lab.name} không cần đăng nhập, nhận mã theo dõi HLF-XXXX và phản hồi trong 24-48 giờ.`;
+  if (!lab) return { title: "Không tìm thấy hồ sơ | labhust" };
+  const title = `Hỏi ẩn danh ${lab.name} | labhust`;
+  const description = `Gửi câu hỏi ẩn danh cho ${lab.name} không cần đăng nhập, nhận mã theo dõi HLF-XXXX công khai trên trang hồ sơ lab.`;
   return {
     title,
     description,

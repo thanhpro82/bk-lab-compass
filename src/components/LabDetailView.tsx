@@ -1,20 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
 import Grid from "@mui/material/Grid";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
-import Paper from "@mui/material/Paper";
-import Card from "@mui/material/Card";
-import CardContent from "@mui/material/CardContent";
 import Chip from "@mui/material/Chip";
 import Alert from "@mui/material/Alert";
 import AlertTitle from "@mui/material/AlertTitle";
-import Divider from "@mui/material/Divider";
+import Snackbar from "@mui/material/Snackbar";
 import Accordion from "@mui/material/Accordion";
 import AccordionSummary from "@mui/material/AccordionSummary";
 import AccordionDetails from "@mui/material/AccordionDetails";
@@ -22,20 +19,8 @@ import IconButton from "@mui/material/IconButton";
 import Tooltip from "@mui/material/Tooltip";
 import CircularProgress from "@mui/material/CircularProgress";
 import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
-import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
-import CompareArrowsRoundedIcon from "@mui/icons-material/CompareArrowsRounded";
 import ExpandMoreRoundedIcon from "@mui/icons-material/ExpandMoreRounded";
 import OpenInNewRoundedIcon from "@mui/icons-material/OpenInNewRounded";
-import AssignmentTurnedInRoundedIcon from "@mui/icons-material/AssignmentTurnedInRounded";
-import ScheduleRoundedIcon from "@mui/icons-material/ScheduleRounded";
-import SchoolRoundedIcon from "@mui/icons-material/SchoolRounded";
-import ContactMailRoundedIcon from "@mui/icons-material/ContactMailRounded";
-import SourceRoundedIcon from "@mui/icons-material/SourceRounded";
-import UpdateRoundedIcon from "@mui/icons-material/UpdateRounded";
-import WarningAmberRoundedIcon from "@mui/icons-material/WarningAmberRounded";
-import FormatQuoteRoundedIcon from "@mui/icons-material/FormatQuoteRounded";
-import PersonOutlineRoundedIcon from "@mui/icons-material/PersonOutlineRounded";
-import PlaceOutlinedIcon from "@mui/icons-material/PlaceOutlined";
 import RefreshRoundedIcon from "@mui/icons-material/RefreshRounded";
 import JourneyStepper from "@/components/JourneyStepper";
 import LabQaSection from "@/components/LabQaSection";
@@ -55,30 +40,48 @@ export default function LabDetailView({
   const {
     data: lab,
     isRefreshing,
-    isFromCache,
     refresh,
   } = useCachedLab(initialLab.slug, initialLab);
+  const [refreshNotice, setRefreshNotice] = useState<{
+    message: string;
+    severity: "info" | "warning";
+  } | null>(null);
 
   const emailTemplates = useMemo(() => buildEmailTemplates(lab), [lab]);
 
+  async function handleRefresh() {
+    try {
+      await refresh();
+      setRefreshNotice({
+        message: "Đã cập nhật hồ sơ phòng lab mới nhất.",
+        severity: "info",
+      });
+    } catch {
+      setRefreshNotice({
+        message: "Không thể tải lại hồ sơ lúc này. Đang giữ dữ liệu hiện có.",
+        severity: "warning",
+      });
+    }
+  }
+
   return (
-    <Box component="main">
+    <Box component="main" id="main-content">
       <JourneyStepper activeStep={1} />
 
-      <Container maxWidth="lg" sx={{ pt: { xs: 2.5, md: 3.5 } }}>
+      <Container maxWidth="lg" sx={{ pt: { xs: 3, md: 4.5 }, pb: { xs: 8, md: 12 } }}>
         <Button
           component={Link}
           href="/#danh-ba-lab"
           size="small"
           startIcon={<ArrowBackRoundedIcon fontSize="small" />}
-          sx={{ mb: 2.5, color: paletteTokens.textSecondary }}
+          sx={{ mb: 3, px: 0, color: paletteTokens.textSecondary }}
         >
           Quay lại danh bạ phòng lab
         </Button>
 
-        <Grid container spacing={{ xs: 3, md: 4 }} sx={{ alignItems: "flex-start" }}>
+        <Grid container spacing={{ xs: 4, md: 5 }} sx={{ alignItems: "flex-start" }}>
           <Grid size={{ xs: 12, lg: 8 }}>
-            <Paper variant="outlined" sx={{ p: { xs: 2.5, sm: 3.5 }, borderRadius: 5, bgcolor: paletteTokens.card }}>
+            <Box sx={{ p: { xs: 3, sm: 4.5 }, bgcolor: paletteTokens.card }}>
               <Stack
                 direction="row"
                 useFlexGap
@@ -98,23 +101,16 @@ export default function LabDetailView({
                   <RecruitmentBadge status={lab.recruitmentStatus} />
                 </Stack>
 
-                <Tooltip
-                  title={
-                    isFromCache
-                      ? "Hồ sơ đang đọc từ bộ nhớ đệm trình duyệt. Bấm để tải mới từ MongoDB."
-                      : "Tải lại hồ sơ từ MongoDB"
-                  }
-                  arrow
-                >
+                <Tooltip title="Cập nhật hồ sơ mới nhất" arrow>
                   <IconButton
                     size="small"
                     aria-label="Làm mới hồ sơ phòng lab"
-                    onClick={() => void refresh()}
+                    onClick={() => void handleRefresh()}
                     disabled={isRefreshing}
-                    sx={{ border: `1px solid ${paletteTokens.hairline}` }}
+                    sx={{ bgcolor: paletteTokens.paper, borderRadius: "2px" }}
                   >
                     {isRefreshing ? (
-                      <CircularProgress size={15} color="inherit" />
+                      <CircularProgress size={16} color="inherit" />
                     ) : (
                       <RefreshRoundedIcon fontSize="small" />
                     )}
@@ -122,282 +118,250 @@ export default function LabDetailView({
                 </Tooltip>
               </Stack>
 
-              <Stack
-                direction={{ xs: "column", sm: "row" }}
-                spacing={2}
-                sx={{ alignItems: { xs: "flex-start", sm: "center" } }}
-              >
-                <Box
-                  aria-hidden="true"
-                  sx={{
-                    width: 60,
-                    height: 60,
-                    borderRadius: "18px",
-                    display: "grid",
-                    placeItems: "center",
-                    bgcolor: paletteTokens.navy,
-                    color: "#FFFFFF",
-                    fontFamily: 'var(--font-heading, "Plus Jakarta Sans"), sans-serif',
-                    fontWeight: 800,
-                    fontSize: "1.05rem",
-                    flexShrink: 0,
-                  }}
-                >
-                  {lab.initials}
-                </Box>
-                <Box>
-                  <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 600 }}>
-                    {lab.faculty}
-                  </Typography>
-                  <Typography variant="h1" sx={{ fontSize: { xs: "1.75rem", sm: "2.35rem" }, mt: 0.25 }}>
-                    {lab.name}
-                  </Typography>
-                </Box>
-              </Stack>
+              <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600, display: "block" }}>
+                {lab.faculty}
+              </Typography>
+              <Typography variant="h1" sx={{ fontSize: { xs: "2rem", sm: "2.75rem" }, mt: 0.75 }}>
+                {lab.name}
+              </Typography>
 
               {(lab.labHead || lab.location) && (
-                <Stack
-                  direction={{ xs: "column", sm: "row" }}
-                  spacing={{ xs: 0.75, sm: 2.5 }}
-                  sx={{ mt: 2, color: paletteTokens.textSecondary }}
-                >
+                <Stack spacing={0.75} sx={{ mt: 2.5 }}>
                   {lab.labHead && (
-                    <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
-                      <PersonOutlineRoundedIcon sx={{ fontSize: 17, color: paletteTokens.navyLight }} />
-                      <Typography variant="body2" color="text.secondary">
-                        Phụ trách:{" "}
-                        <Box component="span" sx={{ color: paletteTokens.navy, fontWeight: 600 }}>
-                          {lab.labHead}
-                        </Box>
-                      </Typography>
-                    </Stack>
+                    <Typography variant="body1" color="text.secondary">
+                      Phụ trách:{" "}
+                      <Box component="span" sx={{ color: paletteTokens.navy, fontWeight: 600 }}>
+                        {lab.labHead}
+                      </Box>
+                    </Typography>
                   )}
                   {lab.location && (
-                    <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
-                      <PlaceOutlinedIcon sx={{ fontSize: 17, color: paletteTokens.navyLight }} />
-                      <Typography variant="body2" color="text.secondary">
-                        Địa điểm:{" "}
-                        <Box component="span" sx={{ color: paletteTokens.navy, fontWeight: 600 }}>
-                          {lab.location}
-                        </Box>
-                      </Typography>
-                    </Stack>
+                    <Typography variant="body1" color="text.secondary">
+                      Địa điểm:{" "}
+                      <Box component="span" sx={{ color: paletteTokens.navy, fontWeight: 600 }}>
+                        {lab.location}
+                      </Box>
+                    </Typography>
                   )}
                 </Stack>
               )}
 
-              <Typography variant="body1" color="text.secondary" sx={{ mt: 2.5 }}>
+              <Typography variant="body1" sx={{ mt: 3, maxWidth: "62ch", color: paletteTokens.navy }}>
                 {lab.summary}
               </Typography>
 
-              <Stack direction="row" useFlexGap spacing={1} sx={{ flexWrap: "wrap", mt: 2.5 }}>
+              <Stack direction="row" useFlexGap spacing={1} sx={{ flexWrap: "wrap", mt: 3 }}>
                 {lab.topics.map((topic) => (
                   <Chip
                     key={topic}
                     label={topic}
                     size="small"
                     sx={{
-                      borderRadius: "10px",
-                      bgcolor: paletteTokens.tonal,
+                      bgcolor: paletteTokens.paper,
                       color: paletteTokens.navy,
-                      fontWeight: 600,
+                      fontWeight: 500,
                     }}
                   />
                 ))}
               </Stack>
 
-              <Divider sx={{ my: 2.5 }} />
+              <Stack
+                direction={{ xs: "column", sm: "row" }}
+                spacing={{ xs: 1, sm: 4 }}
+                sx={{ mt: 3.5, pt: 2.5, bgcolor: paletteTokens.paper, p: 2 }}
+              >
+                <Typography variant="caption" color="text.secondary">
+                  Nguồn:{" "}
+                  {lab.sourceUrl ? (
+                    <Box
+                      component="a"
+                      href={lab.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      sx={{
+                        color: paletteTokens.navy,
+                        fontWeight: 600,
+                        textDecoration: "underline",
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: 0.5,
+                      }}
+                    >
+                      {lab.source}
+                      <OpenInNewRoundedIcon sx={{ fontSize: 14 }} />
+                    </Box>
+                  ) : (
+                    <Box component="span" sx={{ color: paletteTokens.navy, fontWeight: 600 }}>
+                      {lab.source}
+                    </Box>
+                  )}
+                </Typography>
+
+                <Typography variant="caption" color="text.secondary" className="hlf-tabular">
+                  Cập nhật:{" "}
+                  <Box component="span" sx={{ color: paletteTokens.navy, fontWeight: 600 }}>
+                    {formatDateVi(lab.updatedAt)}
+                  </Box>
+                </Typography>
+              </Stack>
 
               <Stack
                 direction={{ xs: "column", sm: "row" }}
-                spacing={{ xs: 1, sm: 3 }}
-                sx={{
-                  alignItems: { xs: "flex-start", sm: "center" },
-                  color: paletteTokens.textSecondary,
-                }}
+                spacing={1.5}
+                sx={{ display: { xs: "flex", lg: "none" }, mt: 3 }}
               >
-                <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
-                  <SourceRoundedIcon sx={{ fontSize: 17 }} />
-                  <Typography variant="caption" color="text.secondary">
-                    Nguồn:{" "}
-                    {lab.sourceUrl ? (
-                      <Box
-                        component="a"
-                        href={lab.sourceUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        sx={{
-                          color: paletteTokens.navy,
-                          fontWeight: 600,
-                          textDecoration: "underline",
-                          display: "inline-flex",
-                          alignItems: "center",
-                          gap: 0.4,
-                        }}
-                      >
-                        {lab.source}
-                        <OpenInNewRoundedIcon sx={{ fontSize: 13 }} />
-                      </Box>
-                    ) : (
-                      <Box component="span" sx={{ color: paletteTokens.navy, fontWeight: 600 }}>
-                        {lab.source}
-                      </Box>
-                    )}
-                  </Typography>
-                </Stack>
-
-                <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
-                  <UpdateRoundedIcon sx={{ fontSize: 17 }} />
-                  <Typography variant="caption" color="text.secondary">
-                    Cập nhật:{" "}
-                    <Box component="span" sx={{ color: paletteTokens.navy, fontWeight: 600 }}>
-                      {formatDateVi(lab.updatedAt)}
-                    </Box>
-                  </Typography>
-                </Stack>
+                <Button
+                  component={Link}
+                  href={`/labs/${lab.slug}/ask`}
+                  variant="contained"
+                  color="primary"
+                >
+                  Đặt câu hỏi ẩn danh
+                </Button>
+                <Button
+                  component={Link}
+                  href={`/compare?labs=${lab.slug}`}
+                  variant="outlined"
+                  color="primary"
+                >
+                  So sánh với lab khác
+                </Button>
+                <Button
+                  component="a"
+                  href="#mau-email"
+                  variant="text"
+                  sx={{ color: paletteTokens.navy }}
+                >
+                  Mẫu email liên hệ
+                </Button>
               </Stack>
 
               {lab.unverifiedFields.length > 0 && (
-                <Alert severity="warning" sx={{ mt: 2.5 }}>
+                <Alert severity="warning" sx={{ mt: 3 }}>
                   <AlertTitle sx={{ fontWeight: 700 }}>
-                    Một số thông tin chưa được xác minh đầy đủ
+                    Thông tin chưa có công bố đầy đủ từ phòng lab
                   </AlertTitle>
-                  <Typography variant="body2" sx={{ mb: 1.25 }}>
-                    Hồ sơ này có mục chưa có công bố mới nhất từ nhóm nghiên cứu. Bạn nên hỏi trực tiếp qua mục Hỏi đáp ẩn danh bên dưới.
+                  <Typography variant="body1" sx={{ mb: 1.5, color: "#5C3408" }}>
+                    Hồ sơ còn thiếu công bố mới nhất ở các mục bên dưới. Bạn có thể hỏi thành viên
+                    lab qua mục Hỏi đáp ẩn danh.
                   </Typography>
-                  <Stack direction="row" useFlexGap spacing={0.75} sx={{ flexWrap: "wrap" }}>
+                  <Stack direction="row" useFlexGap spacing={1} sx={{ flexWrap: "wrap" }}>
                     {lab.unverifiedFields.map((field) => (
                       <Chip
                         key={field}
                         size="small"
-                        icon={<WarningAmberRoundedIcon sx={{ fontSize: "15px !important" }} />}
                         label={`Chưa xác minh: ${field}`}
                         sx={{
-                          bgcolor: "#FFFFFF",
+                          bgcolor: paletteTokens.card,
                           color: paletteTokens.warningMain,
-                          border: `1px solid ${paletteTokens.gold}`,
-                          "& .MuiChip-icon": { color: paletteTokens.warningMain },
                         }}
                       />
                     ))}
                   </Stack>
                 </Alert>
               )}
-            </Paper>
+            </Box>
 
-            <Box component="section" aria-labelledby="sample-tasks-title" sx={{ mt: 4.5 }}>
-              <Stack direction="row" spacing={1} sx={{ alignItems: "center", mb: 1 }}>
-                <AssignmentTurnedInRoundedIcon sx={{ color: paletteTokens.navy }} />
-                <Typography id="sample-tasks-title" variant="h4" sx={{ fontSize: { xs: "1.35rem", md: "1.6rem" } }}>
-                  Ví dụ nhiệm vụ cho sinh viên mới
-                </Typography>
-              </Stack>
-              <Typography variant="body2" color="text.secondary" sx={{ mb: 2.25 }}>
-                Các đầu việc làm quen trong giai đoạn đầu để bạn hình dung rõ lab đang làm gì hằng tuần.
+            <Box component="section" aria-labelledby="sample-tasks-title" sx={{ mt: 6 }}>
+              <Typography id="sample-tasks-title" variant="h2">
+                Ví dụ nhiệm vụ cho sinh viên mới
+              </Typography>
+              <Typography variant="body1" color="text.secondary" sx={{ mt: 1, mb: 3, maxWidth: "58ch" }}>
+                Các đầu việc làm quen trong vài tuần đầu để bạn hình dung công việc thực tế của nhóm.
               </Typography>
 
-              <Grid container spacing={2.25}>
+              <Grid container spacing={3}>
                 {lab.sampleTasks.map((task) => (
                   <Grid key={task.title} size={{ xs: 12, md: 6 }}>
-                    <Card sx={{ height: "100%", bgcolor: paletteTokens.tonal }}>
-                      <CardContent sx={{ p: 2.75, display: "flex", flexDirection: "column", height: "100%" }}>
-                        <Stack
-                          direction="row"
-                          spacing={1}
-                          sx={{ justifyContent: "space-between", alignItems: "flex-start" }}
-                        >
-                          <Typography variant="subtitle1" sx={{ fontWeight: 700, color: paletteTokens.navy }}>
-                            {task.title}
-                          </Typography>
-                          <Chip
-                            size="small"
-                            icon={<ScheduleRoundedIcon sx={{ fontSize: "14px !important" }} />}
-                            label={task.duration}
-                            sx={{
-                              bgcolor: paletteTokens.card,
-                              color: paletteTokens.navy,
-                              flexShrink: 0,
-                            }}
-                          />
+                    <Box
+                      sx={{
+                        height: "100%",
+                        p: 3.5,
+                        bgcolor: paletteTokens.card,
+                        display: "flex",
+                        flexDirection: "column",
+                      }}
+                    >
+                      <Stack
+                        direction="row"
+                        spacing={1.5}
+                        sx={{ justifyContent: "space-between", alignItems: "flex-start" }}
+                      >
+                        <Typography variant="h3" sx={{ color: paletteTokens.navy }}>
+                          {task.title}
+                        </Typography>
+                        <Chip
+                          size="small"
+                          label={task.duration}
+                          className="hlf-tabular"
+                          sx={{
+                            bgcolor: paletteTokens.tonal,
+                            color: paletteTokens.navy,
+                            flexShrink: 0,
+                          }}
+                        />
+                      </Stack>
+
+                      <Box sx={{ mt: 2.5 }}>
+                        <Typography variant="caption" sx={{ fontWeight: 700, color: paletteTokens.textSecondary }}>
+                          Kỹ năng cần dùng
+                        </Typography>
+                        <Stack direction="row" useFlexGap spacing={0.75} sx={{ flexWrap: "wrap", mt: 1 }}>
+                          {task.skills.map((skill) => (
+                            <Chip
+                              key={skill}
+                              label={skill}
+                              size="small"
+                              sx={{ bgcolor: paletteTokens.paper, color: paletteTokens.navy, fontWeight: 500 }}
+                            />
+                          ))}
                         </Stack>
+                      </Box>
 
-                        <Box sx={{ mt: 2 }}>
-                          <Typography variant="caption" sx={{ fontWeight: 700, color: paletteTokens.textSecondary }}>
-                            Kỹ năng cần dùng
-                          </Typography>
-                          <Stack direction="row" useFlexGap spacing={0.75} sx={{ flexWrap: "wrap", mt: 0.75 }}>
-                            {task.skills.map((skill) => (
-                              <Chip
-                                key={skill}
-                                label={skill}
-                                size="small"
-                                variant="outlined"
-                                sx={{ borderRadius: "8px", fontSize: "0.75rem", height: 26 }}
-                              />
-                            ))}
-                          </Stack>
-                        </Box>
-
-                        <Box sx={{ mt: "auto", pt: 2 }}>
-                          <Divider sx={{ mb: 1.5 }} />
-                          <Typography variant="caption" sx={{ fontWeight: 700, color: paletteTokens.textSecondary }}>
-                            Kết quả đầu ra
-                          </Typography>
-                          <Typography variant="body2" sx={{ mt: 0.5, color: paletteTokens.navy }}>
-                            {task.output}
-                          </Typography>
-                        </Box>
-                      </CardContent>
-                    </Card>
+                      <Box sx={{ mt: "auto", pt: 3 }}>
+                        <Typography variant="caption" sx={{ fontWeight: 700, color: paletteTokens.textSecondary }}>
+                          Kết quả đầu ra
+                        </Typography>
+                        <Typography variant="body1" sx={{ mt: 0.75, color: paletteTokens.navy }}>
+                          {task.output}
+                        </Typography>
+                      </Box>
+                    </Box>
                   </Grid>
                 ))}
               </Grid>
             </Box>
 
-            <Box
-              component="section"
-              aria-labelledby="story-title"
-              sx={{ mt: 4.5, pt: 4, borderTop: `1px solid ${paletteTokens.hairline}` }}
-            >
-              <Stack direction="row" spacing={1} sx={{ alignItems: "center", mb: 2 }}>
-                <FormatQuoteRoundedIcon sx={{ color: paletteTokens.goldDark }} />
-                <Typography id="story-title" variant="h4" sx={{ fontSize: { xs: "1.35rem", md: "1.6rem" } }}>
-                  Chia sẻ từ sinh viên trong lab
-                </Typography>
-              </Stack>
+            <Box component="section" aria-labelledby="story-title" sx={{ mt: 6 }}>
+              <Typography id="story-title" variant="h2" sx={{ mb: 2.5 }}>
+                Nhịp làm quen và hướng triển khai
+              </Typography>
 
-              <Paper
-                variant="outlined"
+              <Box
                 sx={{
-                  p: { xs: 2.5, sm: 3 },
-                  borderRadius: 4,
-                  bgcolor: paletteTokens.card,
-                  borderLeft: `4px solid ${paletteTokens.goldDark}`,
+                  p: { xs: 3, sm: 4 },
+                  bgcolor: paletteTokens.tonal,
                 }}
               >
-                <Typography variant="body1" sx={{ color: paletteTokens.navy, lineHeight: 1.8 }}>
-                  &ldquo;{lab.story}&rdquo;
+                <Typography variant="body1" sx={{ color: paletteTokens.navy, maxWidth: "60ch", lineHeight: 1.72 }}>
+                  {lab.story}
                 </Typography>
-              </Paper>
+              </Box>
             </Box>
 
-            <Box
-              component="section"
-              aria-labelledby="lab-faq-title"
-              sx={{ mt: 4.5, pt: 4, borderTop: `1px solid ${paletteTokens.hairline}` }}
-            >
-              <Typography id="lab-faq-title" variant="h4" sx={{ fontSize: { xs: "1.35rem", md: "1.6rem" }, mb: 2 }}>
+            <Box component="section" aria-labelledby="lab-faq-title" sx={{ mt: 6 }}>
+              <Typography id="lab-faq-title" variant="h2" sx={{ mb: 2.5 }}>
                 Câu hỏi thường gặp về {lab.name}
               </Typography>
               {lab.faq.map((item) => (
-                <Accordion key={item.question}>
+                <Accordion key={item.question} sx={{ bgcolor: paletteTokens.card }}>
                   <AccordionSummary expandIcon={<ExpandMoreRoundedIcon />}>
-                    <Typography variant="subtitle1" sx={{ fontSize: "0.95rem" }}>
+                    <Typography component="span" variant="subtitle1" sx={{ color: paletteTokens.navy }}>
                       {item.question}
                     </Typography>
                   </AccordionSummary>
                   <AccordionDetails>
-                    <Typography variant="body2" color="text.secondary">
+                    <Typography variant="body1" sx={{ maxWidth: "60ch", color: paletteTokens.navy }}>
                       {item.answer}
                     </Typography>
                   </AccordionDetails>
@@ -419,80 +383,63 @@ export default function LabDetailView({
             />
           </Grid>
 
-          <Grid size={{ xs: 12, lg: 4 }}>
-            <Paper
-              variant="outlined"
+          <Grid
+            size={{ xs: 12, lg: 4 }}
+            sx={{ position: { lg: "sticky" }, top: { lg: 92 } }}
+          >
+            <Box
+              component="aside"
+              aria-label="Thông tin nhanh trước khi liên hệ"
               sx={{
-                position: { lg: "sticky" },
-                top: { lg: 88 },
-                p: 3,
-                borderRadius: 5,
+                p: 3.5,
                 bgcolor: paletteTokens.card,
               }}
             >
-              <Typography variant="h6" gutterBottom>
-                Thông tin nhanh trước khi liên hệ
-              </Typography>
-              <Typography variant="body2" color="text.secondary" sx={{ mb: 2.5 }}>
-                Tóm tắt điều kiện đầu vào, lịch sinh hoạt và kênh trao đổi của nhóm.
+              <Typography component="h2" variant="h3" gutterBottom>
+                Thông tin trước khi liên hệ
               </Typography>
 
-              <Stack spacing={2.25}>
+              <Stack spacing={3} sx={{ mt: 2.5 }}>
                 <Box>
-                  <Stack direction="row" spacing={1} sx={{ alignItems: "center", mb: 0.5 }}>
-                    <SchoolRoundedIcon fontSize="small" sx={{ color: paletteTokens.navyLight }} />
-                    <Typography variant="caption" sx={{ fontWeight: 700, color: paletteTokens.navy }}>
-                      Điều kiện & kiến thức nền
-                    </Typography>
-                  </Stack>
-                  <Typography variant="body2" color="text.secondary">
+                  <Typography variant="caption" sx={{ fontWeight: 700, color: paletteTokens.textSecondary, display: "block", mb: 0.75 }}>
+                    Điều kiện và kiến thức nền
+                  </Typography>
+                  <Typography variant="body1" sx={{ color: paletteTokens.navy }}>
                     {lab.eligibility}
                   </Typography>
                 </Box>
 
-                <Divider />
-
                 <Box>
-                  <Stack direction="row" spacing={1} sx={{ alignItems: "center", mb: 0.5 }}>
-                    <ScheduleRoundedIcon fontSize="small" sx={{ color: paletteTokens.navyLight }} />
-                    <Typography variant="caption" sx={{ fontWeight: 700, color: paletteTokens.navy }}>
-                      Nhịp hoạt động
-                    </Typography>
-                  </Stack>
-                  <Typography variant="body2" color="text.secondary">
+                  <Typography variant="caption" sx={{ fontWeight: 700, color: paletteTokens.textSecondary, display: "block", mb: 0.75 }}>
+                    Nhịp hoạt động
+                  </Typography>
+                  <Typography variant="body1" sx={{ color: paletteTokens.navy }}>
                     {lab.rhythm}
                   </Typography>
                 </Box>
 
-                <Divider />
-
                 <Box>
-                  <Typography variant="caption" sx={{ fontWeight: 700, color: paletteTokens.navy, display: "block", mb: 0.75 }}>
+                  <Typography variant="caption" sx={{ fontWeight: 700, color: paletteTokens.textSecondary, display: "block", mb: 1 }}>
                     Tình hình tuyển thành viên
                   </Typography>
                   <Box sx={{ mb: 1 }}>
                     <RecruitmentBadge status={lab.recruitmentStatus} />
                   </Box>
-                  <Typography variant="body2" color="text.secondary">
+                  <Typography variant="body1" sx={{ color: paletteTokens.navy }}>
                     {lab.recruitment}
                   </Typography>
                 </Box>
 
-                <Divider />
-
                 <Box>
-                  <Stack direction="row" spacing={1} sx={{ alignItems: "center", mb: 0.5 }}>
-                    <ContactMailRoundedIcon fontSize="small" sx={{ color: paletteTokens.navyLight }} />
-                    <Typography variant="caption" sx={{ fontWeight: 700, color: paletteTokens.navy }}>
-                      Kênh liên hệ
-                    </Typography>
-                  </Stack>
-                  <Typography variant="body2" color="text.secondary">
+                  <Typography variant="caption" sx={{ fontWeight: 700, color: paletteTokens.textSecondary, display: "block", mb: 0.75 }}>
+                    Kênh liên hệ
+                  </Typography>
+                  <Typography variant="body1" sx={{ color: paletteTokens.navy }}>
                     {lab.contactChannel}
                   </Typography>
                   {lab.location && (
-                    <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 0.5 }}>
-                      Phòng / Địa điểm: {lab.location}
+                    <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 0.75 }}>
+                      Phòng, địa điểm: {lab.location}
                     </Typography>
                   )}
                   <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 0.5 }}>
@@ -501,7 +448,7 @@ export default function LabDetailView({
                 </Box>
               </Stack>
 
-              <Stack spacing={1.25} sx={{ mt: 3 }}>
+              <Stack spacing={1.5} sx={{ mt: 4 }}>
                 <Button
                   component={Link}
                   href={`/labs/${lab.slug}/ask`}
@@ -509,7 +456,6 @@ export default function LabDetailView({
                   color="primary"
                   size="large"
                   fullWidth
-                  endIcon={<ArrowForwardRoundedIcon />}
                 >
                   Đặt câu hỏi ẩn danh
                 </Button>
@@ -521,7 +467,6 @@ export default function LabDetailView({
                   color="primary"
                   size="large"
                   fullWidth
-                  startIcon={<CompareArrowsRoundedIcon />}
                 >
                   So sánh với lab khác
                 </Button>
@@ -537,10 +482,25 @@ export default function LabDetailView({
                   Mở mẫu email liên hệ
                 </Button>
               </Stack>
-            </Paper>
+            </Box>
           </Grid>
         </Grid>
       </Container>
+
+      <Snackbar
+        open={Boolean(refreshNotice)}
+        autoHideDuration={3500}
+        onClose={() => setRefreshNotice(null)}
+        anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
+      >
+        <Alert
+          severity={refreshNotice?.severity ?? "info"}
+          variant="filled"
+          onClose={() => setRefreshNotice(null)}
+        >
+          {refreshNotice?.message}
+        </Alert>
+      </Snackbar>
     </Box>
   );
 }

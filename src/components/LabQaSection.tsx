@@ -6,9 +6,7 @@ import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
-import Paper from "@mui/material/Paper";
 import Chip from "@mui/material/Chip";
-import Divider from "@mui/material/Divider";
 import Dialog from "@mui/material/Dialog";
 import DialogTitle from "@mui/material/DialogTitle";
 import DialogContent from "@mui/material/DialogContent";
@@ -17,12 +15,6 @@ import TextField from "@mui/material/TextField";
 import Alert from "@mui/material/Alert";
 import Snackbar from "@mui/material/Snackbar";
 import CircularProgress from "@mui/material/CircularProgress";
-import VerifiedRoundedIcon from "@mui/icons-material/VerifiedRounded";
-import ScheduleRoundedIcon from "@mui/icons-material/ScheduleRounded";
-import QuestionAnswerRoundedIcon from "@mui/icons-material/QuestionAnswerRounded";
-import ReplyRoundedIcon from "@mui/icons-material/ReplyRounded";
-import AddCommentRoundedIcon from "@mui/icons-material/AddCommentRounded";
-import RefreshRoundedIcon from "@mui/icons-material/RefreshRounded";
 import {
   memberReplyInputSchema,
   type AnonymousQuestionRecord,
@@ -42,6 +34,11 @@ function formatDateTimeVi(iso: string): string {
     hour: "2-digit",
     minute: "2-digit",
   });
+}
+
+export function buildDefaultAnsweredBy(labName: string): string {
+  const candidate = `Thành viên / đại diện (${labName})`;
+  return candidate.length <= 80 ? candidate : "Thành viên / đại diện phòng lab";
 }
 
 export default function LabQaSection({
@@ -69,11 +66,22 @@ export default function LabQaSection({
   const [isSubmittingReply, setIsSubmittingReply] = useState(false);
 
   const [snackbarMessage, setSnackbarMessage] = useState("");
-  const [snackbarSeverity, setSnackbarSeverity] = useState<"success" | "error">("success");
+  const [snackbarSeverity, setSnackbarSeverity] = useState<"success" | "warning" | "error">("success");
+
+  async function handleRefreshQuestions() {
+    try {
+      await refresh();
+      setSnackbarSeverity("success");
+      setSnackbarMessage("Đã cập nhật danh sách câu hỏi mới nhất.");
+    } catch {
+      setSnackbarSeverity("warning");
+      setSnackbarMessage("Không thể tải lại câu hỏi lúc này. Đang giữ dữ liệu hiện có.");
+    }
+  }
 
   function openReplyDialog(record: AnonymousQuestionRecord) {
     setReplyTarget(record);
-    setAnsweredBy(`Thành viên xác minh · ${labName}`);
+    setAnsweredBy(buildDefaultAnsweredBy(labName));
     setAnswer(record.answer ?? "");
     setReplyError("");
   }
@@ -93,7 +101,7 @@ export default function LabQaSection({
     });
 
     if (!parsed.success) {
-      setReplyError(parsed.error.issues[0]?.message ?? "Vui lòng kiểm tra lại nội dung phản hồi.");
+      setReplyError(parsed.error.issues[0]?.message ?? "Kiểm tra lại nội dung phản hồi.");
       return;
     }
 
@@ -114,7 +122,7 @@ export default function LabQaSection({
       };
 
       if (!response.ok || !payload.ok || !payload.question) {
-        setReplyError(payload.error ?? "Không thể lưu câu trả lời. Vui lòng thử lại.");
+        setReplyError(payload.error ?? "Chưa lưu được câu trả lời. Thử lại sau.");
         return;
       }
 
@@ -124,9 +132,9 @@ export default function LabQaSection({
       );
       setReplyTarget(null);
       setSnackbarSeverity("success");
-      setSnackbarMessage(`Đã lưu phản hồi xác minh cho mã ${updatedRecord.referenceCode}.`);
+      setSnackbarMessage(`Đã lưu câu trả lời công khai cho mã ${updatedRecord.referenceCode}.`);
     } catch {
-      setReplyError("Không thể kết nối máy chủ để lưu phản hồi.");
+      setReplyError("Không kết nối được tới máy chủ để lưu phản hồi.");
     } finally {
       setIsSubmittingReply(false);
     }
@@ -139,66 +147,53 @@ export default function LabQaSection({
       component="section"
       id="qa"
       aria-labelledby="lab-qa-title"
-      sx={{ mt: 5, pt: 4, borderTop: `1px solid ${paletteTokens.hairline}`, scrollMarginTop: 90 }}
+      sx={{ mt: 7, scrollMarginTop: 90 }}
     >
       <Stack
         direction={{ xs: "column", sm: "row" }}
         spacing={2}
         sx={{
           justifyContent: "space-between",
-          alignItems: { xs: "flex-start", sm: "center" },
-          mb: 2.5,
+          alignItems: { xs: "flex-start", sm: "flex-end" },
+          mb: 3,
         }}
       >
         <Box>
-          <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-            <QuestionAnswerRoundedIcon sx={{ color: paletteTokens.navy }} />
-            <Typography id="lab-qa-title" variant="h4" sx={{ fontSize: { xs: "1.35rem", md: "1.6rem" } }}>
-              Hỏi đáp ẩn danh ({totalCount})
-            </Typography>
-          </Stack>
-          <Typography variant="body2" color="text.secondary" sx={{ mt: 0.75 }}>
-            Câu hỏi mới được lưu ẩn danh theo mã theo dõi và chờ thành viên lab xác minh trả lời trong 24-48 giờ.
+          <Typography id="lab-qa-title" variant="h2" className="hlf-tabular">
+            Hỏi đáp ẩn danh ({totalCount})
+          </Typography>
+          <Typography variant="body1" color="text.secondary" sx={{ mt: 1, maxWidth: "56ch" }}>
+            Câu hỏi gửi lên nhận mã theo dõi HLF-XXXX và hiển thị công khai tại mục này. Hiện hệ
+            thống chưa bật đăng nhập xác thực tài khoản đại diện lab.
           </Typography>
         </Box>
 
-        <Stack direction="row" useFlexGap spacing={1} sx={{ flexWrap: "wrap" }}>
+        <Stack direction="row" useFlexGap spacing={1.25} sx={{ flexWrap: "wrap" }}>
           <Button
             size="small"
             variant="outlined"
-            startIcon={
-              isRefreshing ? <CircularProgress size={14} color="inherit" /> : <RefreshRoundedIcon fontSize="small" />
-            }
-            onClick={() => void refresh()}
+            startIcon={isRefreshing ? <CircularProgress size={14} color="inherit" /> : undefined}
+            onClick={() => void handleRefreshQuestions()}
             disabled={isRefreshing}
           >
             Làm mới
           </Button>
-          <Button
-            component={Link}
-            href={`/labs/${labSlug}/ask`}
-            size="small"
-            variant="contained"
-            startIcon={<AddCommentRoundedIcon fontSize="small" />}
-          >
+          <Button component={Link} href={`/labs/${labSlug}/ask`} size="small" variant="contained">
             Đặt câu hỏi ẩn danh
           </Button>
         </Stack>
       </Stack>
 
-      <Stack spacing={2}>
+      <Stack spacing={2.5}>
         {liveQuestions.map((item) => {
           const isAnswered = item.status === "answered" && Boolean(item.answer);
 
           return (
-            <Paper
+            <Box
               key={item.id}
-              variant="outlined"
               sx={{
-                p: { xs: 2.25, sm: 2.75 },
-                borderRadius: 4,
+                p: { xs: 2.5, sm: 3.5 },
                 bgcolor: paletteTokens.card,
-                borderColor: isAnswered ? paletteTokens.hairline : paletteTokens.gold,
               }}
             >
               <Stack
@@ -209,80 +204,55 @@ export default function LabQaSection({
                   flexWrap: "wrap",
                   justifyContent: "space-between",
                   alignItems: "center",
-                  mb: 1.5,
+                  mb: 2,
                 }}
               >
-                <Stack
-                  direction="row"
-                  useFlexGap
-                  spacing={1}
-                  sx={{ flexWrap: "wrap", alignItems: "center" }}
-                >
+                <Stack direction="row" useFlexGap spacing={1} sx={{ flexWrap: "wrap", alignItems: "center" }}>
                   <Chip
                     size="small"
                     label={`Mã: ${item.referenceCode}`}
-                    sx={{
-                      bgcolor: paletteTokens.tonal,
-                      color: paletteTokens.navy,
-                      fontWeight: 700,
-                    }}
+                    className="hlf-tabular"
+                    sx={{ bgcolor: paletteTokens.tonal, color: paletteTokens.navy }}
                   />
                   {isAnswered ? (
                     <Chip
                       size="small"
-                      icon={<VerifiedRoundedIcon sx={{ fontSize: "16px !important" }} />}
-                      label="Thành viên lab đã xác minh"
-                      sx={{
-                        bgcolor: paletteTokens.successBg,
-                        color: paletteTokens.successMain,
-                        "& .MuiChip-icon": { color: paletteTokens.successMain },
-                      }}
+                      label="Đã trả lời (công khai)"
+                      sx={{ bgcolor: paletteTokens.successBg, color: paletteTokens.successMain }}
                     />
                   ) : (
                     <Chip
                       size="small"
-                      icon={<ScheduleRoundedIcon sx={{ fontSize: "16px !important" }} />}
-                      label="Chờ phản hồi (24-48h)"
-                      sx={{
-                        bgcolor: paletteTokens.warningBg,
-                        color: paletteTokens.warningMain,
-                        "& .MuiChip-icon": { color: paletteTokens.warningMain },
-                      }}
+                      label="Đang chờ phản hồi"
+                      sx={{ bgcolor: paletteTokens.warningBg, color: paletteTokens.warningMain }}
                     />
                   )}
                 </Stack>
 
-                <Typography variant="caption" color="text.secondary">
+                <Typography variant="caption" color="text.secondary" className="hlf-tabular">
                   Gửi lúc {formatDateTimeVi(item.createdAt)}
                 </Typography>
               </Stack>
 
-              <Typography variant="subtitle1" sx={{ color: paletteTokens.navy, fontWeight: 700 }}>
+              <Typography variant="h3" sx={{ color: paletteTokens.navy }}>
                 {item.question}
               </Typography>
 
               {isAnswered ? (
-                <Paper
-                  sx={{
-                    mt: 2,
-                    p: 2,
-                    borderRadius: 3,
-                    bgcolor: paletteTokens.tonal,
-                    borderLeft: `3px solid ${paletteTokens.successMain}`,
-                  }}
-                >
-                  <Typography variant="body2" sx={{ color: paletteTokens.navy, whiteSpace: "pre-line" }}>
+                <Box sx={{ mt: 2.5, p: 2.5, bgcolor: paletteTokens.paper }}>
+                  <Typography variant="body1" sx={{ color: paletteTokens.navy, whiteSpace: "pre-line", maxWidth: "60ch" }}>
                     {item.answer}
                   </Typography>
                   <Typography
                     variant="caption"
                     color="text.secondary"
-                    sx={{ display: "block", mt: 1.25, fontWeight: 600 }}
+                    className="hlf-tabular"
+                    sx={{ display: "block", mt: 1.5, fontWeight: 600 }}
                   >
-                    Trả lời bởi: {item.answeredBy}
-                    {item.answeredAt ? ` · ${formatDateTimeVi(item.answeredAt)}` : ""}
+                    Trả lời bởi {item.answeredBy}
+                    {item.answeredAt ? `, lúc ${formatDateTimeVi(item.answeredAt)}` : ""}
                   </Typography>
-                </Paper>
+                </Box>
               ) : (
                 <Stack
                   direction={{ xs: "column", sm: "row" }}
@@ -290,41 +260,34 @@ export default function LabQaSection({
                   sx={{
                     justifyContent: "space-between",
                     alignItems: { xs: "flex-start", sm: "center" },
-                    mt: 2,
-                    pt: 1.5,
-                    borderTop: `1px dashed ${paletteTokens.hairline}`,
+                    mt: 2.5,
+                    p: 2,
+                    bgcolor: paletteTokens.paper,
                   }}
                 >
                   <Typography variant="caption" color="text.secondary">
-                    Câu hỏi đang ở hàng chờ phản hồi của thành viên lab.
+                    Chưa có câu trả lời công khai.
                   </Typography>
-                  <Button
-                    size="small"
-                    variant="outlined"
-                    startIcon={<ReplyRoundedIcon fontSize="small" />}
-                    onClick={() => openReplyDialog(item)}
-                  >
-                    Trả lời (Demo thành viên lab)
+                  <Button size="small" variant="outlined" onClick={() => openReplyDialog(item)}>
+                    Ghi câu trả lời (chế độ mở)
                   </Button>
                 </Stack>
               )}
-            </Paper>
+            </Box>
           );
         })}
 
         {liveQuestions.length > 0 && seededQa.length > 0 && (
-          <Divider>
-            <Chip size="small" label="Hỏi đáp đã xác minh trước đó" variant="outlined" />
-          </Divider>
+          <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700, pt: 1 }}>
+            Hỏi đáp tổng hợp từ nguồn công khai
+          </Typography>
         )}
 
         {seededQa.map((item) => (
-          <Paper
+          <Box
             key={item.id}
-            variant="outlined"
             sx={{
-              p: { xs: 2.25, sm: 2.75 },
-              borderRadius: 4,
+              p: { xs: 2.5, sm: 3.5 },
               bgcolor: paletteTokens.card,
             }}
           >
@@ -336,49 +299,37 @@ export default function LabQaSection({
                 flexWrap: "wrap",
                 justifyContent: "space-between",
                 alignItems: "center",
-                mb: 1.5,
+                mb: 2,
               }}
             >
               <Chip
                 size="small"
-                icon={<VerifiedRoundedIcon sx={{ fontSize: "16px !important" }} />}
-                label="Thành viên lab đã xác minh"
-                sx={{
-                  bgcolor: paletteTokens.successBg,
-                  color: paletteTokens.successMain,
-                  "& .MuiChip-icon": { color: paletteTokens.successMain },
-                }}
+                label="Tổng hợp từ nguồn HUST"
+                sx={{ bgcolor: paletteTokens.tonal, color: paletteTokens.navy }}
               />
-              <Typography variant="caption" color="text.secondary">
+              <Typography variant="caption" color="text.secondary" className="hlf-tabular">
                 Cập nhật {formatDateVi(item.answeredAt)}
               </Typography>
             </Stack>
 
-            <Typography variant="subtitle1" sx={{ color: paletteTokens.navy, fontWeight: 700 }}>
+            <Typography variant="h3" sx={{ color: paletteTokens.navy }}>
               {item.question}
             </Typography>
 
-            <Paper
-              sx={{
-                mt: 2,
-                p: 2,
-                borderRadius: 3,
-                bgcolor: paletteTokens.tonal,
-                borderLeft: `3px solid ${paletteTokens.navy}`,
-              }}
-            >
-              <Typography variant="body2" sx={{ color: paletteTokens.navy }}>
+            <Box sx={{ mt: 2.5, p: 2.5, bgcolor: paletteTokens.paper }}>
+              <Typography variant="body1" sx={{ color: paletteTokens.navy, maxWidth: "60ch" }}>
                 {item.answer}
               </Typography>
               <Typography
                 variant="caption"
                 color="text.secondary"
-                sx={{ display: "block", mt: 1.25, fontWeight: 600 }}
+                className="hlf-tabular"
+                sx={{ display: "block", mt: 1.5, fontWeight: 600 }}
               >
-                {item.answeredBy} · {formatDateVi(item.answeredAt)}
+                {item.answeredBy}, ngày {formatDateVi(item.answeredAt)}
               </Typography>
-            </Paper>
-          </Paper>
+            </Box>
+          </Box>
         ))}
       </Stack>
 
@@ -390,21 +341,24 @@ export default function LabQaSection({
         aria-labelledby="member-reply-dialog-title"
       >
         <DialogTitle id="member-reply-dialog-title" sx={{ fontWeight: 700 }}>
-          Trả lời câu hỏi (Demo thành viên lab)
+          Ghi câu trả lời công khai (chế độ mở)
         </DialogTitle>
-        <DialogContent dividers>
+        <DialogContent>
           {replyTarget && (
-            <Stack spacing={2.25}>
-              <Paper sx={{ p: 2, borderRadius: 3, bgcolor: paletteTokens.tonal }}>
-                <Chip
-                  size="small"
-                  label={`Mã: ${replyTarget.referenceCode}`}
-                  sx={{ mb: 1, bgcolor: paletteTokens.card, fontWeight: 700 }}
-                />
-                <Typography variant="body2" sx={{ fontWeight: 600 }}>
+            <Stack spacing={2.5} sx={{ pt: 1 }}>
+              <Alert severity="info">
+                Hệ thống chưa bật đăng nhập xác thực đại diện lab. Nội dung bạn gửi sẽ hiển thị
+                công khai ngay trên trang hồ sơ lab.
+              </Alert>
+
+              <Box sx={{ p: 2.5, bgcolor: paletteTokens.paper }}>
+                <Typography variant="caption" color="text.secondary" className="hlf-tabular" sx={{ fontWeight: 700 }}>
+                  Mã: {replyTarget.referenceCode}
+                </Typography>
+                <Typography variant="body1" sx={{ fontWeight: 600, mt: 0.75 }}>
                   {replyTarget.question}
                 </Typography>
-              </Paper>
+              </Box>
 
               {replyError && <Alert severity="error">{replyError}</Alert>}
 
@@ -422,7 +376,7 @@ export default function LabQaSection({
               />
 
               <TextField
-                label="Nội dung phản hồi xác minh"
+                label="Nội dung câu trả lời"
                 value={answer}
                 onChange={(event) => {
                   setAnswer(event.target.value);
@@ -431,14 +385,14 @@ export default function LabQaSection({
                 fullWidth
                 multiline
                 minRows={4}
-                placeholder="Chia sẻ cụ thể lộ trình học, thời gian sinh hoạt hoặc đầu việc cho sinh viên mới..."
+                placeholder="Ghi cụ thể lộ trình học, lịch sinh hoạt hoặc đầu việc cho sinh viên mới"
                 helperText={`${answer.trim().length}/1.500 ký tự (tối thiểu 10 ký tự).`}
                 slotProps={{ htmlInput: { maxLength: 1500 } }}
               />
             </Stack>
           )}
         </DialogContent>
-        <DialogActions sx={{ px: 3, py: 2 }}>
+        <DialogActions sx={{ px: 3, py: 2.5 }}>
           <Button onClick={closeReplyDialog} disabled={isSubmittingReply}>
             Hủy
           </Button>
@@ -446,11 +400,9 @@ export default function LabQaSection({
             variant="contained"
             onClick={() => void handleSubmitReply()}
             disabled={isSubmittingReply}
-            startIcon={
-              isSubmittingReply ? <CircularProgress size={16} color="inherit" /> : <ReplyRoundedIcon />
-            }
+            startIcon={isSubmittingReply ? <CircularProgress size={16} color="inherit" /> : undefined}
           >
-            {isSubmittingReply ? "Đang lưu..." : "Gửi phản hồi xác minh"}
+            {isSubmittingReply ? "Đang lưu..." : "Lưu câu trả lời"}
           </Button>
         </DialogActions>
       </Dialog>
@@ -461,12 +413,7 @@ export default function LabQaSection({
         onClose={() => setSnackbarMessage("")}
         anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
       >
-        <Alert
-          severity={snackbarSeverity}
-          variant="filled"
-          onClose={() => setSnackbarMessage("")}
-          sx={{ borderRadius: 3 }}
-        >
+        <Alert severity={snackbarSeverity} variant="filled" onClose={() => setSnackbarMessage("")}>
           {snackbarMessage}
         </Alert>
       </Snackbar>

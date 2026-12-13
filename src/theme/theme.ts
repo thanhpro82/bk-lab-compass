@@ -1,27 +1,31 @@
 "use client";
 
-import { createTheme, alpha } from "@mui/material/styles";
+import { createTheme } from "@mui/material/styles";
 
 export const paletteTokens = {
   navy: "#0B2537",
-  navyLight: "#214358",
-  navyDark: "#061824",
+  navyLight: "#1D3E54",
+  navyDark: "#071A27",
   goldDark: "#854D0E",
   gold: "#E7BB7C",
-  goldContainer: "#FFF7E6",
-  paper: "#F5F5F1",
+  goldHover: "#DFAB62",
+  goldContainer: "#F5ECE0",
+  paper: "#F3F5F7",
   card: "#FFFFFF",
-  tonal: "#EAF0F4",
-  tonalHover: "#DCE6EE",
-  hairline: "#D3DADD",
-  textSecondary: "#52616B",
-  successMain: "#1B6B4A",
-  successBg: "#E6F4EE",
-  warningMain: "#854D0E",
-  warningBg: "#FFF4E0",
-  infoMain: "#1A5276",
-  infoBg: "#E8F1F8",
+  tonal: "#E6ECF0",
+  tonalHover: "#D9E3E9",
+  hairline: "#C9D3DA",
+  textSecondary: "#435562",
+  successMain: "#165B3E",
+  successBg: "#E3F1EA",
+  warningMain: "#7C470A",
+  warningBg: "#F7EBDD",
+  infoMain: "#164666",
+  infoBg: "#E4EDF4",
 } as const;
+
+const headingFont = 'var(--font-heading, "Plus Jakarta Sans"), "Inter", sans-serif';
+const bodyFont = 'var(--font-inter, "Inter"), -apple-system, BlinkMacSystemFont, sans-serif';
 
 const theme = createTheme({
   palette: {
@@ -61,55 +65,75 @@ const theme = createTheme({
     },
   },
   shape: {
-    borderRadius: 4,
+    borderRadius: 0,
   },
   typography: {
-    fontFamily: 'var(--font-inter, "Inter"), -apple-system, BlinkMacSystemFont, sans-serif',
+    fontFamily: bodyFont,
+    fontSize: 16,
     h1: {
-      fontFamily: 'var(--font-heading, "Plus Jakarta Sans"), "Inter", sans-serif',
+      fontFamily: headingFont,
+      fontSize: "clamp(2.5rem, 5.2vw, 4.25rem)",
       fontWeight: 800,
-      letterSpacing: "-0.025em",
-      lineHeight: 1.15,
+      letterSpacing: "-0.03em",
+      lineHeight: 1.05,
     },
     h2: {
-      fontFamily: 'var(--font-heading, "Plus Jakarta Sans"), "Inter", sans-serif',
+      fontFamily: headingFont,
+      fontSize: "clamp(1.75rem, 2.8vw, 2.25rem)",
       fontWeight: 700,
-      letterSpacing: "-0.02em",
-      lineHeight: 1.2,
+      letterSpacing: "-0.025em",
+      lineHeight: 1.16,
     },
     h3: {
-      fontFamily: 'var(--font-heading, "Plus Jakarta Sans"), "Inter", sans-serif',
+      fontFamily: headingFont,
+      fontSize: "1.25rem",
       fontWeight: 700,
       letterSpacing: "-0.015em",
-      lineHeight: 1.25,
+      lineHeight: 1.3,
     },
     h4: {
-      fontFamily: 'var(--font-heading, "Plus Jakarta Sans"), "Inter", sans-serif',
+      fontFamily: headingFont,
+      fontSize: "1.25rem",
       fontWeight: 700,
-      letterSpacing: "-0.01em",
+      letterSpacing: "-0.015em",
       lineHeight: 1.3,
     },
     h5: {
-      fontFamily: 'var(--font-heading, "Plus Jakarta Sans"), "Inter", sans-serif',
+      fontFamily: headingFont,
+      fontSize: "1.25rem",
       fontWeight: 700,
-      lineHeight: 1.35,
+      lineHeight: 1.3,
     },
     h6: {
-      fontFamily: 'var(--font-heading, "Plus Jakarta Sans"), "Inter", sans-serif',
+      fontFamily: headingFont,
+      fontSize: "1.25rem",
       fontWeight: 700,
-      lineHeight: 1.35,
+      lineHeight: 1.3,
     },
     subtitle1: {
-      fontWeight: 600,
-      lineHeight: 1.5,
+      fontSize: "1rem",
+      fontWeight: 700,
+      lineHeight: 1.45,
+    },
+    subtitle2: {
+      fontSize: "0.875rem",
+      fontWeight: 700,
+      lineHeight: 1.45,
     },
     body1: {
-      lineHeight: 1.68,
+      fontSize: "1rem",
+      lineHeight: 1.62,
     },
     body2: {
+      fontSize: "1rem",
       lineHeight: 1.6,
     },
+    caption: {
+      fontSize: "0.875rem",
+      lineHeight: 1.5,
+    },
     button: {
+      fontSize: "1rem",
       textTransform: "none",
       fontWeight: 600,
       letterSpacing: "0em",
@@ -121,11 +145,29 @@ const theme = createTheme({
         body: {
           backgroundColor: paletteTokens.paper,
           color: paletteTokens.navy,
-          overflowX: "hidden",
+          fontSize: "16px",
+          overflowX: "clip",
+          caretColor: paletteTokens.goldDark,
         },
         "::selection": {
           backgroundColor: paletteTokens.gold,
           color: paletteTokens.navy,
+        },
+      },
+    },
+    MuiTypography: {
+      defaultProps: {
+        variantMapping: {
+          h1: "h1",
+          h2: "h2",
+          h3: "h3",
+          h4: "h4",
+          h5: "h5",
+          h6: "h6",
+          subtitle1: "p",
+          subtitle2: "p",
+          body1: "p",
+          body2: "p",
         },
       },
     },
@@ -135,10 +177,9 @@ const theme = createTheme({
       },
       styleOverrides: {
         root: {
-          backgroundColor: alpha(paletteTokens.card, 0.94),
-          backdropFilter: "blur(10px)",
+          backgroundColor: paletteTokens.paper,
           color: paletteTokens.navy,
-          borderBottom: `1px solid ${paletteTokens.hairline}`,
+          border: "none",
         },
       },
     },
@@ -148,21 +189,28 @@ const theme = createTheme({
       },
       styleOverrides: {
         root: {
-          borderRadius: 999,
-          paddingInline: 20,
-          paddingBlock: 9,
+          borderRadius: 2,
+          paddingInline: 22,
+          paddingBlock: 11,
+          fontSize: "1rem",
           fontWeight: 600,
-          transition: "background-color 0.18s ease, border-color 0.18s ease, transform 0.12s ease",
+          transition:
+            "background-color 180ms ease, color 180ms ease, transform 140ms cubic-bezier(0.22, 1, 0.36, 1)",
+          "@media (prefers-reduced-motion: no-preference)": {
+            "&:active": {
+              transform: "scale(0.98)",
+            },
+          },
         },
         sizeSmall: {
           paddingInline: 14,
-          paddingBlock: 6,
-          fontSize: "0.8125rem",
+          paddingBlock: 7,
+          fontSize: "0.875rem",
         },
         sizeLarge: {
-          paddingInline: 26,
-          paddingBlock: 12,
-          fontSize: "0.95rem",
+          paddingInline: 28,
+          paddingBlock: 13,
+          fontSize: "1rem",
         },
       },
       variants: [
@@ -170,6 +218,7 @@ const theme = createTheme({
           props: { variant: "contained", color: "primary" },
           style: {
             backgroundColor: paletteTokens.navy,
+            color: "#FFFFFF",
             "&:hover": {
               backgroundColor: paletteTokens.navyLight,
             },
@@ -178,11 +227,12 @@ const theme = createTheme({
         {
           props: { variant: "outlined", color: "primary" },
           style: {
-            borderColor: paletteTokens.hairline,
+            border: "none",
+            backgroundColor: paletteTokens.tonal,
             color: paletteTokens.navy,
             "&:hover": {
-              borderColor: paletteTokens.navy,
-              backgroundColor: paletteTokens.tonal,
+              border: "none",
+              backgroundColor: paletteTokens.tonalHover,
             },
           },
         },
@@ -194,10 +244,10 @@ const theme = createTheme({
       },
       styleOverrides: {
         root: {
-          borderRadius: 20,
-          border: `1px solid ${paletteTokens.hairline}`,
+          borderRadius: 0,
+          border: "none",
           backgroundColor: paletteTokens.card,
-          transition: "border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease",
+          transition: "background-color 180ms ease",
         },
       },
     },
@@ -206,34 +256,46 @@ const theme = createTheme({
         elevation: 0,
       },
       styleOverrides: {
-        rounded: {
-          borderRadius: 16,
+        root: {
+          borderRadius: 0,
         },
         outlined: {
-          borderColor: paletteTokens.hairline,
+          border: "none",
         },
       },
     },
     MuiChip: {
       styleOverrides: {
         root: {
-          borderRadius: 999,
+          borderRadius: 2,
           fontWeight: 600,
-          fontSize: "0.8125rem",
+          fontSize: "0.875rem",
+          height: "auto",
+          minHeight: 30,
+          paddingBlock: 3,
+          border: "none",
+        },
+        label: {
+          paddingInline: 10,
         },
         outlined: {
-          borderColor: paletteTokens.hairline,
-          backgroundColor: paletteTokens.card,
+          border: "none",
+          backgroundColor: paletteTokens.tonal,
+          color: paletteTokens.navy,
         },
       },
     },
     MuiOutlinedInput: {
       styleOverrides: {
         root: {
-          borderRadius: 14,
+          borderRadius: 2,
+          fontSize: "1rem",
           backgroundColor: paletteTokens.card,
           "& .MuiOutlinedInput-notchedOutline": {
             borderColor: paletteTokens.hairline,
+            "& legend": {
+              fontSize: "0.875rem",
+            },
           },
           "&:hover .MuiOutlinedInput-notchedOutline": {
             borderColor: paletteTokens.navyLight,
@@ -245,6 +307,28 @@ const theme = createTheme({
         },
       },
     },
+    MuiFormHelperText: {
+      styleOverrides: {
+        root: {
+          fontSize: "0.875rem",
+          marginInline: 0,
+        },
+      },
+    },
+    MuiInputLabel: {
+      styleOverrides: {
+        root: {
+          fontSize: "1rem",
+          "&.MuiInputLabel-shrink": {
+            fontSize: "0.875rem",
+            transform: "translate(14px, -10px) scale(1)",
+            backgroundColor: paletteTokens.card,
+            paddingInline: 4,
+            marginInline: -4,
+          },
+        },
+      },
+    },
     MuiAccordion: {
       defaultProps: {
         disableGutters: true,
@@ -252,10 +336,10 @@ const theme = createTheme({
       },
       styleOverrides: {
         root: {
-          borderRadius: "16px !important",
-          border: `1px solid ${paletteTokens.hairline}`,
-          backgroundColor: paletteTokens.card,
-          marginBottom: 10,
+          borderRadius: "0px !important",
+          border: "none",
+          backgroundColor: paletteTokens.paper,
+          marginBottom: 12,
           "&::before": {
             display: "none",
           },
@@ -265,29 +349,31 @@ const theme = createTheme({
     MuiAccordionSummary: {
       styleOverrides: {
         root: {
-          paddingInline: 20,
-          paddingBlock: 6,
-          minHeight: 56,
+          paddingInline: 24,
+          paddingBlock: 8,
+          minHeight: 60,
         },
         content: {
-          marginBlock: 12,
+          marginBlock: 14,
         },
       },
     },
     MuiAccordionDetails: {
       styleOverrides: {
         root: {
-          paddingInline: 20,
+          paddingInline: 24,
           paddingTop: 0,
-          paddingBottom: 20,
+          paddingBottom: 24,
         },
       },
     },
     MuiAlert: {
       styleOverrides: {
         root: {
-          borderRadius: 14,
+          borderRadius: 0,
+          border: "none",
           alignItems: "flex-start",
+          fontSize: "1rem",
         },
       },
       variants: [
@@ -296,7 +382,6 @@ const theme = createTheme({
           style: {
             backgroundColor: paletteTokens.warningBg,
             color: "#5C3408",
-            border: `1px solid ${alpha(paletteTokens.goldDark, 0.28)}`,
             "& .MuiAlert-icon": {
               color: paletteTokens.goldDark,
             },
@@ -307,7 +392,6 @@ const theme = createTheme({
           style: {
             backgroundColor: paletteTokens.tonal,
             color: paletteTokens.navy,
-            border: `1px solid ${paletteTokens.hairline}`,
             "& .MuiAlert-icon": {
               color: paletteTokens.navyLight,
             },
@@ -318,7 +402,6 @@ const theme = createTheme({
           style: {
             backgroundColor: paletteTokens.successBg,
             color: "#114731",
-            border: `1px solid ${alpha(paletteTokens.successMain, 0.28)}`,
             "& .MuiAlert-icon": {
               color: paletteTokens.successMain,
             },
@@ -329,8 +412,9 @@ const theme = createTheme({
     MuiDialog: {
       styleOverrides: {
         paper: {
-          borderRadius: 24,
-          border: `1px solid ${paletteTokens.hairline}`,
+          borderRadius: 2,
+          border: "none",
+          boxShadow: "0 24px 60px rgba(7, 26, 39, 0.24)",
         },
       },
     },
@@ -338,7 +422,6 @@ const theme = createTheme({
       styleOverrides: {
         indicator: {
           height: 3,
-          borderRadius: 3,
           backgroundColor: paletteTokens.navy,
         },
       },
@@ -347,6 +430,7 @@ const theme = createTheme({
       styleOverrides: {
         root: {
           textTransform: "none",
+          fontSize: "1rem",
           fontWeight: 600,
           minHeight: 48,
         },
@@ -357,6 +441,7 @@ const theme = createTheme({
         root: {
           borderColor: paletteTokens.hairline,
           verticalAlign: "top",
+          fontSize: "1rem",
         },
         head: {
           backgroundColor: paletteTokens.tonal,
@@ -368,9 +453,9 @@ const theme = createTheme({
     MuiTooltip: {
       styleOverrides: {
         tooltip: {
-          borderRadius: 10,
+          borderRadius: 2,
           backgroundColor: paletteTokens.navy,
-          fontSize: "0.78rem",
+          fontSize: "0.875rem",
           padding: "8px 12px",
         },
       },

@@ -1,33 +1,33 @@
 {
   "schemaVersion": 2,
-  "title": "HUST Lab Finder — illustrative catalog",
+  "title": "HUST Lab Finder, official HUST lab directory",
   "tokens": {
     "colors": {
       "navy": "#0B2537",
       "gold": "#E7BB7C",
       "goldDark": "#854D0E",
-      "body": "#52616B",
-      "paper": "#F5F5F1",
+      "body": "#435562",
+      "paper": "#F3F5F7",
       "white": "#FFFFFF",
-      "line": "#D3DADD"
+      "tonal": "#E6ECF0",
+      "line": "#C9D3DA"
     },
     "fonts": {
       "display": "Plus Jakarta Sans",
       "body": "Inter"
     },
     "radius": {
-      "button": "3px",
-      "input": "3px",
+      "button": "2px",
+      "input": "2px",
       "card": "0px",
-      "filter": "999px"
+      "filter": "2px"
     }
   },
   "layout": {
-    "source": "First functional HUST Lab Finder app layout",
-    "home": "Header, four-step progress, two-column hero, search and category filters, lab card grid",
-    "detail": "Two-column profile with sticky information panel on desktop",
-    "question": "Centered draft editor and local preview",
-    "mobile": "Single-column content with horizontally scrollable progress"
+    "home": "Flat header, asymmetric split hero, HUST campus photography band, sticky-split ordered guide, interactive 36-lab catalog, split FAQ, full-bleed navy close",
+    "detail": "Two-column profile with sticky summary panel, sample tasks, quote, FAQ, anonymous Q&A, email templates",
+    "compare": "Neutral side-by-side table for up to 3 labs across 8 criteria",
+    "question": "Focused anonymous question form with HLF-XXXX receipt"
   },
-  "contentPolicy": "All 24 profiles and their Q&A are illustrative. The question form previews a local draft only."
+  "contentPolicy": "36 HUST labs compiled from official school portals. Unverified fields are labeled explicitly with official source links."
 }

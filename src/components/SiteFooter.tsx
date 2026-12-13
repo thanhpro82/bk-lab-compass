@@ -3,20 +3,36 @@
 import Link from "next/link";
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
-import Divider from "@mui/material/Divider";
+import Grid from "@mui/material/Grid";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
-import ShieldOutlinedIcon from "@mui/icons-material/ShieldOutlined";
 import Brand from "@/components/Brand";
 import { paletteTokens } from "@/theme/theme";
 
+const PHOTO_CREDITS = [
+  {
+    label: "Nhà C1 ĐHBK Hà Nội: Daderot (CC0)",
+    href: "https://commons.wikimedia.org/w/index.php?curid=39856254",
+  },
+  {
+    label: "Phòng thực hành SoICT: Anhdungbk (CC BY-SA 4.0)",
+    href: "https://commons.wikimedia.org/wiki/File:Phongthuchanh-BachKhoaHN-2021.jpg",
+  },
+  {
+    label: "Nhà D5 ĐHBK Hà Nội: Bkacad (CC BY 3.0)",
+    href: "https://commons.wikimedia.org/w/index.php?curid=94118945",
+  },
+  {
+    label: "Thư viện Tạ Quang Bửu: AxitTDTbenzoic (CC BY-SA 4.0)",
+    href: "https://commons.wikimedia.org/wiki/File:HUST_Library_(inside)_2022.jpg",
+  },
+] as const;
+
 export default function SiteFooter({
-  labCount = 0,
   illustrativeDisclaimer,
   privacyNote,
 }: {
-  labCount?: number;
   illustrativeDisclaimer: string;
   privacyNote: string;
 }) {
@@ -24,67 +40,132 @@ export default function SiteFooter({
     <Box
       component="footer"
       sx={{
-        bgcolor: paletteTokens.card,
-        borderTop: `1px solid ${paletteTokens.hairline}`,
-        mt: 8,
-        py: { xs: 5, md: 6 },
+        bgcolor: paletteTokens.navy,
+        color: "#FFFFFF",
+        mt: 0,
+        pt: { xs: 7, md: 10 },
+        pb: { xs: 6, md: 8 },
       }}
     >
       <Container maxWidth="lg">
-        <Stack
-          direction={{ xs: "column", md: "row" }}
-          spacing={3}
-          sx={{
-            justifyContent: "space-between",
-            alignItems: { xs: "flex-start", md: "center" },
-          }}
-        >
-          <Box sx={{ maxWidth: 460 }}>
-            <Brand />
-            <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>
-              Cổng tra cứu hồ sơ phòng lab HUST theo định dạng thống nhất, hỗ trợ so sánh trung lập
-              và đặt câu hỏi ẩn danh trước khi ứng tuyển.
+        <Grid container spacing={{ xs: 4, md: 6 }} sx={{ alignItems: "flex-end" }}>
+          <Grid size={{ xs: 12, md: 7 }}>
+            <Typography
+              variant="h2"
+              sx={{
+                color: "#FFFFFF",
+                maxWidth: "18ch",
+              }}
+            >
+              So sánh tối đa 3 phòng lab
             </Typography>
-          </Box>
-
-          <Stack
-            component="nav"
-            aria-label="Liên kết chân trang"
-            direction="row"
-            useFlexGap
-            spacing={1}
-            sx={{ flexWrap: "wrap" }}
-          >
-            <Button component={Link} href="/#danh-ba-lab" size="small" color="primary">
-              {labCount > 0 ? `Danh bạ ${labCount} lab` : "Danh bạ lab"}
-            </Button>
-            <Button component={Link} href="/compare" size="small" color="primary">
-              So sánh lab
-            </Button>
-            <Button component={Link} href="/#quy-trinh" size="small" color="primary">
-              Quy trình 3 bước
-            </Button>
-            <Button component={Link} href="/#faq" size="small" color="primary">
-              Câu hỏi thường gặp
-            </Button>
-          </Stack>
-        </Stack>
-
-        <Divider sx={{ my: 3 }} />
-
-        <Stack spacing={1.25}>
-          <Typography variant="caption" color="text.secondary" sx={{ lineHeight: 1.65 }}>
-            {illustrativeDisclaimer}
-          </Typography>
-          <Stack direction="row" spacing={1} sx={{ alignItems: "flex-start" }}>
-            <ShieldOutlinedIcon
-              sx={{ fontSize: 16, color: paletteTokens.successMain, mt: "2px", flexShrink: 0 }}
-            />
-            <Typography variant="caption" color="text.secondary" sx={{ lineHeight: 1.65 }}>
-              {privacyNote}
+            <Typography
+              variant="body1"
+              sx={{
+                mt: 2,
+                color: "rgba(255,255,255,0.84)",
+                maxWidth: "52ch",
+              }}
+            >
+              Đặt 2 đến 3 phòng thí nghiệm cạnh nhau để đối chiếu nhiệm vụ đầu vào, nhịp sinh hoạt
+              và tình hình tuyển thành viên.
             </Typography>
-          </Stack>
-        </Stack>
+            <Stack direction={{ xs: "column", sm: "row" }} spacing={2} sx={{ mt: 3.5, alignItems: { xs: "flex-start", sm: "center" } }}>
+              <Button
+                component={Link}
+                href="/compare"
+                variant="contained"
+                size="large"
+                sx={{
+                  bgcolor: paletteTokens.gold,
+                  color: paletteTokens.navy,
+                  "&:hover": { bgcolor: paletteTokens.goldHover },
+                }}
+              >
+                Mở bảng so sánh
+              </Button>
+              <Box
+                component={Link}
+                href="/#danh-ba-lab"
+                sx={{
+                  color: "#FFFFFF",
+                  fontSize: "1rem",
+                  fontWeight: 600,
+                  textDecoration: "underline",
+                  textUnderlineOffset: "5px",
+                  py: 1,
+                }}
+              >
+                Xem lại danh bạ
+              </Box>
+            </Stack>
+          </Grid>
+
+          <Grid size={{ xs: 12, md: 5 }}>
+            <Stack
+              component="nav"
+              aria-label="Chân trang"
+              spacing={1.25}
+              sx={{ alignItems: { xs: "flex-start", md: "flex-end" } }}
+            >
+              <Box component={Link} href="/#danh-ba-lab" sx={{ color: "rgba(255,255,255,0.9)", "&:hover": { textDecoration: "underline" } }}>
+                Danh bạ phòng lab
+              </Box>
+              <Box component={Link} href="/compare" sx={{ color: "rgba(255,255,255,0.9)", "&:hover": { textDecoration: "underline" } }}>
+                Bảng so sánh
+              </Box>
+              <Box component={Link} href="/#quy-trinh" sx={{ color: "rgba(255,255,255,0.9)", "&:hover": { textDecoration: "underline" } }}>
+                Cách dùng danh bạ
+              </Box>
+              <Box component={Link} href="/#faq" sx={{ color: "rgba(255,255,255,0.9)", "&:hover": { textDecoration: "underline" } }}>
+                Câu hỏi thường gặp
+              </Box>
+            </Stack>
+          </Grid>
+        </Grid>
+
+        <Grid container spacing={{ xs: 4, md: 6 }} sx={{ mt: { xs: 6, md: 9 }, alignItems: "flex-end" }}>
+          <Grid size={{ xs: 12, md: 4 }}>
+            <Brand inverted size="large" />
+            <Typography variant="caption" sx={{ display: "block", mt: 1.5, color: "rgba(255,255,255,0.78)" }}>
+              Đại học Bách khoa Hà Nội
+            </Typography>
+          </Grid>
+
+          <Grid size={{ xs: 12, md: 8 }}>
+            <Stack spacing={1.5}>
+              <Typography variant="caption" sx={{ color: "rgba(255,255,255,0.82)", maxWidth: "68ch" }}>
+                {illustrativeDisclaimer}
+              </Typography>
+              <Typography variant="caption" sx={{ color: "rgba(255,255,255,0.82)", maxWidth: "68ch" }}>
+                {privacyNote}
+              </Typography>
+              <Typography variant="caption" sx={{ color: "rgba(255,255,255,0.78)", maxWidth: "68ch" }}>
+                Nguồn ảnh khuôn viên (Wikimedia Commons):{" "}
+                {PHOTO_CREDITS.map((credit, index) => (
+                  <Box component="span" key={credit.href}>
+                    {index > 0 ? "; " : ""}
+                    <Box
+                      component="a"
+                      href={credit.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      sx={{
+                        color: "rgba(255,255,255,0.88)",
+                        textDecoration: "underline",
+                        textUnderlineOffset: "3px",
+                        "&:hover": { color: "#FFFFFF" },
+                      }}
+                    >
+                      {credit.label}
+                    </Box>
+                  </Box>
+                ))}
+                .
+              </Typography>
+            </Stack>
+          </Grid>
+        </Grid>
       </Container>
     </Box>
   );

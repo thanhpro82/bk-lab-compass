@@ -271,7 +271,7 @@ export const HUST_REAL_LABS: Lab[] = [
       {
         question: "Trung tâm EdTech thiên về làm sản phẩm phần mềm hay nghiên cứu lý thuyết?",
         answer:
-          "Trung tâm kết hợp cả hai, ưu tiên các giải pháp công nghệ có thể triển khai thực tế vào hoạt động đào tạo và học tập số.",
+          "Trung tâm kết hợp cả hai, ưu tiên sản phẩm phần mềm và công cụ AI dùng được trong đào tạo và học tập số.",
       },
       {
         question: "Làm sao liên hệ khi trang giới thiệu chưa đăng email riêng?",
@@ -364,7 +364,7 @@ export const HUST_REAL_LABS: Lab[] = [
   {
     slug: "sensor-lab",
     name: "PTN NC Cảm biến (Sensor Lab)",
-    faculty: "Trường Điện - Điện tử (SEEE) · Khoa Tự động hóa",
+    faculty: "Trường Điện - Điện tử (SEEE), Khoa Tự động hóa",
     category: "Hệ thống nhúng & IoT",
     summary:
       "Nghiên cứu cảm biến thông minh và ứng dụng xử lý tín hiệu, AI trong nhà thông minh, đô thị thông minh, nông nghiệp chính xác và nhà máy thông minh (47 công bố).",
@@ -434,7 +434,7 @@ export const HUST_REAL_LABS: Lab[] = [
   {
     slug: "smart-grid",
     name: "PTN NC Hệ thống điện thông minh (Smart Power System Lab)",
-    faculty: "Trường Điện - Điện tử (SEEE) · Khoa Điện",
+    faculty: "Trường Điện - Điện tử (SEEE), Khoa Điện",
     category: "Năng lượng & Môi trường",
     summary:
       "Nghiên cứu vận hành lưới điện phân phối thông minh, tích hợp hệ thống lưu trữ năng lượng lai, tối ưu hóa lưới điện và chuyển đổi số ngành điện.",
@@ -504,12 +504,12 @@ export const HUST_REAL_LABS: Lab[] = [
   {
     slug: "wicom-lab",
     name: "PTN NC Truyền thông vô tuyến (WicomLab)",
-    faculty: "Trường Điện - Điện tử (SEEE) · Khoa Kỹ thuật Truyền thông",
+    faculty: "Trường Điện - Điện tử (SEEE), Khoa Kỹ thuật Truyền thông",
     category: "An toàn thông tin",
     summary:
       "Nghiên cứu truyền thông vô tuyến 5G/6G, Massive MIMO, an toàn an ninh mạng truyền thông, giao diện não - máy tính không dây và hệ thu phát OFDM.",
     topics: [
-      "Massive MIMO hướng tới 6G & OFDM",
+      "Massive MIMO cho mạng 6G và OFDM",
       "An toàn & An ninh mạng vô tuyến",
       "Digital twin điều khiển robot bay",
       "Giao diện não - máy tính (BCI) EEG không dây",
@@ -574,7 +574,7 @@ export const HUST_REAL_LABS: Lab[] = [
   {
     slug: "bkic",
     name: "PTN NC Thiết kế vi mạch và hệ thống nhúng (BKIC)",
-    faculty: "Trường Điện - Điện tử (SEEE) · Khoa Điện tử",
+    faculty: "Trường Điện - Điện tử (SEEE), Khoa Điện tử",
     category: "Bán dẫn & Vi mạch",
     summary:
       "Phòng thí nghiệm chủ lực về thiết kế vi mạch tương tự, vi mạch số và hệ thống nhúng (kết hợp nhóm nghiên cứu Thiết kế IC tương tự và nhóm EDABK) với 20 sản phẩm.",
@@ -644,7 +644,7 @@ export const HUST_REAL_LABS: Lab[] = [
   {
     slug: "mocar",
     name: "PTN NC Điều khiển chuyển động và Robot ứng dụng (MoCaR)",
-    faculty: "Trường Điện - Điện tử (SEEE) · Khoa Tự động hóa",
+    faculty: "Trường Điện - Điện tử (SEEE), Khoa Tự động hóa",
     category: "Robot & Tự động hóa",
     summary:
       "Nghiên cứu điều khiển chuyển động chính xác, điều khiển bền vững phi tuyến (ADRC, LQR, mờ loại 2) cho robot song song, con lắc ngược và robot ứng dụng công nghiệp.",
@@ -713,7 +713,7 @@ export const HUST_REAL_LABS: Lab[] = [
   {
     slug: "cti-lab4evs",
     name: "PTN NC Xe điện (CTI Lab4EVs)",
-    faculty: "Trường Điện - Điện tử (SEEE) · Khoa Tự động hóa",
+    faculty: "Trường Điện - Điện tử (SEEE), Khoa Tự động hóa",
     category: "Năng lượng & Môi trường",
     summary:
       "Nghiên cứu quản lý năng lượng thông minh cho xe điện, bộ sạc hai chiều kết nối lưới (V2G), chẩn đoán lỗi động cơ bằng AI và kỹ thuật điều khiển xe điện.",
@@ -783,7 +783,7 @@ export const HUST_REAL_LABS: Lab[] = [
   {
     slug: "biomed-seee",
     name: "PTN NC Kỹ thuật y sinh (BioMed SEEE)",
-    faculty: "Trường Điện - Điện tử (SEEE) · Khoa Điện tử",
+    faculty: "Trường Điện - Điện tử (SEEE), Khoa Điện tử",
     category: "Y sinh & Thực phẩm",
     summary:
       "Nghiên cứu công nghệ sức khỏe, xử lý tín hiệu và hình ảnh y sinh, hệ thống hỗ trợ người khiếm thính (WeSign) và ứng dụng AI trong thiết bị y tế.",
@@ -853,7 +853,7 @@ export const HUST_REAL_LABS: Lab[] = [
   {
     slug: "hipems",
     name: "PTN NC Máy điện hiệu năng cao (HiPEMS)",
-    faculty: "Trường Điện - Điện tử (SEEE) · Khoa Điện",
+    faculty: "Trường Điện - Điện tử (SEEE), Khoa Điện",
     category: "Năng lượng & Môi trường",
     summary:
       "Thiết kế và tối ưu máy điện hiệu suất cao, hệ truyền động điện cho xe điện và UAV, bảo trì dự báo bằng AI và tích hợp điện tử công suất.",
@@ -923,7 +923,7 @@ export const HUST_REAL_LABS: Lab[] = [
   {
     slug: "aselab",
     name: "PTN NC Điện tử hàng không - vũ trụ (ASELAB)",
-    faculty: "Trường Điện - Điện tử (SEEE) · Khoa Kỹ thuật Truyền thông",
+    faculty: "Trường Điện - Điện tử (SEEE), Khoa Kỹ thuật Truyền thông",
     category: "Robot & Tự động hóa",
     summary:
       "Nghiên cứu điện tử hàng không - vũ trụ, hệ giả lập mô phỏng chuyển động VR 3/6 bậc tự do, UAV cánh bằng cất cánh thẳng đứng (VTOL) và AI chuỗi thời gian.",
@@ -993,7 +993,7 @@ export const HUST_REAL_LABS: Lab[] = [
   {
     slug: "sigm",
     name: "PTN NC Xử lý tín hiệu, thông tin và nội dung đa phương tiện (SigM)",
-    faculty: "Trường Điện - Điện tử (SEEE) · Khoa Kỹ thuật Truyền thông",
+    faculty: "Trường Điện - Điện tử (SEEE), Khoa Kỹ thuật Truyền thông",
     category: "AI & dữ liệu",
     summary:
       "Nghiên cứu thị giác máy tính, xử lý tín hiệu đa phương tiện và AI y tế với các sản phẩm thực tế như tiên lượng chấn thương sọ não (TBI) và phân tích lớp học.",
@@ -1136,7 +1136,7 @@ export const HUST_REAL_LABS: Lab[] = [
   {
     slug: "jwri-hust-welding",
     name: "Trung tâm Nghiên cứu Công nghệ Hàn và Ghép nối (JWRI HUST-UOsaka)",
-    faculty: "Trường Cơ khí (SME) · Khoa Cơ khí chế tạo máy",
+    faculty: "Trường Cơ khí (SME), Khoa Cơ khí chế tạo máy",
     category: "Vật liệu & Cơ khí",
     summary:
       "Đơn vị đào tạo và nghiên cứu công nghệ hàn, ghép nối vật liệu tiên tiến theo định hướng hợp tác giữa ĐHBK Hà Nội và Viện JWRI Đại học Osaka (Nhật Bản).",
@@ -1207,7 +1207,7 @@ export const HUST_REAL_LABS: Lab[] = [
   {
     slug: "bk-iav",
     name: "Nhóm nghiên cứu Phương tiện bay thông minh (BK-IAV)",
-    faculty: "Trường Cơ khí (SME) · Khoa Cơ khí động lực",
+    faculty: "Trường Cơ khí (SME), Khoa Cơ khí động lực",
     category: "Robot & Tự động hóa",
     summary:
       "Phát triển hệ thống máy bay không người lái UAV (thiết bị bay và trạm điều khiển) phục vụ giao hàng, giám sát tài nguyên, khảo sát địa hình và tối ưu kết cấu composite.",
@@ -1277,7 +1277,7 @@ export const HUST_REAL_LABS: Lab[] = [
   {
     slug: "in-3d-boi-dap",
     name: "Nhóm nghiên cứu In 3D và Công nghệ bồi đắp (IMS - IVA - Fablab in 3D)",
-    faculty: "Trường Cơ khí (SME) · Khoa Cơ khí chế tạo máy",
+    faculty: "Trường Cơ khí (SME), Khoa Cơ khí chế tạo máy",
     category: "Vật liệu & Cơ khí",
     summary:
       "Nghiên cứu công nghệ in 3D đa vật liệu (sinh học, composite, kim loại), ứng dụng y học tái tạo và implant, tối ưu kết cấu FEM và giám sát in 3D bằng học máy.",
@@ -1325,7 +1325,7 @@ export const HUST_REAL_LABS: Lab[] = [
       {
         question: "Sinh viên CNTT làm mảng học máy giám sát chất lượng in có phù hợp không?",
         answer:
-          "Rất phù hợp. Giám sát, dự đoán và điều khiển trực tuyến quá trình in 3D bằng học máy kết hợp xử lý ảnh là một hướng nghiên cứu chính của nhóm.",
+          "Phù hợp. Giám sát, dự đoán và điều khiển trực tuyến quá trình in 3D bằng học máy kết hợp xử lý ảnh là hướng nghiên cứu chính của nhóm.",
       },
       {
         question: "Nhóm có nghiên cứu ứng dụng in 3D trong y học không?",
@@ -1347,7 +1347,7 @@ export const HUST_REAL_LABS: Lab[] = [
   {
     slug: "robot-thong-minh-sme",
     name: "Nhóm nghiên cứu Rô-bốt thông minh (Khoa Cơ điện tử SME)",
-    faculty: "Trường Cơ khí (SME) · Khoa Cơ điện tử",
+    faculty: "Trường Cơ khí (SME), Khoa Cơ điện tử",
     category: "Robot & Tự động hóa",
     summary:
       "Nghiên cứu robot di động kết hợp đa cảm biến, robot thông minh tác hợp, robot dịch vụ, vi robot và xử lý ảnh ứng dụng AI trong điều khiển robot.",
@@ -1417,7 +1417,7 @@ export const HUST_REAL_LABS: Lab[] = [
   {
     slug: "hydrogen-amoniac-sme",
     name: "Nhóm nghiên cứu Năng lượng Hydrogen và Amoniac (SME)",
-    faculty: "Trường Cơ khí (SME) · Khoa Năng lượng nhiệt",
+    faculty: "Trường Cơ khí (SME), Khoa Năng lượng nhiệt",
     category: "Năng lượng & Môi trường",
     summary:
       "Nghiên cứu chuyển đổi nhiên liệu khí phát thải thấp, mô phỏng thiết bị đồng đốt Hydrogen (H2) và Amoniac (NH3) cho công nghiệp, giao thông và phát điện.",
@@ -1580,7 +1580,7 @@ export const HUST_REAL_LABS: Lab[] = [
     rhythm:
       "Kết hợp đo phân tích mẫu nước/khí tại phòng thí nghiệm, mô hình hóa hệ thống xử lý và phối hợp đề tài với doanh nghiệp môi trường.",
     story:
-      "EnvTech Lab hướng tới các giải pháp công nghệ môi trường thực tiễn tại Việt Nam, không chỉ xử lý đạt chuẩn xả thải mà còn thu hồi tài nguyên và năng lượng từ chất thải.",
+      "EnvTech Lab phát triển quy trình xử lý nước thải đạt chuẩn và thu hồi tài nguyên, năng lượng từ chất thải công nghiệp tại Việt Nam.",
     source: "Cổng nghiên cứu Trường Hóa & Khoa học Sự sống (SCLS)",
     sourceUrl:
       "https://scls.hust.edu.vn/vi/nghien-cuu/ptn-nghien-cuu/ten-tieng-viet-ptn-nghien-cuu-va-phat-trien-cong-nghe-moi-truong-envtech-lab-51.html",
@@ -1683,7 +1683,7 @@ export const HUST_REAL_LABS: Lab[] = [
       {
         question: "Sinh viên có được tự phát triển sản phẩm mẫu tham gia cuộc thi sáng tạo thực phẩm không?",
         answer:
-          "Định hướng phát triển sản phẩm giá trị gia tăng từ nông sản của FRILab rất phù hợp cho các cuộc thi đổi mới sáng tạo thực phẩm và NCKH sinh viên.",
+          "Định hướng phát triển sản phẩm giá trị gia tăng từ nông sản của FRILab phù hợp cho các cuộc thi đổi mới sáng tạo thực phẩm và NCKH sinh viên.",
       },
     ],
     verifiedQa: [
@@ -1748,12 +1748,12 @@ export const HUST_REAL_LABS: Lab[] = [
       {
         question: "Tham gia DPSO Lab có bắt buộc phải làm thí nghiệm hóa chất nhiều không?",
         answer:
-          "Trọng tâm của DPSO Lab là mô hình hóa, mô phỏng số, học máy và tối ưu hóa quá trình trên máy tính, rất phù hợp với sinh viên thiên về lập trình và toán kỹ thuật.",
+          "Trọng tâm của DPSO Lab là mô hình hóa, mô phỏng số, học máy và tối ưu hóa quá trình trên máy tính, phù hợp với sinh viên mạnh về lập trình và toán kỹ thuật.",
       },
       {
         question: "Sinh viên CNTT hoặc Toán - Tin có thể làm Digital Twin tại DPSO Lab không?",
         answer:
-          "Được. DPSO Lab tích hợp mô hình vật lý với học máy và dữ liệu lớn nên rất cần nền tảng thuật toán và lập trình.",
+          "Được. DPSO Lab kết hợp mô hình vật lý với học máy và dữ liệu lớn nên cần sinh viên vững thuật toán và lập trình.",
       },
     ],
     verifiedQa: [
@@ -1890,7 +1890,7 @@ export const HUST_REAL_LABS: Lab[] = [
       {
         question: "Sinh viên CNTT thích Tin sinh học (Bioinformatics) có thể tham gia LLS không?",
         answer:
-          "Rất phù hợp. LLS có mảng số hóa cơ sở dữ liệu nguồn gene, phân tích dữ liệu OMICS và tin sinh học.",
+          "Phù hợp. LLS có mảng số hóa cơ sở dữ liệu nguồn gene, phân tích dữ liệu OMICS và tin sinh học.",
       },
       {
         question: "Phòng thí nghiệm LLS nằm ở tòa nhà nào?",
@@ -1984,7 +1984,7 @@ export const HUST_REAL_LABS: Lab[] = [
   {
     slug: "cam-bien-thong-minh-smse",
     name: "PTN Cảm biến và Thiết bị thông minh (SMSE)",
-    faculty: "Trường Vật liệu (SMSE) · TT Nghiên cứu Sáng tạo về Vật liệu",
+    faculty: "Trường Vật liệu (SMSE), TT Nghiên cứu Sáng tạo về Vật liệu",
     category: "Hệ thống nhúng & IoT",
     summary:
       "Nghiên cứu vật liệu nano và cảm biến nano ứng dụng trong quan trắc môi trường, cảnh báo thiên tai, kiểm định an toàn giao thông, thực phẩm và công nghiệp.",
@@ -2055,7 +2055,7 @@ export const HUST_REAL_LABS: Lab[] = [
   {
     slug: "vat-lieu-tinh-toan-smse",
     name: "PTN Khoa học Vật liệu tính toán (SMSE)",
-    faculty: "Trường Vật liệu (SMSE) · TT Nghiên cứu Sáng tạo về Vật liệu",
+    faculty: "Trường Vật liệu (SMSE), TT Nghiên cứu Sáng tạo về Vật liệu",
     category: "Vật liệu & Cơ khí",
     summary:
       "Ứng dụng mô phỏng số để nghiên cứu nhiệt động lực học, động học chuyển pha và tiến hóa cấu trúc vi mô quyết định tính chất cơ, điện, từ, quang của vật liệu.",
@@ -2104,7 +2104,7 @@ export const HUST_REAL_LABS: Lab[] = [
       {
         question: "Làm ở PTN Khoa học Vật liệu tính toán có cần mạnh lập trình không?",
         answer:
-          "Biết Python hoặc C++ cơ bản là lợi thế rất lớn vì công việc chính là tính toán mô phỏng số và phân tích dữ liệu vi cấu trúc.",
+          "Biết Python hoặc C++ cơ bản là lợi thế lớn vì công việc chính là tính toán mô phỏng số và phân tích dữ liệu vi cấu trúc.",
       },
       {
         question: "Sinh viên ngành Vật lý hoặc Toán - Tin có thể làm nghiên cứu ở đây không?",
@@ -2126,7 +2126,7 @@ export const HUST_REAL_LABS: Lab[] = [
   {
     slug: "vat-lieu-y-sinh-smse",
     name: "PTN Vật liệu Y sinh (SMSE)",
-    faculty: "Trường Vật liệu (SMSE) · TT Nghiên cứu Sáng tạo về Vật liệu",
+    faculty: "Trường Vật liệu (SMSE), TT Nghiên cứu Sáng tạo về Vật liệu",
     category: "Y sinh & Thực phẩm",
     summary:
       "Chế tạo vật liệu xốp, màng mỏng, khung định dạng (scaffold), hạt nano và điện cực từ kim loại, vô cơ, polymer và composite phục vụ ứng dụng y sinh.",
@@ -2197,7 +2197,7 @@ export const HUST_REAL_LABS: Lab[] = [
   {
     slug: "vi-he-thong-nano-quang-tu-smse",
     name: "PTN Công nghệ Vi hệ thống và Nano quang tử (SMSE)",
-    faculty: "Trường Vật liệu (SMSE) · TT Nghiên cứu Sáng tạo về Vật liệu",
+    faculty: "Trường Vật liệu (SMSE), TT Nghiên cứu Sáng tạo về Vật liệu",
     category: "Bán dẫn & Vi mạch",
     summary:
       "Nghiên cứu công nghệ vi hệ thống (MEMS), cấu trúc nano quang tử và vật liệu điện tử - linh kiện thế hệ mới thuộc Trung tâm Nghiên cứu Sáng tạo về Vật liệu.",
@@ -2462,7 +2462,7 @@ export const HUST_REAL_LABS: Lab[] = [
       {
         question: "Sinh viên kỹ thuật muốn làm đề tài Fintech hoặc thương mại điện tử cùng SEM có được không?",
         answer:
-          "Rất phù hợp. Các đề tài Fintech và chuyển đổi số kinh doanh thường kết hợp mô hình kinh tế định lượng với phân tích dữ liệu.",
+          "Phù hợp. Các đề tài Fintech và kinh doanh số thường kết hợp mô hình kinh tế định lượng với phân tích dữ liệu.",
       },
       {
         question: "SEM có hội thảo nghiên cứu định kỳ cho sinh viên tham gia không?",
@@ -2494,7 +2494,7 @@ export const HUST_REAL_LABS: Lab[] = [
       "Trí tuệ nhân tạo liên ngành (AI4LIFE)",
       "AI tạo tác động xã hội & giáo dục",
       "AI cho y tế, môi trường & đô thị",
-      "Chuyển giao giải pháp AI ứng dụng",
+      "Chuyển giao ứng dụng AI",
     ],
     initials: "A4",
     labHead: "Viện Nghiên cứu và Ứng dụng Trí tuệ nhân tạo (AI4LIFE)",
@@ -2540,7 +2540,7 @@ export const HUST_REAL_LABS: Lab[] = [
       {
         question: "Sinh viên ngoài SoICT có thể tham gia đề tài tại AI4LIFE không?",
         answer:
-          "Có. Là viện nghiên cứu trực thuộc ĐHBK Hà Nội, AI4LIFE hướng tới các bài toán AI liên ngành kết nối nhiều lĩnh vực khác nhau.",
+          "Có. AI4LIFE thuộc ĐHBK Hà Nội, tập trung vào các bài toán AI liên ngành giữa CNTT, y sinh, vật liệu và sản xuất công nghiệp.",
       },
     ],
     verifiedQa: [

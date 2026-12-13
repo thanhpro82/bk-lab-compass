@@ -5,9 +5,9 @@ import { getLabCatalogData, getLabsBySlugs } from "@/lib/catalog";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "So sánh phòng lab · HUST Lab Finder",
+  title: "So sánh phòng lab | HUST Lab Finder",
   description:
-    "Đối chiếu tối đa 3 phòng lab HUST cạnh nhau theo cùng bộ tiêu chí trung lập về hướng nghiên cứu, nhiệm vụ mẫu, nhịp hoạt động và trạng thái tuyển.",
+    "Đối chiếu tối đa 3 phòng lab HUST cạnh nhau theo cùng 8 tiêu chí về hướng nghiên cứu, nhiệm vụ mẫu, nhịp hoạt động và trạng thái tuyển.",
 };
 
 type Props = {

@@ -1,23 +1,32 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import AppBar from "@mui/material/AppBar";
 import Toolbar from "@mui/material/Toolbar";
 import Container from "@mui/material/Container";
 import Stack from "@mui/material/Stack";
-import Button from "@mui/material/Button";
-import Chip from "@mui/material/Chip";
-import CompareArrowsRoundedIcon from "@mui/icons-material/CompareArrowsRounded";
-import ExploreRoundedIcon from "@mui/icons-material/ExploreRounded";
-import HelpOutlineRoundedIcon from "@mui/icons-material/HelpOutlineRounded";
+import Box from "@mui/material/Box";
 import Brand from "@/components/Brand";
 import { paletteTokens } from "@/theme/theme";
 
-export default function SiteHeader({ labCount = 0 }: { labCount?: number }) {
+const NAV_LINKS = [
+  { href: "/#danh-ba-lab", label: "Danh bạ" },
+  { href: "/compare", label: "So sánh" },
+  { href: "/#faq", label: "Hỏi đáp" },
+] as const;
+
+export default function SiteHeader() {
   const pathname = usePathname();
-  const isCompare = pathname === "/compare";
-  const isHome = pathname === "/";
+  const [activeHash, setActiveHash] = useState("");
+
+  useEffect(() => {
+    const syncHash = () => setActiveHash(window.location.hash);
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+    return () => window.removeEventListener("hashchange", syncHash);
+  }, [pathname]);
 
   return (
     <AppBar position="sticky">
@@ -25,84 +34,56 @@ export default function SiteHeader({ labCount = 0 }: { labCount?: number }) {
         <Toolbar
           disableGutters
           sx={{
-            minHeight: { xs: 64, sm: 72 },
+            minHeight: { xs: 64, sm: 76 },
             justifyContent: "space-between",
-            gap: 1.5,
+            gap: 2,
           }}
         >
           <Brand />
 
           <Stack
             component="nav"
-            aria-label="Điều hướng chính"
+            aria-label="Chính"
             direction="row"
-            spacing={{ xs: 0.5, sm: 1 }}
+            spacing={{ xs: 2, sm: 3.5 }}
             sx={{ alignItems: "center" }}
           >
-            <Button
-              component={Link}
-              href="/#danh-ba-lab"
-              size="small"
-              startIcon={<ExploreRoundedIcon fontSize="small" />}
-              sx={{
-                color: isHome ? paletteTokens.navy : paletteTokens.textSecondary,
-                bgcolor: isHome ? paletteTokens.tonal : "transparent",
-                px: { xs: 1.25, sm: 2 },
-                "&:hover": {
-                  bgcolor: paletteTokens.tonal,
-                  color: paletteTokens.navy,
-                },
-              }}
-            >
-              Khám phá lab
-            </Button>
+            {NAV_LINKS.map((item) => {
+              const isCompareActive = item.href === "/compare" && pathname === "/compare";
+              const isFaqActive = item.href === "/#faq" && pathname === "/" && activeHash === "#faq";
+              const isCatalogActive =
+                item.href === "/#danh-ba-lab" && pathname === "/" && activeHash !== "#faq";
+              const isActive = isCompareActive || isFaqActive || isCatalogActive;
 
-            <Button
-              component={Link}
-              href="/compare"
-              size="small"
-              startIcon={<CompareArrowsRoundedIcon fontSize="small" />}
-              sx={{
-                color: isCompare ? "#FFFFFF" : paletteTokens.textSecondary,
-                bgcolor: isCompare ? paletteTokens.navy : "transparent",
-                px: { xs: 1.25, sm: 2 },
-                "&:hover": {
-                  bgcolor: isCompare ? paletteTokens.navyLight : paletteTokens.tonal,
-                  color: isCompare ? "#FFFFFF" : paletteTokens.navy,
-                },
-              }}
-            >
-              So sánh
-            </Button>
-
-            <Button
-              component={Link}
-              href="/#faq"
-              size="small"
-              startIcon={<HelpOutlineRoundedIcon fontSize="small" />}
-              sx={{
-                display: { xs: "none", md: "inline-flex" },
-                color: paletteTokens.textSecondary,
-                "&:hover": {
-                  bgcolor: paletteTokens.tonal,
-                  color: paletteTokens.navy,
-                },
-              }}
-            >
-              Hỏi đáp chung
-            </Button>
-
-            <Chip
-              label={labCount > 0 ? `${labCount} Lab HUST` : "Lab HUST"}
-              size="small"
-              sx={{
-                display: { xs: "none", sm: "inline-flex" },
-                bgcolor: paletteTokens.goldContainer,
-                color: paletteTokens.goldDark,
-                border: `1px solid ${paletteTokens.gold}`,
-                fontWeight: 700,
-              }}
-            />
+              return (
+                <Box
+                  key={item.href}
+                  component={Link}
+                  href={item.href}
+                  aria-current={isCompareActive ? "page" : undefined}
+                  onClick={() => {
+                    if (item.href === "/#faq") setActiveHash("#faq");
+                    else if (item.href === "/#danh-ba-lab") setActiveHash("#danh-ba-lab");
+                  }}
+                  sx={{
+                    fontSize: "1rem",
+                    fontWeight: isActive ? 700 : 500,
+                    color: paletteTokens.navy,
+                    py: 1,
+                    textDecoration: "underline",
+                    textDecorationColor: isActive ? paletteTokens.goldDark : "transparent",
+                    textDecorationThickness: "2px",
+                    textUnderlineOffset: "6px",
+                    transition: "text-decoration-color 180ms ease, color 180ms ease",
+                    "&:hover": {
+                      textDecorationColor: paletteTokens.navy,
+                    },
+                  }}
+                >
+                  {item.label}
+                </Box>
+              );
+            })}
           </Stack>
         </Toolbar>
       </Container>

@@ -1,10 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import Paper from "@mui/material/Paper";
 import Tabs from "@mui/material/Tabs";
 import Tab from "@mui/material/Tab";
 import TextField from "@mui/material/TextField";
@@ -12,9 +11,6 @@ import Button from "@mui/material/Button";
 import Alert from "@mui/material/Alert";
 import Snackbar from "@mui/material/Snackbar";
 import Tooltip from "@mui/material/Tooltip";
-import ContentCopyRoundedIcon from "@mui/icons-material/ContentCopyRounded";
-import MailOutlineRoundedIcon from "@mui/icons-material/MailOutlineRounded";
-import RestartAltRoundedIcon from "@mui/icons-material/RestartAltRounded";
 import type { EmailTemplate } from "@/lib/labs";
 import { paletteTokens } from "@/theme/theme";
 
@@ -28,13 +24,27 @@ export default function EmailTemplateComposer({
   contactChannel: string;
 }) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const templatesSignature = templates.map((tpl) => `${tpl.id}:${tpl.subject}`).join("|");
   const [drafts, setDrafts] = useState(() =>
     templates.map((tpl) => ({
       subject: tpl.subject,
       body: tpl.body,
     })),
   );
-  const [snackbar, setSnackbar] = useState("");
+  const [snackbar, setSnackbar] = useState<{
+    message: string;
+    severity: "success" | "warning";
+  } | null>(null);
+
+  useEffect(() => {
+    setDrafts(
+      templates.map((tpl) => ({
+        subject: tpl.subject,
+        body: tpl.body,
+      })),
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [templatesSignature]);
 
   const currentTemplate = templates[activeIndex] ?? templates[0];
   const currentDraft = drafts[activeIndex] ?? {
@@ -63,16 +73,25 @@ export default function EmailTemplateComposer({
           : item,
       ),
     );
-    setSnackbar("Đã khôi phục mẫu email gốc.");
+    setSnackbar({
+      message: "Đã khôi phục mẫu email gốc.",
+      severity: "success",
+    });
   }
 
   async function copyDraft() {
     const fullText = `Tiêu đề: ${currentDraft.subject}\n\n${currentDraft.body}`;
     try {
       await navigator.clipboard.writeText(fullText);
-      setSnackbar("Đã sao chép tiêu đề và nội dung email.");
+      setSnackbar({
+        message: "Đã sao chép tiêu đề và nội dung email.",
+        severity: "success",
+      });
     } catch {
-      setSnackbar("Trình duyệt chưa cấp quyền sao chép tự động. Bạn có thể chọn và copy trực tiếp.");
+      setSnackbar({
+        message: "Trình duyệt chưa cấp quyền sao chép tự động. Hãy chọn văn bản và copy thủ công.",
+        severity: "warning",
+      });
     }
   }
 
@@ -81,19 +100,20 @@ export default function EmailTemplateComposer({
       component="section"
       id="mau-email"
       aria-labelledby="email-composer-title"
-      sx={{ mt: 5, pt: 4, borderTop: `1px solid ${paletteTokens.hairline}`, scrollMarginTop: 90 }}
+      sx={{ mt: 7, scrollMarginTop: 90 }}
     >
-      <Stack spacing={1} sx={{ mb: 2.5 }}>
-        <Typography id="email-composer-title" variant="h4" sx={{ fontSize: { xs: "1.35rem", md: "1.6rem" } }}>
-          Mẫu email liên hệ phòng lab
+      <Stack spacing={1} sx={{ mb: 3 }}>
+        <Typography id="email-composer-title" variant="h2">
+          Mẫu email liên hệ
         </Typography>
-        <Typography variant="body2" color="text.secondary">
-          Chọn mục đích liên hệ, điền thông tin cá nhân vào các phần trong ngoặc vuông rồi sao chép hoặc mở ứng dụng email.
+        <Typography variant="body1" color="text.secondary" sx={{ maxWidth: "60ch" }}>
+          Chọn mục đích liên hệ, điền thông tin cá nhân vào phần trong ngoặc vuông rồi sao chép hoặc
+          mở ứng dụng email.
         </Typography>
       </Stack>
 
-      <Paper variant="outlined" sx={{ borderRadius: 4, overflow: "hidden", bgcolor: paletteTokens.card }}>
-        <Box sx={{ borderBottom: `1px solid ${paletteTokens.hairline}`, bgcolor: paletteTokens.tonal, px: 1 }}>
+      <Box sx={{ bgcolor: paletteTokens.card }}>
+        <Box sx={{ bgcolor: paletteTokens.tonal, px: 1.5 }}>
           <Tabs
             value={activeIndex}
             onChange={(_event, newValue: number) => setActiveIndex(newValue)}
@@ -107,10 +127,11 @@ export default function EmailTemplateComposer({
           </Tabs>
         </Box>
 
-        <Stack spacing={2.5} sx={{ p: { xs: 2.25, sm: 3 } }}>
+        <Stack spacing={2.5} sx={{ p: { xs: 2.5, sm: 3.5 } }}>
           {!hasVerifiedEmail ? (
             <Alert severity="warning">
-              Email trực tiếp của lab này đang ở trạng thái <strong>Chưa xác minh</strong>. Bạn hãy sao chép mẫu bên dưới và liên hệ qua kênh: {contactChannel}.
+              Trang chính thức chưa công bố email của lab này. Hãy sao chép mẫu bên dưới và liên hệ
+              qua kênh: {contactChannel}.
             </Alert>
           ) : (
             <Alert severity="info">
@@ -146,44 +167,28 @@ export default function EmailTemplateComposer({
             <Button
               size="small"
               variant="text"
-              startIcon={<RestartAltRoundedIcon fontSize="small" />}
               onClick={resetCurrentDraft}
               sx={{ alignSelf: { xs: "flex-start", sm: "center" } }}
             >
               Khôi phục mẫu gốc
             </Button>
 
-            <Stack direction={{ xs: "column", sm: "row" }} spacing={1.25}>
-              <Button
-                variant="outlined"
-                startIcon={<ContentCopyRoundedIcon fontSize="small" />}
-                onClick={() => void copyDraft()}
-              >
+            <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5}>
+              <Button variant="outlined" onClick={() => void copyDraft()}>
                 Sao chép mẫu
               </Button>
 
               {hasVerifiedEmail ? (
-                <Button
-                  component="a"
-                  href={mailtoHref}
-                  variant="contained"
-                  color="primary"
-                  startIcon={<MailOutlineRoundedIcon fontSize="small" />}
-                >
+                <Button component="a" href={mailtoHref} variant="contained" color="primary">
                   Mở ứng dụng email
                 </Button>
               ) : (
                 <Tooltip
-                  title="Email liên hệ chưa xác minh, hãy sao chép nội dung để gửi qua kênh khác."
+                  title="Chưa có email xác minh, hãy sao chép nội dung để gửi qua kênh khác."
                   arrow
                 >
                   <Box component="span" sx={{ display: "inline-flex" }}>
-                    <Button
-                      variant="contained"
-                      disabled
-                      startIcon={<MailOutlineRoundedIcon fontSize="small" />}
-                      sx={{ width: "100%" }}
-                    >
+                    <Button variant="contained" disabled sx={{ width: "100%" }}>
                       Mở ứng dụng email
                     </Button>
                   </Box>
@@ -192,21 +197,20 @@ export default function EmailTemplateComposer({
             </Stack>
           </Stack>
         </Stack>
-      </Paper>
+      </Box>
 
       <Snackbar
         open={Boolean(snackbar)}
         autoHideDuration={3500}
-        onClose={() => setSnackbar("")}
+        onClose={() => setSnackbar(null)}
         anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
       >
         <Alert
-          severity="success"
+          severity={snackbar?.severity ?? "success"}
           variant="filled"
-          onClose={() => setSnackbar("")}
-          sx={{ borderRadius: 3 }}
+          onClose={() => setSnackbar(null)}
         >
-          {snackbar}
+          {snackbar?.message}
         </Alert>
       </Snackbar>
     </Box>

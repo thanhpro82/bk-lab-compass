@@ -19,20 +19,12 @@ import Checkbox from "@mui/material/Checkbox";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import Paper from "@mui/material/Paper";
 import Tooltip from "@mui/material/Tooltip";
-import Divider from "@mui/material/Divider";
 import CircularProgress from "@mui/material/CircularProgress";
 import Snackbar from "@mui/material/Snackbar";
 import Alert from "@mui/material/Alert";
 import SearchRoundedIcon from "@mui/icons-material/SearchRounded";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
-import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
-import CompareArrowsRoundedIcon from "@mui/icons-material/CompareArrowsRounded";
-import RestartAltRoundedIcon from "@mui/icons-material/RestartAltRounded";
-import UpdateRoundedIcon from "@mui/icons-material/UpdateRounded";
 import RefreshRoundedIcon from "@mui/icons-material/RefreshRounded";
-import BoltRoundedIcon from "@mui/icons-material/BoltRounded";
-import PlaceOutlinedIcon from "@mui/icons-material/PlaceOutlined";
-import PersonOutlineRoundedIcon from "@mui/icons-material/PersonOutlineRounded";
 import {
   filterLabs,
   recruitmentStatuses,
@@ -45,21 +37,11 @@ import { paletteTokens } from "@/theme/theme";
 
 const MAX_COMPARE_LABS = 3;
 
-function formatCacheTime(timestamp: number | null): string {
-  if (!timestamp) return "";
-  return new Date(timestamp).toLocaleTimeString("vi-VN", {
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-}
-
 export default function LabCatalogExplorer({
   initialLabs,
   categories,
   disclaimer,
   isRefreshing = false,
-  isFromCache = false,
-  cachedAt = null,
   onRefresh,
 }: {
   initialLabs: LabSummary[];
@@ -74,7 +56,10 @@ export default function LabCatalogExplorer({
   const [category, setCategory] = useState<LabCategory>("Tất cả");
   const [recruitmentStatus, setRecruitmentStatus] = useState<RecruitmentStatusFilter>("Tất cả");
   const [selectedSlugs, setSelectedSlugs] = useState<string[]>([]);
-  const [refreshNotice, setRefreshNotice] = useState("");
+  const [refreshNotice, setRefreshNotice] = useState<{
+    message: string;
+    severity: "info" | "warning";
+  } | null>(null);
 
   const visibleLabs = useMemo(
     () => filterLabs(query, category, initialLabs, recruitmentStatus),
@@ -114,88 +99,57 @@ export default function LabCatalogExplorer({
     if (!onRefresh) return;
     try {
       await onRefresh();
-      setRefreshNotice("Đã cập nhật danh bạ phòng lab mới nhất từ MongoDB.");
+      setRefreshNotice({
+        message: "Đã cập nhật danh bạ phòng lab mới nhất.",
+        severity: "info",
+      });
     } catch {
-      setRefreshNotice("Không thể tải lại lúc này, đang dùng dữ liệu đã lưu trên trình duyệt.");
+      setRefreshNotice({
+        message: "Không thể tải lại danh bạ lúc này. Đang giữ nguyên danh sách hiện có.",
+        severity: "warning",
+      });
     }
   }
-
-  const cacheTimeLabel = formatCacheTime(cachedAt);
-  const cacheTooltip = isFromCache
-    ? `Đọc tức thì từ bộ nhớ đệm trình duyệt${cacheTimeLabel ? ` (lưu lúc ${cacheTimeLabel})` : ""}. Bấm nút làm mới để tải lại từ MongoDB.`
-    : `Đã đồng bộ trực tiếp từ MongoDB Atlas${cacheTimeLabel ? ` lúc ${cacheTimeLabel}` : ""} và lưu đệm 10 phút.`;
 
   return (
     <Box
       component="section"
       id="danh-ba-lab"
       aria-labelledby="catalog-title"
-      sx={{ py: { xs: 5, md: 7 }, scrollMarginTop: 84 }}
+      sx={{
+        pt: { xs: 2, md: 3 },
+        pb: selectedLabs.length > 0 ? { xs: 22, md: 16 } : { xs: 8, md: 12 },
+        scrollMarginTop: 84,
+      }}
     >
       <Container maxWidth="lg">
-        <Paper
-          variant="outlined"
-          sx={{
-            p: { xs: 2.5, md: 3.5 },
-            borderRadius: 5,
-            bgcolor: paletteTokens.card,
-            mb: 3.5,
-          }}
+        <Box
+          component="search"
+          aria-label="Tìm kiếm và lọc phòng lab"
+          sx={{ display: "block", bgcolor: paletteTokens.card, p: { xs: 3, md: 4 }, mb: 4 }}
         >
           <Stack
             direction={{ xs: "column", md: "row" }}
-            spacing={2.5}
+            spacing={3}
             sx={{
               justifyContent: "space-between",
               alignItems: { xs: "stretch", md: "flex-end" },
             }}
           >
             <Box>
-              <Stack
-                direction="row"
-                useFlexGap
-                spacing={1}
-                sx={{ flexWrap: "wrap", alignItems: "center" }}
-              >
-                <Typography
-                  id="catalog-title"
-                  variant="h2"
-                  sx={{ fontSize: { xs: "1.65rem", md: "2.1rem" } }}
-                >
+              <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
+                <Typography id="catalog-title" variant="h2" className="hlf-tabular">
                   Danh bạ {initialLabs.length} phòng lab HUST
                 </Typography>
 
-                <Tooltip title={cacheTooltip} arrow>
-                  <Chip
-                    size="small"
-                    icon={<BoltRoundedIcon sx={{ fontSize: "15px !important" }} />}
-                    label={
-                      isRefreshing
-                        ? "Đang đồng bộ..."
-                        : isFromCache
-                          ? "Cache trình duyệt"
-                          : "MongoDB trực tiếp"
-                    }
-                    sx={{
-                      bgcolor: paletteTokens.tonal,
-                      color: paletteTokens.navy,
-                      fontSize: "0.75rem",
-                      "& .MuiChip-icon": { color: paletteTokens.goldDark },
-                    }}
-                  />
-                </Tooltip>
-
                 {onRefresh && (
-                  <Tooltip title="Làm mới danh bạ từ MongoDB" arrow>
+                  <Tooltip title="Cập nhật danh bạ mới nhất" arrow>
                     <IconButton
                       size="small"
-                      aria-label="Làm mới danh bạ phòng lab"
+                      aria-label="Cập nhật danh bạ phòng lab"
                       onClick={() => void handleManualRefresh()}
                       disabled={isRefreshing}
-                      sx={{
-                        border: `1px solid ${paletteTokens.hairline}`,
-                        bgcolor: paletteTokens.paper,
-                      }}
+                      sx={{ bgcolor: paletteTokens.paper, borderRadius: "2px" }}
                     >
                       {isRefreshing ? (
                         <CircularProgress size={16} color="inherit" />
@@ -207,23 +161,36 @@ export default function LabCatalogExplorer({
                 )}
               </Stack>
 
-              <Typography variant="body2" color="text.secondary" sx={{ mt: 0.75 }}>
-                Hiển thị{" "}
+              <Typography
+                variant="body1"
+                color="text.secondary"
+                className="hlf-tabular"
+                aria-live="polite"
+                aria-atomic="true"
+                sx={{ mt: 1, maxWidth: "56ch" }}
+              >
+                Đang hiển thị{" "}
                 <Box component="span" sx={{ fontWeight: 700, color: paletteTokens.navy }}>
                   {visibleLabs.length} / {initialLabs.length}
                 </Box>{" "}
-                phòng lab khớp bộ lọc. Chọn tối đa 3 lab để so sánh cạnh nhau.
+                phòng lab. Đánh dấu tối đa 3 phòng để mở bảng so sánh.
               </Typography>
             </Box>
 
             <TextField
+              type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              label="Tìm theo tên lab, chủ đề hoặc viện"
-              placeholder="Ví dụ: BK.AI, cảm biến, bán dẫn..."
+              label="Tìm tên lab, chủ đề hoặc đơn vị"
+              placeholder="Ví dụ: BK.AI, cảm biến, bán dẫn"
               size="small"
               sx={{ width: { xs: "100%", md: 360 } }}
               slotProps={{
+                htmlInput: {
+                  autoCorrect: "off",
+                  autoCapitalize: "none",
+                  spellCheck: false,
+                },
                 input: {
                   startAdornment: (
                     <InputAdornment position="start">
@@ -246,15 +213,13 @@ export default function LabCatalogExplorer({
             />
           </Stack>
 
-          <Divider sx={{ my: 2.5 }} />
-
-          <Stack spacing={2}>
+          <Stack spacing={3} sx={{ mt: 3.5 }}>
             <Box>
               <Typography
                 variant="caption"
-                sx={{ display: "block", fontWeight: 700, color: paletteTokens.textSecondary, mb: 1 }}
+                sx={{ display: "block", fontWeight: 700, color: paletteTokens.textSecondary, mb: 1.25 }}
               >
-                Lĩnh vực nghiên cứu ({categories.length})
+                Lĩnh vực nghiên cứu
               </Typography>
               <Stack
                 direction="row"
@@ -271,11 +236,10 @@ export default function LabCatalogExplorer({
                       key={item}
                       label={item}
                       clickable
+                      aria-pressed={active}
                       onClick={() => setCategory(item)}
-                      variant={active ? "filled" : "outlined"}
-                      color={active ? "primary" : "default"}
                       sx={{
-                        bgcolor: active ? paletteTokens.navy : paletteTokens.card,
+                        bgcolor: active ? paletteTokens.navy : paletteTokens.paper,
                         color: active ? "#FFFFFF" : paletteTokens.navy,
                         "&:hover": {
                           bgcolor: active ? paletteTokens.navyLight : paletteTokens.tonal,
@@ -289,16 +253,16 @@ export default function LabCatalogExplorer({
 
             <Stack
               direction={{ xs: "column", sm: "row" }}
-              spacing={1.5}
+              spacing={2}
               sx={{
                 justifyContent: "space-between",
-                alignItems: { xs: "flex-start", sm: "center" },
+                alignItems: { xs: "flex-start", sm: "flex-end" },
               }}
             >
               <Box>
                 <Typography
                   variant="caption"
-                  sx={{ display: "block", fontWeight: 700, color: paletteTokens.textSecondary, mb: 1 }}
+                  sx={{ display: "block", fontWeight: 700, color: paletteTokens.textSecondary, mb: 1.25 }}
                 >
                   Trạng thái tuyển thành viên
                 </Typography>
@@ -317,15 +281,13 @@ export default function LabCatalogExplorer({
                         key={status}
                         label={status}
                         clickable
-                        size="small"
+                        aria-pressed={active}
                         onClick={() => setRecruitmentStatus(status)}
-                        variant={active ? "filled" : "outlined"}
                         sx={{
                           bgcolor: active ? paletteTokens.goldDark : paletteTokens.paper,
                           color: active ? "#FFFFFF" : paletteTokens.navy,
-                          borderColor: active ? paletteTokens.goldDark : paletteTokens.hairline,
                           "&:hover": {
-                            bgcolor: active ? "#6E3F0B" : paletteTokens.goldContainer,
+                            bgcolor: active ? "#6A3D0A" : paletteTokens.goldContainer,
                           },
                         }}
                       />
@@ -335,21 +297,16 @@ export default function LabCatalogExplorer({
               </Box>
 
               {hasActiveFilters && (
-                <Button
-                  size="small"
-                  variant="outlined"
-                  startIcon={<RestartAltRoundedIcon fontSize="small" />}
-                  onClick={resetFilters}
-                >
+                <Button size="small" variant="outlined" onClick={resetFilters}>
                   Đặt lại bộ lọc
                 </Button>
               )}
             </Stack>
           </Stack>
-        </Paper>
+        </Box>
 
         {visibleLabs.length > 0 ? (
-          <Grid container spacing={2.5}>
+          <Grid container spacing={3}>
             {visibleLabs.map((lab) => {
               const isSelected = selectedSlugs.includes(lab.slug);
               const compareDisabled = !isSelected && selectedSlugs.length >= MAX_COMPARE_LABS;
@@ -361,86 +318,51 @@ export default function LabCatalogExplorer({
                       height: "100%",
                       display: "flex",
                       flexDirection: "column",
-                      borderColor: isSelected ? paletteTokens.navy : paletteTokens.hairline,
-                      boxShadow: isSelected ? `0 0 0 1px ${paletteTokens.navy}` : "none",
-                      "&:hover": {
-                        borderColor: paletteTokens.navyLight,
-                        transform: "translateY(-2px)",
-                        boxShadow: "0 10px 24px rgba(11, 37, 55, 0.08)",
-                      },
+                      bgcolor: isSelected ? paletteTokens.tonal : paletteTokens.card,
                     }}
                   >
-                    <CardContent sx={{ p: 2.75, pb: 2, flexGrow: 1, display: "flex", flexDirection: "column" }}>
+                    <CardContent sx={{ p: 3.5, pb: 2.5, flexGrow: 1, display: "flex", flexDirection: "column" }}>
                       <Stack
                         direction="row"
-                        spacing={1.5}
-                        sx={{ justifyContent: "space-between", alignItems: "flex-start" }}
+                        useFlexGap
+                        spacing={1}
+                        sx={{ flexWrap: "wrap", justifyContent: "space-between", alignItems: "center" }}
                       >
-                        <Box
-                          aria-hidden="true"
-                          sx={{
-                            width: 44,
-                            height: 44,
-                            borderRadius: "14px",
-                            display: "grid",
-                            placeItems: "center",
-                            bgcolor: paletteTokens.navy,
-                            color: "#FFFFFF",
-                            fontFamily: 'var(--font-heading, "Plus Jakarta Sans"), sans-serif',
-                            fontWeight: 800,
-                            fontSize: "0.8rem",
-                            flexShrink: 0,
-                          }}
-                        >
-                          {lab.initials}
-                        </Box>
-
-                        <Stack
-                          direction="row"
-                          useFlexGap
-                          spacing={0.75}
-                          sx={{ flexWrap: "wrap", justifyContent: "flex-end" }}
-                        >
-                          <VerificationBadge
-                            status={lab.verificationStatus}
-                            unverifiedFields={lab.unverifiedFields}
-                          />
-                        </Stack>
+                        <RecruitmentBadge status={lab.recruitmentStatus} />
+                        <VerificationBadge
+                          status={lab.verificationStatus}
+                          unverifiedFields={lab.unverifiedFields}
+                        />
                       </Stack>
 
-                      <Typography variant="caption" color="text.secondary" sx={{ mt: 2, fontWeight: 500 }}>
+                      <Typography variant="caption" color="text.secondary" sx={{ mt: 2, fontWeight: 600 }}>
                         {lab.faculty}
                       </Typography>
 
                       <Typography
-                        component={Link}
-                        href={`/labs/${lab.slug}`}
-                        variant="h6"
+                        component="h3"
+                        variant="h3"
                         sx={{
-                          mt: 0.5,
+                          mt: 0.75,
                           color: paletteTokens.navy,
-                          textDecoration: "none",
-                          "&:hover": { textDecoration: "underline", textUnderlineOffset: "4px" },
+                          "& a": {
+                            color: "inherit",
+                            textDecoration: "none",
+                          },
+                          "& a:hover": {
+                            textDecoration: "underline",
+                            textUnderlineOffset: "4px",
+                          },
                         }}
                       >
-                        {lab.name}
+                        <Link href={`/labs/${lab.slug}`}>{lab.name}</Link>
                       </Typography>
 
-                      <Stack direction="row" useFlexGap spacing={0.75} sx={{ flexWrap: "wrap", mt: 1.25 }}>
-                        <RecruitmentBadge status={lab.recruitmentStatus} />
-                        <Chip
-                          size="small"
-                          label={lab.category}
-                          variant="outlined"
-                          sx={{ bgcolor: paletteTokens.paper, color: paletteTokens.textSecondary }}
-                        />
-                      </Stack>
-
                       <Typography
-                        variant="body2"
-                        color="text.secondary"
+                        variant="body1"
                         sx={{
                           mt: 1.5,
+                          color: paletteTokens.navy,
                           display: "-webkit-box",
                           WebkitLineClamp: 3,
                           WebkitBoxOrient: "vertical",
@@ -450,64 +372,50 @@ export default function LabCatalogExplorer({
                         {lab.summary}
                       </Typography>
 
-                      <Stack direction="row" useFlexGap spacing={0.75} sx={{ flexWrap: "wrap", mt: 2 }}>
+                      <Stack direction="row" useFlexGap spacing={1} sx={{ flexWrap: "wrap", mt: 2 }}>
                         {lab.topics.slice(0, 2).map((topic) => (
                           <Chip
                             key={topic}
                             label={topic}
                             size="small"
                             sx={{
-                              borderRadius: "8px",
-                              bgcolor: paletteTokens.tonal,
+                              bgcolor: isSelected ? paletteTokens.card : paletteTokens.paper,
                               color: paletteTokens.navy,
                               fontWeight: 500,
-                              fontSize: "0.75rem",
-                              height: 26,
                             }}
                           />
                         ))}
                       </Stack>
 
-                      <Stack spacing={0.5} sx={{ mt: "auto", pt: 2, color: paletteTokens.textSecondary }}>
+                      <Stack spacing={0.5} sx={{ mt: "auto", pt: 2.5 }}>
                         {lab.labHead && (
-                          <Stack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
-                            <PersonOutlineRoundedIcon sx={{ fontSize: 15, flexShrink: 0 }} />
-                            <Typography variant="caption" color="text.secondary" noWrap>
-                              {lab.labHead}
-                            </Typography>
-                          </Stack>
+                          <Typography variant="caption" color="text.secondary">
+                            Phụ trách: {lab.labHead}
+                          </Typography>
                         )}
                         {lab.location && (
-                          <Stack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
-                            <PlaceOutlinedIcon sx={{ fontSize: 15, flexShrink: 0 }} />
-                            <Typography variant="caption" color="text.secondary" noWrap>
-                              {lab.location}
-                            </Typography>
-                          </Stack>
-                        )}
-                        <Stack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
-                          <UpdateRoundedIcon sx={{ fontSize: 15, flexShrink: 0 }} />
                           <Typography variant="caption" color="text.secondary">
-                            Cập nhật: {formatDateVi(lab.updatedAt)}
+                            Địa điểm: {lab.location}
                           </Typography>
-                        </Stack>
+                        )}
+                        <Typography variant="caption" color="text.secondary" className="hlf-tabular">
+                          Cập nhật: {formatDateVi(lab.updatedAt)}
+                        </Typography>
                       </Stack>
                     </CardContent>
 
-                    <Divider />
-
                     <CardActions
                       sx={{
-                        px: 2.5,
-                        py: 1.5,
+                        px: 3.5,
+                        py: 2,
                         justifyContent: "space-between",
-                        bgcolor: paletteTokens.paper,
+                        bgcolor: isSelected ? paletteTokens.tonalHover : paletteTokens.tonal,
                       }}
                     >
                       <Tooltip
                         title={
                           compareDisabled
-                            ? "Bạn chỉ có thể chọn tối đa 3 phòng lab để so sánh cùng lúc."
+                            ? "Bạn chỉ chọn được tối đa 3 phòng lab cùng lúc."
                             : ""
                         }
                         arrow
@@ -524,7 +432,7 @@ export default function LabCatalogExplorer({
                             />
                           }
                           label={
-                            <Typography variant="caption" sx={{ fontWeight: 600 }}>
+                            <Typography variant="caption" sx={{ fontWeight: 600, color: paletteTokens.navy }}>
                               So sánh
                             </Typography>
                           }
@@ -537,7 +445,6 @@ export default function LabCatalogExplorer({
                         size="small"
                         variant="contained"
                         color="primary"
-                        endIcon={<ArrowForwardRoundedIcon fontSize="small" />}
                       >
                         Xem hồ sơ
                       </Button>
@@ -548,37 +455,23 @@ export default function LabCatalogExplorer({
             })}
           </Grid>
         ) : (
-          <Paper
-            variant="outlined"
-            sx={{
-              p: { xs: 4, md: 6 },
-              borderRadius: 5,
-              textAlign: "center",
-              bgcolor: paletteTokens.card,
-              borderStyle: "dashed",
-            }}
-          >
-            <Typography variant="h5" gutterBottom>
-              Chưa tìm thấy phòng lab khớp bộ lọc.
+          <Box sx={{ p: { xs: 4, md: 6 }, bgcolor: paletteTokens.card }}>
+            <Typography variant="h3" gutterBottom>
+              Không tìm thấy phòng lab khớp bộ lọc
             </Typography>
-            <Typography variant="body2" color="text.secondary" sx={{ mb: 3, maxWidth: 460, mx: "auto" }}>
-              Thử rút ngắn từ khóa hoặc chuyển trạng thái tuyển và lĩnh vực về Tất cả.
+            <Typography variant="body1" color="text.secondary" sx={{ mb: 3, maxWidth: "52ch" }}>
+              Rút ngắn từ khóa hoặc chuyển lĩnh vực và trạng thái tuyển về Tất cả.
             </Typography>
-            <Button
-              variant="contained"
-              color="primary"
-              startIcon={<RestartAltRoundedIcon />}
-              onClick={resetFilters}
-            >
+            <Button variant="contained" color="primary" onClick={resetFilters}>
               Đặt lại bộ lọc
             </Button>
-          </Paper>
+          </Box>
         )}
 
         <Typography
           variant="caption"
           color="text.secondary"
-          sx={{ display: "block", mt: 3, maxWidth: 860, lineHeight: 1.7 }}
+          sx={{ display: "block", mt: 4, maxWidth: "66ch" }}
         >
           {disclaimer}
         </Typography>
@@ -586,7 +479,6 @@ export default function LabCatalogExplorer({
 
       {selectedLabs.length > 0 && (
         <Paper
-          elevation={6}
           sx={{
             position: "fixed",
             bottom: { xs: 12, sm: 20 },
@@ -594,31 +486,26 @@ export default function LabCatalogExplorer({
             transform: "translateX(-50%)",
             zIndex: (muiTheme) => muiTheme.zIndex.appBar + 10,
             width: { xs: "calc(100% - 24px)", md: "min(960px, calc(100% - 48px))" },
-            p: { xs: 1.75, sm: 2 },
-            borderRadius: 4,
+            p: { xs: 2, sm: 2.5 },
             bgcolor: paletteTokens.navy,
             color: "#FFFFFF",
-            border: `1px solid ${paletteTokens.navyLight}`,
-            boxShadow: "0 18px 40px rgba(6, 24, 36, 0.32)",
+            boxShadow: "0 18px 40px rgba(7, 26, 39, 0.34)",
           }}
         >
           <Stack
             direction={{ xs: "column", md: "row" }}
-            spacing={1.5}
+            spacing={2}
             sx={{
               alignItems: { xs: "stretch", md: "center" },
               justifyContent: "space-between",
             }}
           >
             <Stack spacing={1} sx={{ minWidth: 0 }}>
-              <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-                <CompareArrowsRoundedIcon sx={{ color: paletteTokens.gold }} fontSize="small" />
-                <Typography variant="subtitle2" sx={{ color: "#FFFFFF", fontWeight: 700 }}>
-                  Đã chọn {selectedLabs.length} / {MAX_COMPARE_LABS} lab để so sánh
-                </Typography>
-              </Stack>
+              <Typography component="p" variant="subtitle1" className="hlf-tabular" sx={{ color: "#FFFFFF" }}>
+                Đã chọn {selectedLabs.length} / {MAX_COMPARE_LABS} phòng lab
+              </Typography>
 
-              <Stack direction="row" useFlexGap spacing={0.75} sx={{ flexWrap: "wrap" }}>
+              <Stack direction="row" useFlexGap spacing={1} sx={{ flexWrap: "wrap" }}>
                 {selectedLabs.map((lab) => (
                   <Chip
                     key={lab.slug}
@@ -629,7 +516,7 @@ export default function LabCatalogExplorer({
                       bgcolor: "rgba(255,255,255,0.14)",
                       color: "#FFFFFF",
                       "& .MuiChip-deleteIcon": {
-                        color: "rgba(255,255,255,0.75)",
+                        color: "rgba(255,255,255,0.8)",
                         "&:hover": { color: "#FFFFFF" },
                       },
                     }}
@@ -638,22 +525,14 @@ export default function LabCatalogExplorer({
               </Stack>
             </Stack>
 
-            <Stack
-              direction="row"
-              spacing={1}
-              sx={{ justifyContent: "flex-end", flexShrink: 0 }}
-            >
+            <Stack direction="row" spacing={1.5} sx={{ justifyContent: "flex-end", flexShrink: 0 }}>
               <Button
                 size="small"
-                variant="outlined"
                 onClick={() => setSelectedSlugs([])}
                 sx={{
                   color: "#FFFFFF",
-                  borderColor: "rgba(255,255,255,0.3)",
-                  "&:hover": {
-                    borderColor: "#FFFFFF",
-                    bgcolor: "rgba(255,255,255,0.1)",
-                  },
+                  bgcolor: "rgba(255,255,255,0.12)",
+                  "&:hover": { bgcolor: "rgba(255,255,255,0.2)" },
                 }}
               >
                 Bỏ chọn
@@ -663,14 +542,13 @@ export default function LabCatalogExplorer({
                 href={`/compare?labs=${selectedSlugs.join(",")}`}
                 size="small"
                 variant="contained"
-                endIcon={<ArrowForwardRoundedIcon fontSize="small" />}
                 sx={{
                   bgcolor: paletteTokens.gold,
                   color: paletteTokens.navy,
-                  "&:hover": { bgcolor: "#F1CD98" },
+                  "&:hover": { bgcolor: paletteTokens.goldHover },
                 }}
               >
-                So sánh ngay
+                Mở bảng so sánh
               </Button>
             </Stack>
           </Stack>
@@ -679,17 +557,16 @@ export default function LabCatalogExplorer({
 
       <Snackbar
         open={Boolean(refreshNotice)}
-        autoHideDuration={3000}
-        onClose={() => setRefreshNotice("")}
+        autoHideDuration={3500}
+        onClose={() => setRefreshNotice(null)}
         anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
       >
         <Alert
-          severity="info"
+          severity={refreshNotice?.severity ?? "info"}
           variant="filled"
-          onClose={() => setRefreshNotice("")}
-          sx={{ borderRadius: 3 }}
+          onClose={() => setRefreshNotice(null)}
         >
-          {refreshNotice}
+          {refreshNotice?.message}
         </Alert>
       </Snackbar>
     </Box>

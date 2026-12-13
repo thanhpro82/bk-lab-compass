@@ -1,8 +1,8 @@
 # Roadmap
 
-- [x] Chuyển sang Next.js App Router với dữ liệu JSON và các trang render sẵn.
-- [x] Xây dựng danh bạ mẫu, trang hồ sơ và màn hình xem trước câu hỏi.
-- [x] Bổ sung OG image, metadata theo route và cấu hình phù hợp với Vercel.
-- [ ] Xác minh từng phòng lab và thay dữ liệu mẫu bằng thông tin có nguồn.
-- [ ] Nếu cần gửi câu hỏi thật, thiết kế kênh liên hệ, đồng ý xử lý dữ liệu và quy trình phản hồi trước khi bật tính năng.
-- [ ] Sau khi nội dung đã xác minh, xem xét cho phép lập chỉ mục tìm kiếm.
+- [x] Xây dựng danh bạ 36 phòng lab chính thức thuộc 9 đơn vị ĐHBK Hà Nội lưu trên MongoDB.
+- [x] Hoàn thiện trang so sánh tối đa 3 phòng lab, hồ sơ chi tiết, mẫu email liên hệ và hỏi đáp ẩn danh kèm mã theo dõi `HLF-XXXX`.
+- [x] Kiểm tra và loại bỏ các mẫu viết, mẫu giao diện mang tính khuôn mẫu AI trên toàn bộ codebase.
+- [ ] Xác minh bổ sung email liên hệ và lịch tuyển cho 18 phòng lab đang gắn nhãn `Chưa xác minh`.
+- [ ] Xây dựng luồng xác thực riêng cho thành viên đại diện phòng lab khi trả lời câu hỏi ẩn danh.
+- [ ] Cho phép lập chỉ mục tìm kiếm sau khi hoàn tất xác minh toàn bộ hồ sơ.

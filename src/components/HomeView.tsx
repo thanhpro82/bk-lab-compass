@@ -2,30 +2,50 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo } from "react";
+import { useMemo, type CSSProperties } from "react";
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
 import Grid from "@mui/material/Grid";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
-import Paper from "@mui/material/Paper";
-import Chip from "@mui/material/Chip";
 import Accordion from "@mui/material/Accordion";
 import AccordionSummary from "@mui/material/AccordionSummary";
 import AccordionDetails from "@mui/material/AccordionDetails";
-import Stepper from "@mui/material/Stepper";
-import Step from "@mui/material/Step";
-import StepLabel from "@mui/material/StepLabel";
 import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
-import CompareArrowsRoundedIcon from "@mui/icons-material/CompareArrowsRounded";
 import ExpandMoreRoundedIcon from "@mui/icons-material/ExpandMoreRounded";
-import CheckCircleOutlineRoundedIcon from "@mui/icons-material/CheckCircleOutlineRounded";
-import JourneyStepper from "@/components/JourneyStepper";
+import ScrollRevealObserver from "@/components/ScrollRevealObserver";
 import LabCatalogExplorer from "@/components/editorial/LabCatalogExplorer";
 import { toLabSummary, type LabCatalogData } from "@/lib/labs";
 import { useCachedCatalog } from "@/lib/use-cached-data";
 import { paletteTokens } from "@/theme/theme";
+
+const CAMPUS_SCENES = [
+  {
+    src: "/images/campus/hanoi-university-of-science-and-technology-dsc04501.jpg",
+    alt: "Bia đá Đại học Bách khoa Hà Nội trước Nhà C1",
+    place: "Khuôn viên chính, Nhà C1",
+    detail: "Cổng Số 1 Đại Cồ Việt, khu vực hành chính trung tâm của Đại học Bách khoa Hà Nội.",
+  },
+  {
+    src: "/images/campus/phongthuchanh-bachkhoahn-2021.jpg",
+    alt: "Phòng thực hành an toàn thông tin tại Trường CNTT và Truyền thông SoICT",
+    place: "Phòng thực hành SoICT",
+    detail: "Không gian làm việc nhóm của các trung tâm AI, dữ liệu và an toàn thông tin tại Nhà B1.",
+  },
+  {
+    src: "/images/campus/d5-ai-hoc-bach-khoa-ha-noi.jpg",
+    alt: "Dãy nhà học D5 tại Đại học Bách khoa Hà Nội",
+    place: "Tòa nhà D5",
+    detail: "Khu giảng đường và thực hành quen thuộc của sinh viên kỹ thuật tại cơ sở chính.",
+  },
+  {
+    src: "/images/campus/hust-library-inside-2022.jpg",
+    alt: "Không gian bên trong Thư viện Tạ Quang Bửu, Đại học Bách khoa Hà Nội",
+    place: "Thư viện Tạ Quang Bửu",
+    detail: "Nơi đặt trung tâm định vị vệ tinh NAVIS (P.605) và Viện AI4LIFE (P.618).",
+  },
+] as const;
 
 export default function HomeView({ data }: { data: LabCatalogData }) {
   const initialCatalog = useMemo(
@@ -60,51 +80,60 @@ export default function HomeView({ data }: { data: LabCatalogData }) {
   const processSteps = catalog.process ?? data.process;
   const generalFaqs = catalog.generalFaqs ?? data.generalFaq;
 
-  return (
-    <Box component="main">
-      <JourneyStepper activeStep={0} />
+  const verifiedCount = useMemo(
+    () => labSummaries.filter((lab) => lab.verificationStatus === "verified").length,
+    [labSummaries],
+  );
 
-      <Container maxWidth="lg" sx={{ pt: { xs: 3, md: 4.5 } }}>
-        <Paper
-          variant="outlined"
-          sx={{
-            borderRadius: 6,
-            overflow: "hidden",
-            bgcolor: paletteTokens.card,
-          }}
-        >
-          <Grid container>
-            <Grid
-              size={{ xs: 12, md: 6 }}
-              sx={{
-                p: { xs: 3, sm: 4.5, md: 5.5 },
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "center",
-              }}
-            >
-              <Chip
-                label="Cổng tra cứu lab sinh viên HUST"
-                size="small"
-                sx={{
-                  alignSelf: "flex-start",
-                  mb: 2,
-                  bgcolor: paletteTokens.tonal,
-                  color: paletteTokens.navy,
-                }}
-              />
+  return (
+    <Box component="main" id="main-content">
+      <ScrollRevealObserver />
+
+      {/* Hero: asymmetric editorial split directly on stone ground */}
+      <Box component="section" aria-labelledby="home-title" sx={{ pt: { xs: 3, md: 6 }, pb: { xs: 5, md: 8 } }}>
+        <Container maxWidth="lg">
+          <Grid container spacing={{ xs: 4, md: 6 }} sx={{ alignItems: "center" }}>
+            <Grid size={{ xs: 12, md: 5 }}>
               <Typography
                 id="home-title"
                 variant="h1"
-                sx={{ fontSize: { xs: "2rem", sm: "2.5rem", md: "2.9rem" } }}
+                sx={{
+                  maxWidth: "12ch",
+                  color: paletteTokens.navy,
+                }}
               >
-                {hero.title}
+                <span className="hlf-line-mask">
+                  <span className="hlf-line-inner" style={{ "--i": 0 } as CSSProperties}>
+                    Phòng lab
+                  </span>
+                </span>
+                <span className="hlf-line-mask">
+                  <span className="hlf-line-inner" style={{ "--i": 1 } as CSSProperties}>
+                    Bách khoa
+                  </span>
+                </span>
               </Typography>
-              <Typography variant="body1" color="text.secondary" sx={{ mt: 2.25 }}>
+
+              <Typography
+                variant="body1"
+                className="hlf-hero-rise"
+                style={{ "--i": 1 } as CSSProperties}
+                sx={{
+                  mt: 3,
+                  maxWidth: "44ch",
+                  color: paletteTokens.navy,
+                }}
+              >
                 {hero.description}
               </Typography>
 
-              <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} sx={{ mt: 3.5 }}>
+              <Stack
+                direction={{ xs: "column", sm: "row" }}
+                spacing={2.5}
+                className="hlf-hero-rise"
+                style={{ "--i": 2 } as CSSProperties}
+                sx={{ mt: 4, alignItems: { xs: "flex-start", sm: "center" } }}
+              >
                 <Button
                   component={Link}
                   href={hero.primaryCta.href}
@@ -115,48 +144,63 @@ export default function HomeView({ data }: { data: LabCatalogData }) {
                 >
                   {hero.primaryCta.label}
                 </Button>
-                <Button
+                <Box
                   component={Link}
                   href="/compare"
-                  variant="outlined"
-                  color="primary"
-                  size="large"
-                  startIcon={<CompareArrowsRoundedIcon />}
+                  sx={{
+                    fontSize: "1rem",
+                    fontWeight: 600,
+                    color: paletteTokens.navy,
+                    textDecoration: "underline",
+                    textUnderlineOffset: "5px",
+                    py: 1,
+                    "&:hover": { color: paletteTokens.goldDark },
+                  }}
                 >
                   So sánh tối đa 3 lab
-                </Button>
+                </Box>
               </Stack>
 
               <Stack
                 direction="row"
-                useFlexGap
-                spacing={1.5}
-                sx={{
-                  flexWrap: "wrap",
-                  mt: 4,
-                  pt: 2.5,
-                  borderTop: `1px solid ${paletteTokens.hairline}`,
-                }}
+                spacing={{ xs: 3, sm: 4 }}
+                className="hlf-hero-rise hlf-tabular"
+                style={{ "--i": 3 } as CSSProperties}
+                sx={{ mt: 5 }}
               >
-                {hero.highlights.map((item) => (
-                  <Stack key={item} direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
-                    <CheckCircleOutlineRoundedIcon
-                      sx={{ fontSize: 16, color: paletteTokens.goldDark }}
-                    />
-                    <Typography variant="caption" sx={{ fontWeight: 600, color: paletteTokens.textSecondary }}>
-                      {item}
-                    </Typography>
-                  </Stack>
-                ))}
+                <Box>
+                  <Typography component="p" variant="h3" sx={{ color: paletteTokens.navy }}>
+                    {labSummaries.length}
+                  </Typography>
+                  <Typography variant="caption" color="text.secondary">
+                    phòng lab HUST
+                  </Typography>
+                </Box>
+                <Box>
+                  <Typography component="p" variant="h3" sx={{ color: paletteTokens.navy }}>
+                    9
+                  </Typography>
+                  <Typography variant="caption" color="text.secondary">
+                    trường, khoa, viện
+                  </Typography>
+                </Box>
+                <Box>
+                  <Typography component="p" variant="h3" sx={{ color: paletteTokens.navy }}>
+                    {verifiedCount}
+                  </Typography>
+                  <Typography variant="caption" color="text.secondary">
+                    hồ sơ đủ liên hệ
+                  </Typography>
+                </Box>
               </Stack>
             </Grid>
 
-            <Grid size={{ xs: 12, md: 6 }}>
+            <Grid size={{ xs: 12, md: 7 }}>
               <Box
+                className="hlf-shutter"
                 sx={{
                   position: "relative",
-                  minHeight: { xs: 260, sm: 340, md: "100%" },
-                  height: "100%",
+                  aspectRatio: { xs: "4 / 3", md: "16 / 11" },
                   bgcolor: paletteTokens.navy,
                 }}
               >
@@ -165,109 +209,17 @@ export default function HomeView({ data }: { data: LabCatalogData }) {
                   alt={hero.imageAlt}
                   fill
                   priority
-                  sizes="(max-width: 900px) 100vw, 50vw"
+                  className="hlf-drift"
+                  sizes="(max-width: 900px) 100vw, 58vw"
                   style={{ objectFit: "cover" }}
                 />
-                <Box
-                  sx={{
-                    position: "absolute",
-                    insetInline: 0,
-                    bottom: 0,
-                    p: 2.5,
-                    background: "linear-gradient(transparent, rgba(11, 37, 55, 0.82))",
-                    color: "#FFFFFF",
-                  }}
-                >
-                  <Typography variant="caption" sx={{ color: "rgba(255,255,255,0.92)", fontWeight: 500 }}>
-                    HUST Lab Finder · {labSummaries.length} hồ sơ phòng lab HUST kèm hỏi đáp ẩn danh
-                  </Typography>
-                </Box>
               </Box>
             </Grid>
-          </Grid>
-        </Paper>
-      </Container>
-
-      <Box
-        component="section"
-        id="quy-trinh"
-        aria-labelledby="process-title"
-        sx={{
-          mt: { xs: 5, md: 6 },
-          py: { xs: 5, md: 6 },
-          bgcolor: paletteTokens.card,
-          borderTop: `1px solid ${paletteTokens.hairline}`,
-          borderBottom: `1px solid ${paletteTokens.hairline}`,
-          scrollMarginTop: 84,
-        }}
-      >
-        <Container maxWidth="lg">
-          <Stack spacing={1} sx={{ maxWidth: 680, mb: 4 }}>
-            <Typography id="process-title" variant="h2" sx={{ fontSize: { xs: "1.6rem", md: "2rem" } }}>
-              3 bước tìm phòng lab phù hợp
-            </Typography>
-            <Typography variant="body2" color="text.secondary">
-              Mọi hồ sơ tuân theo cùng định dạng để bạn tự đối chiếu thông tin và hỏi thẳng thành viên lab.
-            </Typography>
-          </Stack>
-
-          <Stepper
-            activeStep={-1}
-            alternativeLabel
-            sx={{
-              display: { xs: "none", md: "flex" },
-              mb: 3.5,
-              "& .MuiStepIcon-root": { color: paletteTokens.navy },
-              "& .MuiStepConnector-line": { borderColor: paletteTokens.hairline },
-            }}
-          >
-            {processSteps.map((item) => (
-              <Step key={item.step} active>
-                <StepLabel>
-                  <Typography variant="subtitle2" sx={{ fontWeight: 700, color: paletteTokens.navy }}>
-                    {item.title}
-                  </Typography>
-                </StepLabel>
-              </Step>
-            ))}
-          </Stepper>
-
-          <Grid container spacing={2.5}>
-            {processSteps.map((item) => (
-              <Grid key={item.step} size={{ xs: 12, md: 4 }}>
-                <Paper
-                  variant="outlined"
-                  sx={{
-                    p: 3,
-                    height: "100%",
-                    borderRadius: 4,
-                    bgcolor: paletteTokens.tonal,
-                    borderColor: paletteTokens.hairline,
-                  }}
-                >
-                  <Chip
-                    label={`Bước ${item.step}`}
-                    size="small"
-                    sx={{
-                      bgcolor: paletteTokens.goldContainer,
-                      color: paletteTokens.goldDark,
-                      fontWeight: 700,
-                      mb: 1.5,
-                    }}
-                  />
-                  <Typography variant="h6" gutterBottom>
-                    {item.title}
-                  </Typography>
-                  <Typography variant="body2" color="text.secondary">
-                    {item.description}
-                  </Typography>
-                </Paper>
-              </Grid>
-            ))}
           </Grid>
         </Container>
       </Box>
 
+      {/* Live interactive catalog explorer directly below hero for fast discovery */}
       <LabCatalogExplorer
         initialLabs={labSummaries}
         categories={categories}
@@ -278,105 +230,187 @@ export default function HomeView({ data }: { data: LabCatalogData }) {
         onRefresh={refresh}
       />
 
+      {/* Campus & lab reality band: full-bleed deep navy field with 4 real HUST photos */}
       <Box
         component="section"
-        id="faq"
-        aria-labelledby="faq-title"
-        sx={{ py: { xs: 5, md: 7 }, scrollMarginTop: 84 }}
+        aria-labelledby="campus-title"
+        sx={{
+          bgcolor: paletteTokens.navy,
+          color: "#FFFFFF",
+          py: { xs: 8, md: 12 },
+        }}
       >
         <Container maxWidth="lg">
-          <Grid container spacing={{ xs: 3, md: 6 }} sx={{ alignItems: "flex-start" }}>
-            <Grid size={{ xs: 12, md: 4 }}>
-              <Typography id="faq-title" variant="h2" sx={{ fontSize: { xs: "1.6rem", md: "2rem" } }}>
-                Câu hỏi thường gặp
+          <Grid container spacing={{ xs: 3, md: 5 }} sx={{ alignItems: "flex-end", mb: { xs: 4, md: 6 } }}>
+            <Grid size={{ xs: 12, md: 6 }}>
+              <Typography
+                id="campus-title"
+                variant="h2"
+                className="hlf-reveal"
+                sx={{ color: "#FFFFFF", maxWidth: "18ch" }}
+              >
+                Không gian nghiên cứu tại Bách khoa
               </Typography>
-              <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>
-                Quyền riêng tư khi hỏi ẩn danh, cách đọc nhãn Chưa xác minh và quy trình liên hệ phòng lab.
+            </Grid>
+            <Grid size={{ xs: 12, md: 6 }}>
+              <Typography
+                variant="body1"
+                className="hlf-reveal"
+                style={{ "--i": 1 } as CSSProperties}
+                sx={{ color: "rgba(255,255,255,0.84)", maxWidth: "52ch" }}
+              >
+                Các phòng thí nghiệm phân bố quanh Nhà B1, C10, Nhà T và Thư viện Tạ Quang Bửu.
+                Mỗi hồ sơ ghi rõ địa điểm công bố, trưởng nhóm và đường dẫn nguồn từ cổng trường.
+              </Typography>
+            </Grid>
+          </Grid>
+
+          <Grid container spacing={3}>
+            {CAMPUS_SCENES.map((scene, index) => (
+              <Grid key={scene.src} size={{ xs: 12, sm: 6, md: 3 }}>
+                <Box
+                  component="figure"
+                  className="hlf-reveal"
+                  style={{ "--i": index } as CSSProperties}
+                  sx={{ m: 0 }}
+                >
+                  <Box
+                    sx={{
+                      position: "relative",
+                      aspectRatio: "4 / 3",
+                      overflow: "hidden",
+                      bgcolor: paletteTokens.navyLight,
+                    }}
+                  >
+                    <Image
+                      src={scene.src}
+                      alt={scene.alt}
+                      fill
+                      sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 25vw"
+                      style={{ objectFit: "cover" }}
+                    />
+                  </Box>
+                  <Box component="figcaption" sx={{ mt: 2 }}>
+                    <Typography component="p" variant="subtitle1" sx={{ color: "#FFFFFF" }}>
+                      {scene.place}
+                    </Typography>
+                    <Typography variant="caption" sx={{ display: "block", mt: 0.75, color: "rgba(255,255,255,0.78)" }}>
+                      {scene.detail}
+                    </Typography>
+                  </Box>
+                </Box>
+              </Grid>
+            ))}
+          </Grid>
+        </Container>
+      </Box>
+
+      {/* Process band: white surface, sticky left heading + semantic ordered index (no cards, no 01/02/03) */}
+      <Box
+        component="section"
+        id="quy-trinh"
+        aria-labelledby="process-title"
+        sx={{
+          bgcolor: paletteTokens.card,
+          py: { xs: 8, md: 12 },
+          scrollMarginTop: 84,
+        }}
+      >
+        <Container maxWidth="lg">
+          <Grid container spacing={{ xs: 4, md: 8 }} sx={{ alignItems: "flex-start" }}>
+            <Grid size={{ xs: 12, md: 4 }} sx={{ position: { md: "sticky" }, top: { md: 104 } }}>
+              <Typography id="process-title" variant="h2" className="hlf-reveal" sx={{ maxWidth: "14ch" }}>
+                Cách dùng danh bạ
+              </Typography>
+              <Typography
+                variant="body1"
+                className="hlf-reveal"
+                style={{ "--i": 1 } as CSSProperties}
+                sx={{ mt: 2, color: paletteTokens.textSecondary, maxWidth: "34ch" }}
+              >
+                Các hồ sơ theo cùng một cấu trúc để bạn tự đối chiếu trước khi đặt câu hỏi hoặc gửi mail.
               </Typography>
             </Grid>
 
             <Grid size={{ xs: 12, md: 8 }}>
-              {generalFaqs.map((item) => (
-                <Accordion key={item.question}>
-                  <AccordionSummary expandIcon={<ExpandMoreRoundedIcon />}>
-                    <Typography variant="subtitle1" sx={{ fontSize: "0.975rem" }}>
-                      {item.question}
+              <Stack component="ol" spacing={2.5} sx={{ m: 0, p: 0, listStyle: "none" }}>
+                {processSteps.map((item, index) => (
+                  <Box
+                    key={item.step}
+                    component="li"
+                    className="hlf-reveal"
+                    style={{ "--i": index } as CSSProperties}
+                    sx={{
+                      p: { xs: 3, md: 4 },
+                      bgcolor: paletteTokens.paper,
+                    }}
+                  >
+                    <Typography variant="h3" sx={{ color: paletteTokens.navy }}>
+                      {item.title}
                     </Typography>
-                  </AccordionSummary>
-                  <AccordionDetails>
-                    <Typography variant="body2" color="text.secondary">
-                      {item.answer}
+                    <Typography variant="body1" sx={{ mt: 1.25, maxWidth: "56ch", color: paletteTokens.navy }}>
+                      {item.description}
                     </Typography>
-                  </AccordionDetails>
-                </Accordion>
-              ))}
+                  </Box>
+                ))}
+              </Stack>
             </Grid>
           </Grid>
         </Container>
       </Box>
 
-      <Container maxWidth="lg">
-        <Paper
-          sx={{
-            p: { xs: 3.5, md: 5 },
-            borderRadius: 6,
-            bgcolor: paletteTokens.navy,
-            color: "#FFFFFF",
-          }}
-        >
-          <Stack
-            direction={{ xs: "column", md: "row" }}
-            spacing={3}
-            sx={{
-              alignItems: { xs: "flex-start", md: "center" },
-              justifyContent: "space-between",
-            }}
-          >
-            <Box sx={{ maxWidth: 620 }}>
-              <Typography variant="h2" sx={{ fontSize: { xs: "1.55rem", md: "2rem" }, color: "#FFFFFF" }}>
-                Chọn 2 đến 3 phòng lab và tự so sánh ngay.
+      {/* FAQ section on stone ground with white accordions */}
+      <Box
+        component="section"
+        id="faq"
+        aria-labelledby="faq-title"
+        sx={{
+          bgcolor: paletteTokens.paper,
+          py: { xs: 8, md: 12 },
+          scrollMarginTop: 84,
+        }}
+      >
+        <Container maxWidth="lg">
+          <Grid container spacing={{ xs: 4, md: 8 }} sx={{ alignItems: "flex-start" }}>
+            <Grid size={{ xs: 12, md: 4 }} sx={{ position: { md: "sticky" }, top: { md: 104 } }}>
+              <Typography id="faq-title" variant="h2" className="hlf-reveal" sx={{ maxWidth: "14ch" }}>
+                Câu hỏi thường gặp
               </Typography>
-              <Typography variant="body2" sx={{ mt: 1.25, color: "rgba(255,255,255,0.8)" }}>
-                Đối chiếu nhiệm vụ mẫu, nhịp họp và trạng thái tuyển trên cùng một bảng, không tự xếp hạng.
+              <Typography
+                variant="body1"
+                className="hlf-reveal"
+                style={{ "--i": 1 } as CSSProperties}
+                sx={{ mt: 2, color: paletteTokens.textSecondary, maxWidth: "34ch" }}
+              >
+                Nguồn dữ liệu, cách hoạt động của hỏi đáp ẩn danh và ý nghĩa nhãn thiếu mục xác minh.
               </Typography>
-            </Box>
+            </Grid>
 
-            <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5}>
-              <Button
-                component={Link}
-                href="/compare"
-                variant="contained"
-                size="large"
-                startIcon={<CompareArrowsRoundedIcon />}
-                sx={{
-                  bgcolor: paletteTokens.gold,
-                  color: paletteTokens.navy,
-                  "&:hover": { bgcolor: "#F1CD98" },
-                }}
-              >
-                Mở bảng so sánh
-              </Button>
-              <Button
-                component={Link}
-                href="/#danh-ba-lab"
-                variant="outlined"
-                size="large"
-                endIcon={<ArrowForwardRoundedIcon />}
-                sx={{
-                  color: "#FFFFFF",
-                  borderColor: "rgba(255,255,255,0.35)",
-                  "&:hover": {
-                    borderColor: "#FFFFFF",
-                    bgcolor: "rgba(255,255,255,0.1)",
-                  },
-                }}
-              >
-                Quay lại danh bạ
-              </Button>
-            </Stack>
-          </Stack>
-        </Paper>
-      </Container>
+            <Grid size={{ xs: 12, md: 8 }}>
+              {generalFaqs.map((item, index) => (
+                <Box
+                  key={item.question}
+                  className="hlf-reveal"
+                  style={{ "--i": Math.min(index, 4) } as CSSProperties}
+                >
+                  <Accordion sx={{ bgcolor: paletteTokens.card }}>
+                    <AccordionSummary expandIcon={<ExpandMoreRoundedIcon />}>
+                      <Typography component="span" variant="subtitle1" sx={{ color: paletteTokens.navy }}>
+                        {item.question}
+                      </Typography>
+                    </AccordionSummary>
+                    <AccordionDetails>
+                      <Typography variant="body1" sx={{ maxWidth: "60ch", color: paletteTokens.navy }}>
+                        {item.answer}
+                      </Typography>
+                    </AccordionDetails>
+                  </Accordion>
+                </Box>
+              ))}
+            </Grid>
+          </Grid>
+        </Container>
+      </Box>
     </Box>
   );
 }
