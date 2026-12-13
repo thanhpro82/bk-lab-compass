@@ -1,26 +1,14 @@
 import { z } from "zod";
 import rawCatalogData from "../../data.json";
-import { labCategories, type Lab, type LabCatalogData, type LabSummary } from "./labs";
-
-const qaSchema = z.object({
-  question: z.string().min(1),
-  answer: z.string().min(1),
-});
-
-const labSchema = z.object({
-  slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
-  name: z.string().min(1),
-  faculty: z.string().min(1),
-  category: z.string().min(1),
-  summary: z.string().min(1),
-  topics: z.array(z.string().min(1)).min(2),
-  initials: z.string().min(1),
-  eligibility: z.string().min(1),
-  recruitment: z.string().min(1),
-  rhythm: z.string().min(1),
-  story: z.string().min(1),
-  faq: z.array(qaSchema).min(2),
-});
+import {
+  labCategories,
+  labSchema,
+  pickLabsBySlugs,
+  questionAnswerSchema,
+  type Lab,
+  type LabCatalogData,
+  type LabSummary,
+} from "./labs";
 
 const catalogSchema = z.object({
   site: z.object({
@@ -47,10 +35,11 @@ const catalogSchema = z.object({
         description: z.string().min(1),
       }),
     )
-    .length(4),
+    .min(3)
+    .max(4),
   categories: z.array(z.string().min(1)),
   questionSuggestions: z.array(z.string().min(1)).min(3),
-  generalFaq: z.array(qaSchema).min(1),
+  generalFaq: z.array(questionAnswerSchema).min(1),
   labs: z.array(labSchema).min(1),
 });
 
@@ -63,11 +52,11 @@ if (parsed.categories.join("|") !== labCategories.join("|")) {
   throw new Error("data.json categories do not match supported categories");
 }
 for (const lab of parsed.labs) {
-  if (
-    !labCategories.includes(lab.category as (typeof labCategories)[number]) ||
-    lab.category === "Tất cả"
-  ) {
-    throw new Error("data.json contains an unsupported lab category: " + lab.category);
+  if (lab.verificationStatus === "partial" && lab.unverifiedFields.length === 0) {
+    throw new Error(`Partial lab ${lab.slug} must list at least one unverified field`);
+  }
+  if (lab.verificationStatus === "verified" && lab.unverifiedFields.length > 0) {
+    throw new Error(`Verified lab ${lab.slug} should not list unverified fields`);
   }
 }
 
@@ -85,14 +74,36 @@ export async function getLabBySlug(slug: string): Promise<Lab | undefined> {
   return catalogData.labs.find((lab) => lab.slug === slug);
 }
 
+export async function getLabsBySlugs(slugsToCompare: string[]): Promise<Lab[]> {
+  return pickLabsBySlugs(slugsToCompare, catalogData.labs, 3);
+}
+
 export async function getLabSummaries(): Promise<LabSummary[]> {
-  return catalogData.labs.map(({ slug, name, faculty, category, summary, topics, initials }) => ({
-    slug,
-    name,
-    faculty,
-    category,
-    summary,
-    topics,
-    initials,
-  }));
+  return catalogData.labs.map(
+    ({
+      slug,
+      name,
+      faculty,
+      category,
+      summary,
+      topics,
+      initials,
+      verificationStatus,
+      unverifiedFields,
+      recruitmentStatus,
+      updatedAt,
+    }) => ({
+      slug,
+      name,
+      faculty,
+      category,
+      summary,
+      topics,
+      initials,
+      verificationStatus,
+      unverifiedFields,
+      recruitmentStatus,
+      updatedAt,
+    }),
+  );
 }

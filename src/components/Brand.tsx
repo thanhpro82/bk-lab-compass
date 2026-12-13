@@ -1,27 +1,55 @@
-import Link from "next/link";
+"use client";
 
-export default function Brand({ footer = false }: { footer?: boolean }) {
+import Link from "next/link";
+import Box from "@mui/material/Box";
+import Typography from "@mui/material/Typography";
+import ScienceRoundedIcon from "@mui/icons-material/ScienceRounded";
+import { paletteTokens } from "@/theme/theme";
+
+export default function Brand({ inverted = false }: { inverted?: boolean }) {
   return (
-    <Link
-      className={footer ? "brand brand-footer" : "brand"}
+    <Box
+      component={Link}
       href="/"
-      aria-label="labhust — về trang chủ"
+      aria-label="labhust, về trang chủ"
+      sx={{
+        display: "inline-flex",
+        alignItems: "center",
+        gap: 1.25,
+        textDecoration: "none",
+        color: inverted ? "#FFFFFF" : paletteTokens.navy,
+        flexShrink: 0,
+      }}
     >
-      <span className="brand-symbol" aria-hidden="true">
-        <svg viewBox="0 0 32 32" fill="none">
-          <path
-            d="M12 5h8M14 5v8L7.5 24a2 2 0 0 0 1.7 3h13.6a2 2 0 0 0 1.7-3L18 13V5"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path d="M10.5 21h11" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-        </svg>
-      </span>
-      <span>
-        lab<strong>hust</strong>
-      </span>
-    </Link>
+      <Box
+        aria-hidden="true"
+        sx={{
+          width: 38,
+          height: 38,
+          borderRadius: "12px",
+          display: "grid",
+          placeItems: "center",
+          bgcolor: inverted ? paletteTokens.gold : paletteTokens.navy,
+          color: inverted ? paletteTokens.navy : "#FFFFFF",
+        }}
+      >
+        <ScienceRoundedIcon fontSize="small" />
+      </Box>
+      <Typography
+        component="span"
+        sx={{
+          fontFamily: 'var(--font-heading, "Plus Jakarta Sans"), sans-serif',
+          fontSize: "1.2rem",
+          fontWeight: 500,
+          letterSpacing: "-0.04em",
+          lineHeight: 1,
+        }}
+      >
+        lab
+        <Box component="span" sx={{ fontWeight: 800 }}>
+          hust
+        </Box>
+      </Typography>
+    </Box>
   );
 }

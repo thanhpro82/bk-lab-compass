@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import Brand from "@/components/Brand";
+import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
+import MuiProvider from "@/components/MuiProvider";
+import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
 import { getLabCatalogData } from "@/lib/catalog";
 import "@/styles/local-fonts.css";
 import "./globals.css";
@@ -21,7 +23,12 @@ export async function generateMetadata(): Promise<Metadata> {
       type: "website",
       locale: "vi_VN",
       images: [
-        { url: "/og-image.png", width: 1200, height: 630, alt: "HUST Lab Finder — bản minh họa" },
+        {
+          url: "/og-image.png",
+          width: 1200,
+          height: 630,
+          alt: "HUST Lab Finder, cổng tra cứu phòng lab Đại học Bách khoa Hà Nội",
+        },
       ],
     },
     twitter: {
@@ -39,38 +46,16 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   return (
     <html lang="vi">
       <body>
-        <header className="site-header">
-          <div className="shell header-inner">
-            <Brand />
-            <nav className="header-nav" aria-label="Điều hướng chính">
-              <Link href="/#danh-ba-lab">Khám phá lab</Link>
-              <Link href="/#quy-trinh">Cách sử dụng</Link>
-              <Link href="/#faq">Câu hỏi thường gặp</Link>
-            </nav>
-            <span className="header-note">
-              <span aria-hidden="true" />
-              Bản minh họa
-            </span>
-          </div>
-        </header>
-        {children}
-        <footer className="site-footer">
-          <div className="shell footer-main">
-            <div>
-              <Brand footer />
-              <p>Khám phá hướng nghiên cứu và chuẩn bị câu hỏi đầu tiên theo cách của bạn.</p>
-            </div>
-            <nav aria-label="Liên kết chân trang">
-              <Link href="/#danh-ba-lab">Danh bạ mẫu</Link>
-              <Link href="/#quy-trinh">Bốn bước tìm hiểu</Link>
-              <Link href="/#faq">Giải đáp</Link>
-            </nav>
-          </div>
-          <div className="shell footer-bottom">
-            <p>{site.illustrativeDisclaimer}</p>
-            <p>{site.privacyNote}</p>
-          </div>
-        </footer>
+        <AppRouterCacheProvider>
+          <MuiProvider>
+            <SiteHeader />
+            {children}
+            <SiteFooter
+              illustrativeDisclaimer={site.illustrativeDisclaimer}
+              privacyNote={site.privacyNote}
+            />
+          </MuiProvider>
+        </AppRouterCacheProvider>
       </body>
     </html>
   );

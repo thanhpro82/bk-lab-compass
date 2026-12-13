@@ -15,8 +15,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const lab = await getLabBySlug(slug);
   if (!lab) return { title: "Không tìm thấy hồ sơ · labhust" };
-  const title = `Soạn câu hỏi mẫu cho ${lab.name} · labhust`;
-  const description = `Thử soạn và xem lại câu hỏi về ${lab.name}. Bản demo không gửi hoặc lưu nội dung.`;
+  const title = `Hỏi ẩn danh ${lab.name} · labhust`;
+  const description = `Gửi câu hỏi ẩn danh tới thành viên ${lab.name} không cần đăng nhập, nhận mã theo dõi HLF-XXXX và phản hồi trong 24-48 giờ.`;
   return {
     title,
     description,
@@ -27,7 +27,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "website",
       locale: "vi_VN",
       images: [
-        { url: "/og-image.png", width: 1200, height: 630, alt: "HUST Lab Finder — bản minh họa" },
+        {
+          url: "/og-image.png",
+          width: 1200,
+          height: 630,
+          alt: `Hỏi đáp ẩn danh ${lab.name} trên HUST Lab Finder`,
+        },
       ],
     },
     twitter: { card: "summary_large_image", title, description, images: ["/og-image.png"] },
@@ -38,9 +43,5 @@ export default async function AskLabPage({ params }: Props) {
   const { slug } = await params;
   const [lab, catalog] = await Promise.all([getLabBySlug(slug), getLabCatalogData()]);
   if (!lab) notFound();
-  return (
-    <main>
-      <AnonymousQuestionForm lab={lab} suggestions={catalog.questionSuggestions} />
-    </main>
-  );
+  return <AnonymousQuestionForm lab={lab} suggestions={catalog.questionSuggestions} />;
 }
