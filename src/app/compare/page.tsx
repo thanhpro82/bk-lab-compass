@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import LabCompareView from "@/components/LabCompareView";
-import { getLabs, getLabsBySlugs } from "@/lib/catalog";
+import { getLabCatalogData, getLabsBySlugs } from "@/lib/catalog";
 
 export const dynamic = "force-dynamic";
 
@@ -22,14 +22,22 @@ export default async function ComparePage({ searchParams }: Props) {
     .map((item) => item.trim())
     .filter(Boolean);
 
-  const [allLabs, initialSelected] = await Promise.all([
-    getLabs(),
+  const [catalog, initialSelected] = await Promise.all([
+    getLabCatalogData(),
     getLabsBySlugs(requestedSlugs),
   ]);
 
   return (
     <LabCompareView
-      allLabs={allLabs}
+      initialCatalog={{
+        labs: catalog.labs,
+        process: catalog.process,
+        generalFaqs: catalog.generalFaq,
+        site: catalog.site,
+        hero: catalog.hero,
+        categories: catalog.categories,
+        questionSuggestions: catalog.questionSuggestions,
+      }}
       initialSelectedSlugs={initialSelected.map((lab) => lab.slug)}
     />
   );

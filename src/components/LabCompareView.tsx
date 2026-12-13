@@ -21,6 +21,8 @@ import TableRow from "@mui/material/TableRow";
 import TableCell from "@mui/material/TableCell";
 import IconButton from "@mui/material/IconButton";
 import Divider from "@mui/material/Divider";
+import Tooltip from "@mui/material/Tooltip";
+import CircularProgress from "@mui/material/CircularProgress";
 import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
 import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
@@ -28,21 +30,32 @@ import CompareArrowsRoundedIcon from "@mui/icons-material/CompareArrowsRounded";
 import BalanceRoundedIcon from "@mui/icons-material/BalanceRounded";
 import WarningAmberRoundedIcon from "@mui/icons-material/WarningAmberRounded";
 import CheckCircleOutlineRoundedIcon from "@mui/icons-material/CheckCircleOutlineRounded";
+import RefreshRoundedIcon from "@mui/icons-material/RefreshRounded";
+import BoltRoundedIcon from "@mui/icons-material/BoltRounded";
 import JourneyStepper from "@/components/JourneyStepper";
 import { formatDateVi, RecruitmentBadge, VerificationBadge } from "@/components/LabBadges";
 import type { Lab } from "@/lib/labs";
+import { useCachedCatalog, type CachedCatalogPayload } from "@/lib/use-cached-data";
 import { paletteTokens } from "@/theme/theme";
 
 const MAX_LABS = 3;
 
 export default function LabCompareView({
-  allLabs,
+  initialCatalog,
   initialSelectedSlugs,
 }: {
-  allLabs: Lab[];
+  initialCatalog: CachedCatalogPayload;
   initialSelectedSlugs: string[];
 }) {
   const router = useRouter();
+  const {
+    data: catalog,
+    isRefreshing,
+    isFromCache,
+    refresh,
+  } = useCachedCatalog(initialCatalog);
+
+  const allLabs = catalog.labs;
   const [selectedSlugs, setSelectedSlugs] = useState<string[]>(
     initialSelectedSlugs.slice(0, MAX_LABS),
   );
@@ -68,9 +81,9 @@ export default function LabCompareView({
 
   const quickPresets = useMemo(
     () => [
-      { label: "Robot + AI & dữ liệu", slugs: ["robotics", "ai-data"] },
-      { label: "An toàn thông tin + Nhúng IoT", slugs: ["cyber-security", "iot-embedded"] },
-      { label: "Bán dẫn + Vật liệu + Năng lượng", slugs: ["semiconductor", "materials", "energy"] },
+      { label: "BK.AI + SIGM + AI4LIFE", slugs: ["bk-ai", "sigm", "ai4life-hust"] },
+      { label: "MOCAR + Robot SME + BK-IAV", slugs: ["mocar", "robot-thong-minh-sme", "bk-iav"] },
+      { label: "BKCS + Sensor Lab + MNC Lab", slugs: ["bkcs", "sensor-lab", "mnc-lab"] },
     ],
     [],
   );
@@ -87,23 +100,62 @@ export default function LabCompareView({
           startIcon={<ArrowBackRoundedIcon fontSize="small" />}
           sx={{ mb: 2.5, color: paletteTokens.textSecondary }}
         >
-          Quay lại danh bạ 24 lab
+          Quay lại danh bạ {allLabs.length} lab
         </Button>
 
         <Paper variant="outlined" sx={{ p: { xs: 2.5, sm: 3.5 }, borderRadius: 5, bgcolor: paletteTokens.card, mb: 3 }}>
           <Stack spacing={2.25}>
             <Box>
-              <Chip
-                size="small"
-                icon={<CompareArrowsRoundedIcon sx={{ fontSize: "16px !important" }} />}
-                label="So sánh trung lập tối đa 3 phòng lab"
-                sx={{ bgcolor: paletteTokens.tonal, color: paletteTokens.navy, mb: 1.5 }}
-              />
+              <Stack
+                direction="row"
+                useFlexGap
+                spacing={1}
+                sx={{ flexWrap: "wrap", alignItems: "center", mb: 1.5 }}
+              >
+                <Chip
+                  size="small"
+                  icon={<CompareArrowsRoundedIcon sx={{ fontSize: "16px !important" }} />}
+                  label="So sánh trung lập tối đa 3 phòng lab"
+                  sx={{ bgcolor: paletteTokens.tonal, color: paletteTokens.navy }}
+                />
+                <Tooltip
+                  title={
+                    isFromCache
+                      ? "Đang dùng danh bạ lưu đệm trình duyệt (10 phút)."
+                      : "Đã đồng bộ trực tiếp từ MongoDB Atlas."
+                  }
+                  arrow
+                >
+                  <Chip
+                    size="small"
+                    icon={<BoltRoundedIcon sx={{ fontSize: "15px !important" }} />}
+                    label={isFromCache ? "Cache trình duyệt" : "MongoDB trực tiếp"}
+                    variant="outlined"
+                    sx={{ fontSize: "0.75rem" }}
+                  />
+                </Tooltip>
+                <Tooltip title="Làm mới danh sách lab từ MongoDB" arrow>
+                  <IconButton
+                    size="small"
+                    aria-label="Làm mới dữ liệu so sánh"
+                    onClick={() => void refresh()}
+                    disabled={isRefreshing}
+                    sx={{ border: `1px solid ${paletteTokens.hairline}` }}
+                  >
+                    {isRefreshing ? (
+                      <CircularProgress size={15} color="inherit" />
+                    ) : (
+                      <RefreshRoundedIcon fontSize="small" />
+                    )}
+                  </IconButton>
+                </Tooltip>
+              </Stack>
+
               <Typography variant="h1" sx={{ fontSize: { xs: "1.75rem", sm: "2.35rem" } }}>
                 So sánh phòng lab cạnh nhau
               </Typography>
               <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
-                Chọn tối đa 3 phòng lab HUST để đối chiếu cùng bộ 8 tiêu chí thực tế trước khi đặt câu hỏi hoặc nộp hồ sơ.
+                Chọn tối đa 3 phòng lab HUST trong số {allLabs.length} đơn vị để đối chiếu cùng bộ 8 tiêu chí thực tế trước khi đặt câu hỏi hoặc nộp hồ sơ.
               </Typography>
             </Box>
 
@@ -131,7 +183,7 @@ export default function LabCompareView({
                   placeholder={
                     selectedLabs.length >= MAX_LABS
                       ? "Đã chọn đủ 3 phòng lab"
-                      : "Gõ tên lab hoặc lĩnh vực để thêm vào bảng..."
+                      : "Gõ tên lab, viện hoặc lĩnh vực để thêm vào bảng..."
                   }
                 />
               )}
@@ -191,13 +243,13 @@ export default function LabCompareView({
               Bạn chưa chọn phòng lab nào để đối chiếu.
             </Typography>
             <Typography variant="body2" color="text.secondary" sx={{ mb: 3, maxWidth: 480, mx: "auto" }}>
-              Chọn 2 hoặc 3 phòng lab ở ô tìm kiếm phía trên hoặc bấm một cặp gợi ý để xem bảng so sánh chi tiết.
+              Chọn 2 hoặc 3 phòng lab ở ô tìm kiếm phía trên hoặc bấm một bộ gợi ý để xem bảng so sánh chi tiết.
             </Typography>
             <Button
               variant="contained"
-              onClick={() => updateSelection(["robotics", "ai-data"])}
+              onClick={() => updateSelection(["bk-ai", "sensor-lab", "mnc-lab"])}
             >
-              Xem thử Robot và AI & dữ liệu
+              Xem thử BK.AI, Sensor Lab và MNC Lab
             </Button>
           </Paper>
         ) : (
@@ -226,9 +278,14 @@ export default function LabCompareView({
                           <Typography variant="subtitle1" sx={{ fontWeight: 800, color: paletteTokens.navy }}>
                             <Link href={`/labs/${lab.slug}`}>{lab.name}</Link>
                           </Typography>
-                          <Typography variant="caption" color="text.secondary">
+                          <Typography variant="caption" color="text.secondary" sx={{ display: "block" }}>
                             {lab.faculty}
                           </Typography>
+                          {lab.labHead && (
+                            <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 0.25 }}>
+                              Phụ trách: {lab.labHead}
+                            </Typography>
+                          )}
                         </Box>
                         <IconButton
                           size="small"
@@ -343,7 +400,12 @@ export default function LabCompareView({
                   {selectedLabs.map((lab) => (
                     <TableCell key={lab.slug}>
                       <Typography variant="body2">{lab.contactChannel}</Typography>
-                      <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 0.75 }}>
+                      {lab.location && (
+                        <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 0.5 }}>
+                          Địa điểm: {lab.location}
+                        </Typography>
+                      )}
+                      <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 0.5 }}>
                         Email: {lab.contactEmail || "Chưa xác minh"}
                       </Typography>
                     </TableCell>

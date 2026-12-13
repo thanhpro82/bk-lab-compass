@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useMemo } from "react";
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
 import Grid from "@mui/material/Grid";
@@ -17,6 +18,9 @@ import Divider from "@mui/material/Divider";
 import Accordion from "@mui/material/Accordion";
 import AccordionSummary from "@mui/material/AccordionSummary";
 import AccordionDetails from "@mui/material/AccordionDetails";
+import IconButton from "@mui/material/IconButton";
+import Tooltip from "@mui/material/Tooltip";
+import CircularProgress from "@mui/material/CircularProgress";
 import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
 import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import CompareArrowsRoundedIcon from "@mui/icons-material/CompareArrowsRounded";
@@ -30,22 +34,33 @@ import SourceRoundedIcon from "@mui/icons-material/SourceRounded";
 import UpdateRoundedIcon from "@mui/icons-material/UpdateRounded";
 import WarningAmberRoundedIcon from "@mui/icons-material/WarningAmberRounded";
 import FormatQuoteRoundedIcon from "@mui/icons-material/FormatQuoteRounded";
+import PersonOutlineRoundedIcon from "@mui/icons-material/PersonOutlineRounded";
+import PlaceOutlinedIcon from "@mui/icons-material/PlaceOutlined";
+import RefreshRoundedIcon from "@mui/icons-material/RefreshRounded";
 import JourneyStepper from "@/components/JourneyStepper";
 import LabQaSection from "@/components/LabQaSection";
 import EmailTemplateComposer from "@/components/EmailTemplateComposer";
 import { formatDateVi, RecruitmentBadge, VerificationBadge } from "@/components/LabBadges";
-import type { AnonymousQuestionRecord, EmailTemplate, Lab } from "@/lib/labs";
+import { buildEmailTemplates, type AnonymousQuestionRecord, type Lab } from "@/lib/labs";
+import { useCachedLab } from "@/lib/use-cached-data";
 import { paletteTokens } from "@/theme/theme";
 
 export default function LabDetailView({
-  lab,
+  lab: initialLab,
   initialQuestions,
-  emailTemplates,
 }: {
   lab: Lab;
   initialQuestions: AnonymousQuestionRecord[];
-  emailTemplates: EmailTemplate[];
 }) {
+  const {
+    data: lab,
+    isRefreshing,
+    isFromCache,
+    refresh,
+  } = useCachedLab(initialLab.slug, initialLab);
+
+  const emailTemplates = useMemo(() => buildEmailTemplates(lab), [lab]);
+
   return (
     <Box component="main">
       <JourneyStepper activeStep={1} />
@@ -58,23 +73,53 @@ export default function LabDetailView({
           startIcon={<ArrowBackRoundedIcon fontSize="small" />}
           sx={{ mb: 2.5, color: paletteTokens.textSecondary }}
         >
-          Quay lại danh bạ 24 lab
+          Quay lại danh bạ phòng lab
         </Button>
 
         <Grid container spacing={{ xs: 3, md: 4 }} sx={{ alignItems: "flex-start" }}>
           <Grid size={{ xs: 12, lg: 8 }}>
             <Paper variant="outlined" sx={{ p: { xs: 2.5, sm: 3.5 }, borderRadius: 5, bgcolor: paletteTokens.card }}>
-              <Stack direction="row" useFlexGap spacing={1} sx={{ flexWrap: "wrap", mb: 2.5 }}>
-                <Chip
-                  size="small"
-                  label={lab.category}
-                  sx={{ bgcolor: paletteTokens.tonal, color: paletteTokens.navy }}
-                />
-                <VerificationBadge
-                  status={lab.verificationStatus}
-                  unverifiedFields={lab.unverifiedFields}
-                />
-                <RecruitmentBadge status={lab.recruitmentStatus} />
+              <Stack
+                direction="row"
+                useFlexGap
+                spacing={1}
+                sx={{ flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", mb: 2.5 }}
+              >
+                <Stack direction="row" useFlexGap spacing={1} sx={{ flexWrap: "wrap" }}>
+                  <Chip
+                    size="small"
+                    label={lab.category}
+                    sx={{ bgcolor: paletteTokens.tonal, color: paletteTokens.navy }}
+                  />
+                  <VerificationBadge
+                    status={lab.verificationStatus}
+                    unverifiedFields={lab.unverifiedFields}
+                  />
+                  <RecruitmentBadge status={lab.recruitmentStatus} />
+                </Stack>
+
+                <Tooltip
+                  title={
+                    isFromCache
+                      ? "Hồ sơ đang đọc từ bộ nhớ đệm trình duyệt. Bấm để tải mới từ MongoDB."
+                      : "Tải lại hồ sơ từ MongoDB"
+                  }
+                  arrow
+                >
+                  <IconButton
+                    size="small"
+                    aria-label="Làm mới hồ sơ phòng lab"
+                    onClick={() => void refresh()}
+                    disabled={isRefreshing}
+                    sx={{ border: `1px solid ${paletteTokens.hairline}` }}
+                  >
+                    {isRefreshing ? (
+                      <CircularProgress size={15} color="inherit" />
+                    ) : (
+                      <RefreshRoundedIcon fontSize="small" />
+                    )}
+                  </IconButton>
+                </Tooltip>
               </Stack>
 
               <Stack
@@ -94,7 +139,7 @@ export default function LabDetailView({
                     color: "#FFFFFF",
                     fontFamily: 'var(--font-heading, "Plus Jakarta Sans"), sans-serif',
                     fontWeight: 800,
-                    fontSize: "1.1rem",
+                    fontSize: "1.05rem",
                     flexShrink: 0,
                   }}
                 >
@@ -109,6 +154,37 @@ export default function LabDetailView({
                   </Typography>
                 </Box>
               </Stack>
+
+              {(lab.labHead || lab.location) && (
+                <Stack
+                  direction={{ xs: "column", sm: "row" }}
+                  spacing={{ xs: 0.75, sm: 2.5 }}
+                  sx={{ mt: 2, color: paletteTokens.textSecondary }}
+                >
+                  {lab.labHead && (
+                    <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
+                      <PersonOutlineRoundedIcon sx={{ fontSize: 17, color: paletteTokens.navyLight }} />
+                      <Typography variant="body2" color="text.secondary">
+                        Phụ trách:{" "}
+                        <Box component="span" sx={{ color: paletteTokens.navy, fontWeight: 600 }}>
+                          {lab.labHead}
+                        </Box>
+                      </Typography>
+                    </Stack>
+                  )}
+                  {lab.location && (
+                    <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
+                      <PlaceOutlinedIcon sx={{ fontSize: 17, color: paletteTokens.navyLight }} />
+                      <Typography variant="body2" color="text.secondary">
+                        Địa điểm:{" "}
+                        <Box component="span" sx={{ color: paletteTokens.navy, fontWeight: 600 }}>
+                          {lab.location}
+                        </Box>
+                      </Typography>
+                    </Stack>
+                  )}
+                </Stack>
+              )}
 
               <Typography variant="body1" color="text.secondary" sx={{ mt: 2.5 }}>
                 {lab.summary}
@@ -414,6 +490,11 @@ export default function LabDetailView({
                   <Typography variant="body2" color="text.secondary">
                     {lab.contactChannel}
                   </Typography>
+                  {lab.location && (
+                    <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 0.5 }}>
+                      Phòng / Địa điểm: {lab.location}
+                    </Typography>
+                  )}
                   <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 0.5 }}>
                     Email: {lab.contactEmail || "Chưa xác minh"}
                   </Typography>

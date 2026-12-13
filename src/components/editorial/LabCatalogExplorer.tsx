@@ -20,12 +20,19 @@ import FormControlLabel from "@mui/material/FormControlLabel";
 import Paper from "@mui/material/Paper";
 import Tooltip from "@mui/material/Tooltip";
 import Divider from "@mui/material/Divider";
+import CircularProgress from "@mui/material/CircularProgress";
+import Snackbar from "@mui/material/Snackbar";
+import Alert from "@mui/material/Alert";
 import SearchRoundedIcon from "@mui/icons-material/SearchRounded";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import CompareArrowsRoundedIcon from "@mui/icons-material/CompareArrowsRounded";
 import RestartAltRoundedIcon from "@mui/icons-material/RestartAltRounded";
 import UpdateRoundedIcon from "@mui/icons-material/UpdateRounded";
+import RefreshRoundedIcon from "@mui/icons-material/RefreshRounded";
+import BoltRoundedIcon from "@mui/icons-material/BoltRounded";
+import PlaceOutlinedIcon from "@mui/icons-material/PlaceOutlined";
+import PersonOutlineRoundedIcon from "@mui/icons-material/PersonOutlineRounded";
 import {
   filterLabs,
   recruitmentStatuses,
@@ -38,19 +45,36 @@ import { paletteTokens } from "@/theme/theme";
 
 const MAX_COMPARE_LABS = 3;
 
+function formatCacheTime(timestamp: number | null): string {
+  if (!timestamp) return "";
+  return new Date(timestamp).toLocaleTimeString("vi-VN", {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
 export default function LabCatalogExplorer({
   initialLabs,
   categories,
   disclaimer,
+  isRefreshing = false,
+  isFromCache = false,
+  cachedAt = null,
+  onRefresh,
 }: {
   initialLabs: LabSummary[];
   categories: LabCategory[];
   disclaimer: string;
+  isRefreshing?: boolean;
+  isFromCache?: boolean;
+  cachedAt?: number | null;
+  onRefresh?: () => Promise<void>;
 }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<LabCategory>("Tất cả");
   const [recruitmentStatus, setRecruitmentStatus] = useState<RecruitmentStatusFilter>("Tất cả");
   const [selectedSlugs, setSelectedSlugs] = useState<string[]>([]);
+  const [refreshNotice, setRefreshNotice] = useState("");
 
   const visibleLabs = useMemo(
     () => filterLabs(query, category, initialLabs, recruitmentStatus),
@@ -86,6 +110,21 @@ export default function LabCatalogExplorer({
     setRecruitmentStatus("Tất cả");
   }
 
+  async function handleManualRefresh() {
+    if (!onRefresh) return;
+    try {
+      await onRefresh();
+      setRefreshNotice("Đã cập nhật danh bạ phòng lab mới nhất từ MongoDB.");
+    } catch {
+      setRefreshNotice("Không thể tải lại lúc này, đang dùng dữ liệu đã lưu trên trình duyệt.");
+    }
+  }
+
+  const cacheTimeLabel = formatCacheTime(cachedAt);
+  const cacheTooltip = isFromCache
+    ? `Đọc tức thì từ bộ nhớ đệm trình duyệt${cacheTimeLabel ? ` (lưu lúc ${cacheTimeLabel})` : ""}. Bấm nút làm mới để tải lại từ MongoDB.`
+    : `Đã đồng bộ trực tiếp từ MongoDB Atlas${cacheTimeLabel ? ` lúc ${cacheTimeLabel}` : ""} và lưu đệm 10 phút.`;
+
   return (
     <Box
       component="section"
@@ -112,9 +151,62 @@ export default function LabCatalogExplorer({
             }}
           >
             <Box>
-              <Typography id="catalog-title" variant="h2" sx={{ fontSize: { xs: "1.65rem", md: "2.1rem" } }}>
-                Danh bạ 24 phòng lab HUST
-              </Typography>
+              <Stack
+                direction="row"
+                useFlexGap
+                spacing={1}
+                sx={{ flexWrap: "wrap", alignItems: "center" }}
+              >
+                <Typography
+                  id="catalog-title"
+                  variant="h2"
+                  sx={{ fontSize: { xs: "1.65rem", md: "2.1rem" } }}
+                >
+                  Danh bạ {initialLabs.length} phòng lab HUST
+                </Typography>
+
+                <Tooltip title={cacheTooltip} arrow>
+                  <Chip
+                    size="small"
+                    icon={<BoltRoundedIcon sx={{ fontSize: "15px !important" }} />}
+                    label={
+                      isRefreshing
+                        ? "Đang đồng bộ..."
+                        : isFromCache
+                          ? "Cache trình duyệt"
+                          : "MongoDB trực tiếp"
+                    }
+                    sx={{
+                      bgcolor: paletteTokens.tonal,
+                      color: paletteTokens.navy,
+                      fontSize: "0.75rem",
+                      "& .MuiChip-icon": { color: paletteTokens.goldDark },
+                    }}
+                  />
+                </Tooltip>
+
+                {onRefresh && (
+                  <Tooltip title="Làm mới danh bạ từ MongoDB" arrow>
+                    <IconButton
+                      size="small"
+                      aria-label="Làm mới danh bạ phòng lab"
+                      onClick={() => void handleManualRefresh()}
+                      disabled={isRefreshing}
+                      sx={{
+                        border: `1px solid ${paletteTokens.hairline}`,
+                        bgcolor: paletteTokens.paper,
+                      }}
+                    >
+                      {isRefreshing ? (
+                        <CircularProgress size={16} color="inherit" />
+                      ) : (
+                        <RefreshRoundedIcon fontSize="small" />
+                      )}
+                    </IconButton>
+                  </Tooltip>
+                )}
+              </Stack>
+
               <Typography variant="body2" color="text.secondary" sx={{ mt: 0.75 }}>
                 Hiển thị{" "}
                 <Box component="span" sx={{ fontWeight: 700, color: paletteTokens.navy }}>
@@ -128,7 +220,7 @@ export default function LabCatalogExplorer({
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               label="Tìm theo tên lab, chủ đề hoặc viện"
-              placeholder="Ví dụ: ROS 2, bảo mật, bán dẫn..."
+              placeholder="Ví dụ: BK.AI, cảm biến, bán dẫn..."
               size="small"
               sx={{ width: { xs: "100%", md: 360 } }}
               slotProps={{
@@ -296,7 +388,7 @@ export default function LabCatalogExplorer({
                             color: "#FFFFFF",
                             fontFamily: 'var(--font-heading, "Plus Jakarta Sans"), sans-serif',
                             fontWeight: 800,
-                            fontSize: "0.85rem",
+                            fontSize: "0.8rem",
                             flexShrink: 0,
                           }}
                         >
@@ -376,15 +468,29 @@ export default function LabCatalogExplorer({
                         ))}
                       </Stack>
 
-                      <Stack
-                        direction="row"
-                        spacing={0.5}
-                        sx={{ alignItems: "center", mt: "auto", pt: 2, color: paletteTokens.textSecondary }}
-                      >
-                        <UpdateRoundedIcon sx={{ fontSize: 15 }} />
-                        <Typography variant="caption" color="text.secondary">
-                          Cập nhật: {formatDateVi(lab.updatedAt)}
-                        </Typography>
+                      <Stack spacing={0.5} sx={{ mt: "auto", pt: 2, color: paletteTokens.textSecondary }}>
+                        {lab.labHead && (
+                          <Stack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
+                            <PersonOutlineRoundedIcon sx={{ fontSize: 15, flexShrink: 0 }} />
+                            <Typography variant="caption" color="text.secondary" noWrap>
+                              {lab.labHead}
+                            </Typography>
+                          </Stack>
+                        )}
+                        {lab.location && (
+                          <Stack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
+                            <PlaceOutlinedIcon sx={{ fontSize: 15, flexShrink: 0 }} />
+                            <Typography variant="caption" color="text.secondary" noWrap>
+                              {lab.location}
+                            </Typography>
+                          </Stack>
+                        )}
+                        <Stack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
+                          <UpdateRoundedIcon sx={{ fontSize: 15, flexShrink: 0 }} />
+                          <Typography variant="caption" color="text.secondary">
+                            Cập nhật: {formatDateVi(lab.updatedAt)}
+                          </Typography>
+                        </Stack>
                       </Stack>
                     </CardContent>
 
@@ -570,6 +676,22 @@ export default function LabCatalogExplorer({
           </Stack>
         </Paper>
       )}
+
+      <Snackbar
+        open={Boolean(refreshNotice)}
+        autoHideDuration={3000}
+        onClose={() => setRefreshNotice("")}
+        anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
+      >
+        <Alert
+          severity="info"
+          variant="filled"
+          onClose={() => setRefreshNotice("")}
+          sx={{ borderRadius: 3 }}
+        >
+          {refreshNotice}
+        </Alert>
+      </Snackbar>
     </Box>
   );
 }

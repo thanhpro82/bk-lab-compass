@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import LabDetailView from "@/components/LabDetailView";
 import { getLabBySlug } from "@/lib/catalog";
-import { buildEmailTemplates } from "@/lib/labs";
 import { listQuestionsByLabSlugSafe } from "@/lib/mongodb";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -43,13 +42,6 @@ export default async function LabDetailPage({ params }: Props) {
   if (!lab) notFound();
 
   const initialQuestions = await listQuestionsByLabSlugSafe(lab.slug);
-  const emailTemplates = buildEmailTemplates(lab);
 
-  return (
-    <LabDetailView
-      lab={lab}
-      initialQuestions={initialQuestions}
-      emailTemplates={emailTemplates}
-    />
-  );
+  return <LabDetailView lab={lab} initialQuestions={initialQuestions} />;
 }

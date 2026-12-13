@@ -3,15 +3,24 @@ import { createElement } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import MuiProvider from "@/components/MuiProvider";
 import AnonymousQuestionForm from "@/components/editorial/AnonymousQuestionForm";
-import { getLabs } from "@/lib/catalog";
+import {
+  CACHE_KEYS,
+  CACHE_TTL_MS,
+  clearClientCache,
+  getCached,
+  setCached,
+} from "@/lib/client-cache";
+import { HUST_REAL_LABS } from "../../scripts/hust-labs-seed";
+
+const sampleLab = HUST_REAL_LABS[0];
 
 describe("anonymous question submission form (MUI)", () => {
   afterEach(() => {
     vi.restoreAllMocks();
+    clearClientCache();
   });
 
   it("validates short input before calling the API", async () => {
-    const labs = await getLabs();
     const fetchSpy = vi.spyOn(globalThis, "fetch");
 
     render(
@@ -19,7 +28,7 @@ describe("anonymous question submission form (MUI)", () => {
         MuiProvider,
         null,
         createElement(AnonymousQuestionForm, {
-          lab: labs[0],
+          lab: sampleLab,
           suggestions: ["Em học năm 2 chưa có kinh nghiệm cần chuẩn bị môn nào?"],
         }),
       ),
@@ -36,11 +45,12 @@ describe("anonymous question submission form (MUI)", () => {
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 
-  it("submits anonymously via POST /api/questions and renders confirmation receipt", async () => {
-    const labs = await getLabs();
-    const lab = labs[0];
+  it("submits anonymously via POST /api/questions, invalidates question cache, and renders receipt", async () => {
     const submittedText =
-      "Em đang học năm 2 ngành Kỹ thuật máy tính và muốn hỏi lộ trình làm quen ROS 2 trong 3 tuần đầu ạ?";
+      "Em đang học năm 2 ngành Khoa học máy tính và muốn hỏi lộ trình làm quen đề tài AI tại BK.AI ạ?";
+
+    setCached(CACHE_KEYS.questions(sampleLab.slug), [], CACHE_TTL_MS.questions);
+    expect(getCached(CACHE_KEYS.questions(sampleLab.slug))).not.toBeNull();
 
     const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue(
       new Response(
@@ -48,7 +58,7 @@ describe("anonymous question submission form (MUI)", () => {
           ok: true,
           question: {
             id: "675a1234567890abcdef1234",
-            labSlug: lab.slug,
+            labSlug: sampleLab.slug,
             question: submittedText,
             referenceCode: "HLF-7K2M",
             createdAt: "2026-12-13T10:00:00.000Z",
@@ -64,7 +74,7 @@ describe("anonymous question submission form (MUI)", () => {
         MuiProvider,
         null,
         createElement(AnonymousQuestionForm, {
-          lab,
+          lab: sampleLab,
           suggestions: [submittedText],
         }),
       ),
@@ -81,15 +91,17 @@ describe("anonymous question submission form (MUI)", () => {
     expect(screen.getByText(/24-48 giờ/i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /xem câu hỏi trên trang lab/i })).toHaveAttribute(
       "href",
-      `/labs/${lab.slug}#qa`,
+      `/labs/${sampleLab.slug}#qa`,
     );
+
+    expect(getCached(CACHE_KEYS.questions(sampleLab.slug))).toBeNull();
 
     expect(fetchSpy).toHaveBeenCalledTimes(1);
     const [url, init] = fetchSpy.mock.calls[0];
     expect(url).toBe("/api/questions");
     expect(init?.method).toBe("POST");
     expect(JSON.parse(String(init?.body))).toEqual({
-      labSlug: lab.slug,
+      labSlug: sampleLab.slug,
       question: submittedText,
     });
   });

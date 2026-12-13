@@ -12,9 +12,11 @@ import Brand from "@/components/Brand";
 import { paletteTokens } from "@/theme/theme";
 
 export default function SiteFooter({
+  labCount = 0,
   illustrativeDisclaimer,
   privacyNote,
 }: {
+  labCount?: number;
   illustrativeDisclaimer: string;
   privacyNote: string;
 }) {
@@ -54,7 +56,7 @@ export default function SiteFooter({
             sx={{ flexWrap: "wrap" }}
           >
             <Button component={Link} href="/#danh-ba-lab" size="small" color="primary">
-              Danh bạ 24 lab
+              {labCount > 0 ? `Danh bạ ${labCount} lab` : "Danh bạ lab"}
             </Button>
             <Button component={Link} href="/compare" size="small" color="primary">
               So sánh lab

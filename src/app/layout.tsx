@@ -42,15 +42,16 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const { site } = await getLabCatalogData();
+  const { site, labs } = await getLabCatalogData();
   return (
     <html lang="vi">
       <body>
         <AppRouterCacheProvider>
           <MuiProvider>
-            <SiteHeader />
+            <SiteHeader labCount={labs.length} />
             {children}
             <SiteFooter
+              labCount={labs.length}
               illustrativeDisclaimer={site.illustrativeDisclaimer}
               privacyNote={site.privacyNote}
             />

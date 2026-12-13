@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
@@ -28,6 +28,7 @@ import {
   type AnonymousQuestionRecord,
   type VerifiedQaItem,
 } from "@/lib/labs";
+import { useCachedQuestions } from "@/lib/use-cached-data";
 import { formatDateVi } from "@/components/LabBadges";
 import { paletteTokens } from "@/theme/theme";
 
@@ -54,9 +55,12 @@ export default function LabQaSection({
   seededQa: VerifiedQaItem[];
   initialLiveQuestions: AnonymousQuestionRecord[];
 }) {
-  const [liveQuestions, setLiveQuestions] =
-    useState<AnonymousQuestionRecord[]>(initialLiveQuestions);
-  const [isRefreshing, setIsRefreshing] = useState(false);
+  const {
+    data: liveQuestions,
+    isRefreshing,
+    refresh,
+    mutateLocal,
+  } = useCachedQuestions(labSlug, initialLiveQuestions);
 
   const [replyTarget, setReplyTarget] = useState<AnonymousQuestionRecord | null>(null);
   const [answeredBy, setAnsweredBy] = useState("");
@@ -66,32 +70,6 @@ export default function LabQaSection({
 
   const [snackbarMessage, setSnackbarMessage] = useState("");
   const [snackbarSeverity, setSnackbarSeverity] = useState<"success" | "error">("success");
-
-  async function fetchLiveQuestions() {
-    setIsRefreshing(true);
-    try {
-      const response = await fetch(`/api/questions?labSlug=${encodeURIComponent(labSlug)}`, {
-        cache: "no-store",
-      });
-      if (!response.ok) return;
-      const payload = (await response.json()) as {
-        ok?: boolean;
-        questions?: AnonymousQuestionRecord[];
-      };
-      if (payload.ok && Array.isArray(payload.questions)) {
-        setLiveQuestions(payload.questions);
-      }
-    } catch {
-      // Keep SSR initial questions if client refresh is unreachable
-    } finally {
-      setIsRefreshing(false);
-    }
-  }
-
-  useEffect(() => {
-    void fetchLiveQuestions();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [labSlug]);
 
   function openReplyDialog(record: AnonymousQuestionRecord) {
     setReplyTarget(record);
@@ -141,7 +119,7 @@ export default function LabQaSection({
       }
 
       const updatedRecord = payload.question;
-      setLiveQuestions((prev) =>
+      mutateLocal((prev) =>
         prev.map((item) => (item.id === updatedRecord.id ? updatedRecord : item)),
       );
       setReplyTarget(null);
@@ -191,7 +169,7 @@ export default function LabQaSection({
             startIcon={
               isRefreshing ? <CircularProgress size={14} color="inherit" /> : <RefreshRoundedIcon fontSize="small" />
             }
-            onClick={() => void fetchLiveQuestions()}
+            onClick={() => void refresh()}
             disabled={isRefreshing}
           >
             Làm mới
@@ -439,7 +417,7 @@ export default function LabQaSection({
                 }}
                 fullWidth
                 size="small"
-                helperText="Từ 3 đến 80 ký tự. Ví dụ: Anh Minh K65, nhóm ROS 2."
+                helperText="Từ 3 đến 80 ký tự. Ví dụ: Sinh viên K66, nhóm nghiên cứu."
                 slotProps={{ htmlInput: { maxLength: 80 } }}
               />
 

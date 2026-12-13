@@ -1,7 +1,9 @@
 import HomeView from "@/components/HomeView";
-import { getLabCatalogData, getLabSummaries } from "@/lib/catalog";
+import { getLabCatalogData } from "@/lib/catalog";
+
+export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [data, labs] = await Promise.all([getLabCatalogData(), getLabSummaries()]);
-  return <HomeView data={data} labs={labs} />;
+  const data = await getLabCatalogData();
+  return <HomeView data={data} />;
 }

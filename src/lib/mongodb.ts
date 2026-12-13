@@ -1,8 +1,21 @@
 import { MongoClient, type Collection, type ObjectId, type WithId } from "mongodb";
-import type { AnonymousQuestionRecord } from "./labs";
+import type { AnonymousQuestionRecord, Lab, SiteConfigData } from "./labs";
 
-const DB_NAME = "hust_lab_finder";
-const COLLECTION_NAME = "lab_questions";
+export const DB_NAME = "hust_lab_finder";
+export const LABS_COLLECTION = "labs";
+export const SITE_CONFIG_COLLECTION = "site_config";
+export const QUESTIONS_COLLECTION = "lab_questions";
+export const SITE_CONFIG_ID = "catalog_meta";
+
+export type LabDocument = Lab & {
+  _id?: ObjectId;
+  order?: number;
+};
+
+export type SiteConfigDocument = SiteConfigData & {
+  _id: string;
+  updatedAt?: string;
+};
 
 export type LabQuestionDocument = {
   _id?: ObjectId;
@@ -44,9 +57,29 @@ export async function getMongoClient(): Promise<MongoClient> {
   return globalThis._mongoClientPromise;
 }
 
+export async function getLabsCollection(): Promise<Collection<LabDocument>> {
+  const client = await getMongoClient();
+  return client.db(DB_NAME).collection<LabDocument>(LABS_COLLECTION);
+}
+
+export async function getSiteConfigCollection(): Promise<Collection<SiteConfigDocument>> {
+  const client = await getMongoClient();
+  return client.db(DB_NAME).collection<SiteConfigDocument>(SITE_CONFIG_COLLECTION);
+}
+
 export async function getQuestionsCollection(): Promise<Collection<LabQuestionDocument>> {
   const client = await getMongoClient();
-  return client.db(DB_NAME).collection<LabQuestionDocument>(COLLECTION_NAME);
+  return client.db(DB_NAME).collection<LabQuestionDocument>(QUESTIONS_COLLECTION);
+}
+
+export function serializeLabDoc(doc: WithId<LabDocument>): Lab {
+  const { _id: _omitId, order: _omitOrder, ...lab } = doc;
+  return lab;
+}
+
+export function serializeSiteConfigDoc(doc: SiteConfigDocument): SiteConfigData {
+  const { _id: _omitId, updatedAt: _omitUpdatedAt, ...config } = doc;
+  return config;
 }
 
 export function serializeQuestionDoc(doc: WithId<LabQuestionDocument>): AnonymousQuestionRecord {

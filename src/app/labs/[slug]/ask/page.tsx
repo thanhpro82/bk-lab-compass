@@ -1,15 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import AnonymousQuestionForm from "@/components/editorial/AnonymousQuestionForm";
-import { getLabBySlug, getLabCatalogData, getLabs } from "@/lib/catalog";
+import { getLabBySlug, getLabCatalogData } from "@/lib/catalog";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export async function generateStaticParams() {
-  return (await getLabs()).map((lab) => ({ slug: lab.slug }));
-}
-
-export const dynamicParams = false;
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;

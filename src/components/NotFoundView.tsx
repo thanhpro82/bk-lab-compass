@@ -53,7 +53,7 @@ export default function NotFoundView() {
             Hồ sơ này chưa có trong danh bạ.
           </Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mb: 3.5 }}>
-            Đường dẫn có thể đã đổi hoặc mã phòng lab không tồn tại. Bạn có thể quay về danh bạ 24 phòng lab hoặc mở bảng so sánh.
+            Đường dẫn có thể đã đổi hoặc mã phòng lab không tồn tại. Bạn có thể quay về danh bạ phòng lab HUST hoặc mở bảng so sánh.
           </Typography>
           <Stack
             direction={{ xs: "column", sm: "row" }}
@@ -67,7 +67,7 @@ export default function NotFoundView() {
               color="primary"
               endIcon={<ArrowForwardRoundedIcon />}
             >
-              Về danh bạ 24 lab
+              Về danh bạ lab
             </Button>
             <Button
               component={Link}

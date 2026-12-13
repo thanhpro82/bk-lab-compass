@@ -14,7 +14,7 @@ import HelpOutlineRoundedIcon from "@mui/icons-material/HelpOutlineRounded";
 import Brand from "@/components/Brand";
 import { paletteTokens } from "@/theme/theme";
 
-export default function SiteHeader() {
+export default function SiteHeader({ labCount = 0 }: { labCount?: number }) {
   const pathname = usePathname();
   const isCompare = pathname === "/compare";
   const isHome = pathname === "/";
@@ -93,7 +93,7 @@ export default function SiteHeader() {
             </Button>
 
             <Chip
-              label="24 Lab HUST"
+              label={labCount > 0 ? `${labCount} Lab HUST` : "Lab HUST"}
               size="small"
               sx={{
                 display: { xs: "none", sm: "inline-flex" },

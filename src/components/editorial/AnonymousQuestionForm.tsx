@@ -26,6 +26,7 @@ import ContentCopyRoundedIcon from "@mui/icons-material/ContentCopyRounded";
 import ScheduleRoundedIcon from "@mui/icons-material/ScheduleRounded";
 import AutoAwesomeRoundedIcon from "@mui/icons-material/AutoAwesomeRounded";
 import JourneyStepper from "@/components/JourneyStepper";
+import { CACHE_KEYS, invalidateCache } from "@/lib/client-cache";
 import {
   anonymousQuestionSchema,
   type AnonymousQuestionRecord,
@@ -81,6 +82,7 @@ export default function AnonymousQuestionForm({
         return;
       }
 
+      invalidateCache(CACHE_KEYS.questions(lab.slug));
       setSubmittedRecord(payload.question);
       setQuestion("");
     } catch {

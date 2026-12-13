@@ -3,14 +3,14 @@ import { z } from "zod";
 export const labCategories = [
   "Tất cả",
   "AI & dữ liệu",
-  "Robot",
   "An toàn thông tin",
+  "Robot & Tự động hóa",
   "Hệ thống nhúng & IoT",
-  "Năng lượng",
-  "Vật liệu",
-  "Y sinh",
   "Bán dẫn & Vi mạch",
-  "Toán tin ứng dụng",
+  "Năng lượng & Môi trường",
+  "Vật liệu & Cơ khí",
+  "Y sinh & Thực phẩm",
+  "Toán, Vật lý & Kinh tế",
 ] as const;
 
 export type LabCategory = (typeof labCategories)[number];
@@ -70,6 +70,8 @@ export const labSchema = z.object({
   summary: z.string().min(1),
   topics: z.array(z.string().min(1)).min(2),
   initials: z.string().min(1),
+  labHead: z.string().optional(),
+  location: z.string().optional(),
   eligibility: z.string().min(1),
   recruitment: z.string().min(1),
   rhythm: z.string().min(1),
@@ -98,35 +100,163 @@ export type LabSummary = Pick<
   | "summary"
   | "topics"
   | "initials"
+  | "labHead"
+  | "location"
   | "verificationStatus"
   | "unverifiedFields"
   | "recruitmentStatus"
   | "updatedAt"
 >;
 
-export type LabCatalogData = {
-  site: {
-    name: string;
-    title: string;
-    description: string;
-    privacyNote: string;
-    illustrativeDisclaimer: string;
-  };
-  hero: {
-    title: string;
-    description: string;
-    image: string;
-    imageAlt: string;
-    primaryCta: { label: string; href: string };
-    secondaryCta: { label: string; href: string };
-    highlights: string[];
-  };
-  process: { step: string; title: string; description: string }[];
-  categories: LabCategory[];
-  questionSuggestions: string[];
-  generalFaq: QuestionAnswer[];
+export const siteConfigSchema = z.object({
+  site: z.object({
+    name: z.string().min(1),
+    title: z.string().min(1),
+    description: z.string().min(1),
+    privacyNote: z.string().min(1),
+    illustrativeDisclaimer: z.string().min(1),
+  }),
+  hero: z.object({
+    title: z.string().min(1),
+    description: z.string().min(1),
+    image: z.string().startsWith("/"),
+    imageAlt: z.string().min(1),
+    primaryCta: z.object({ label: z.string().min(1), href: z.string().startsWith("#") }),
+    secondaryCta: z.object({ label: z.string().min(1), href: z.string().startsWith("#") }),
+    highlights: z.array(z.string().min(1)).min(1),
+  }),
+  process: z
+    .array(
+      z.object({
+        step: z.string().min(1),
+        title: z.string().min(1),
+        description: z.string().min(1),
+      }),
+    )
+    .min(3)
+    .max(4),
+  categories: z.array(z.enum(labCategories)),
+  questionSuggestions: z.array(z.string().min(1)).min(3),
+  generalFaq: z.array(questionAnswerSchema).min(1),
+});
+
+export type SiteConfigData = z.infer<typeof siteConfigSchema>;
+
+export type LabCatalogData = SiteConfigData & {
   labs: Lab[];
 };
+
+export const DEFAULT_SITE_CONFIG: SiteConfigData = {
+  site: {
+    name: "labhust",
+    title: "HUST Lab Finder · Tra cứu phòng lab chính thức ĐHBK Hà Nội",
+    description:
+      "Tra cứu phòng thí nghiệm, trung tâm và nhóm nghiên cứu chính thức tại Đại học Bách khoa Hà Nội, so sánh tối đa 3 lab và đặt câu hỏi ẩn danh.",
+    privacyNote:
+      "Hệ thống không thu thập họ tên, email, mã số sinh viên hay địa chỉ IP khi bạn gửi câu hỏi ẩn danh.",
+    illustrativeDisclaimer:
+      "Thông tin phòng lab được tổng hợp trực tiếp từ các cổng thông tin chính thức của ĐHBK Hà Nội (SoICT, SEEE, SME, SCLS, SMSE, FaMI, SEP, SEM, Viện nghiên cứu). Các mục chưa công bố công khai đều gắn nhãn Chưa xác minh kèm link nguồn.",
+  },
+  hero: {
+    title: "Tìm đúng phòng lab Bách Khoa. Hỏi ẩn danh trước khi gửi mail.",
+    description:
+      "Khám phá 36 phòng thí nghiệm và trung tâm nghiên cứu chính thức thuộc 9 đơn vị ĐHBK Hà Nội, xem nhiệm vụ mẫu cho sinh viên mới, so sánh tối đa 3 lab và hỏi đáp ẩn danh không cần đăng nhập.",
+    primaryCta: {
+      label: "Xem danh bạ phòng lab",
+      href: "#danh-ba-lab",
+    },
+    secondaryCta: {
+      label: "Cách tra cứu nhanh",
+      href: "#quy-trinh",
+    },
+    highlights: [
+      "36 phòng lab chính thức từ 9 đơn vị HUST",
+      "Gắn nhãn rõ mục chưa xác minh & link nguồn thật",
+      "Hỏi ẩn danh, không lưu tên, email hay IP",
+    ],
+    image: "/images/lab-students.jpg",
+    imageAlt: "Sinh viên Bách Khoa thảo luận quanh mô hình kỹ thuật trong phòng lab",
+  },
+  process: [
+    {
+      step: "01",
+      title: "Lọc & So sánh lab",
+      description:
+        "Tìm theo từ khóa, trường/khoa, lĩnh vực và trạng thái tuyển rồi chọn tối đa 3 lab để đối chiếu cạnh nhau.",
+    },
+    {
+      step: "02",
+      title: "Đọc hồ sơ chính thức",
+      description:
+        "Kiểm tra trưởng phòng, hướng nghiên cứu, bài tập làm quen, đường dẫn nguồn HUST và các mục chưa xác minh.",
+    },
+    {
+      step: "03",
+      title: "Hỏi ẩn danh & Liên hệ",
+      description:
+        "Gửi câu hỏi ẩn danh để nhận phản hồi trong 24-48 giờ, rồi dùng mẫu email có sẵn khi liên hệ giảng viên.",
+    },
+  ],
+  categories: [...labCategories],
+  questionSuggestions: [
+    "Sinh viên năm 2 chưa có kinh nghiệm nghiên cứu cần chuẩn bị môn học hoặc kỹ năng nào trước khi xin vào lab?",
+    "Trong 4 tuần đầu làm quen, thành viên mới thường nhận bài tập nhỏ hoặc bài đọc như thế nào?",
+    "Lab họp nhóm mấy buổi mỗi tuần và có linh hoạt theo lịch thi cuối kỳ của sinh viên không?",
+    "Sinh viên ngoài trường/viện có thể đăng ký tham gia đề tài liên ngành của nhóm không?",
+    "Đợt tiếp nhận sinh viên mới gần nhất của lab mở vào thời điểm nào và quy trình trao đổi gồm những bước gì?",
+    "Lab có hướng dẫn Đồ án 1, Đồ án 2, Đồ án tốt nghiệp hoặc đề tài nghiên cứu khoa học sinh viên không?",
+  ],
+  generalFaq: [
+    {
+      question: "Dữ liệu các phòng lab trên trang lấy từ đâu?",
+      answer:
+        "Toàn bộ danh sách phòng thí nghiệm, trung tâm, tên trưởng phòng, địa chỉ phòng và email liên hệ (nếu có) được tổng hợp trực tiếp từ cổng thông tin chính thức của các trường, khoa và viện thuộc ĐHBK Hà Nội.",
+    },
+    {
+      question: "Câu hỏi ẩn danh có lưu tên, email hay địa chỉ IP của mình không?",
+      answer:
+        "Không. Hệ thống chỉ lưu mã phòng lab, nội dung câu hỏi, mã theo dõi (HLF-XXXX) và thời điểm gửi. Bạn không cần đăng nhập hay để lại thông tin cá nhân.",
+    },
+    {
+      question: "Nhãn Chưa xác minh trên một số hồ sơ nghĩa là gì?",
+      answer:
+        "Nhiều trang giới thiệu lab chính thức không đăng email trực tiếp của trưởng phòng hoặc lịch tuyển sinh viên kỳ tới. Hệ thống không tự suy đoán mà gắn nhãn Chưa xác minh để bạn chủ động kiểm tra qua link nguồn hoặc đặt câu hỏi ẩn danh.",
+    },
+    {
+      question: "Chức năng So sánh lab có tự chấm điểm hay xếp hạng không?",
+      answer:
+        "Không. Bảng so sánh đặt tối đa 3 lab cạnh nhau theo cùng bộ tiêu chí trung lập (hướng nghiên cứu, nhiệm vụ mẫu, điều kiện, nhịp hoạt động, nguồn cập nhật) để bạn tự quyết định.",
+    },
+    {
+      question: "Mình học năm 1 hoặc năm 2 chưa từng làm nghiên cứu có nên hỏi lab không?",
+      answer:
+        "Có. Nhiều lab và trung tâm nhận sinh viên từ năm 2 để làm quen qua bài tập nhỏ 3-4 tuần hoặc seminar mở. Bạn hãy xem mục Nhiệm vụ mẫu rồi gửi câu hỏi ẩn danh trước.",
+    },
+    {
+      question: "Khi muốn gửi email cho lab, mình cần chú ý gì?",
+      answer:
+        "Mở mục Mẫu email trên trang chi tiết lab. Nếu lab đã công bố email chính thức trên trang HUST, bạn có thể nhấn mở thẳng ứng dụng email; nếu chưa có email trực tiếp, hãy xem mục Kênh liên hệ hoặc gửi câu hỏi ẩn danh.",
+    },
+  ],
+};
+
+export function toLabSummary(lab: Lab): LabSummary {
+  return {
+    slug: lab.slug,
+    name: lab.name,
+    faculty: lab.faculty,
+    category: lab.category,
+    summary: lab.summary,
+    topics: lab.topics,
+    initials: lab.initials,
+    ...(lab.labHead ? { labHead: lab.labHead } : {}),
+    ...(lab.location ? { location: lab.location } : {}),
+    verificationStatus: lab.verificationStatus,
+    unverifiedFields: lab.unverifiedFields,
+    recruitmentStatus: lab.recruitmentStatus,
+    updatedAt: lab.updatedAt,
+  };
+}
 
 export const anonymousQuestionSchema = z
   .string()
@@ -206,7 +336,15 @@ export function filterLabs<T extends LabSummary>(
     const matchesRecruitment =
       recruitmentStatus === "Tất cả" || lab.recruitmentStatus === recruitmentStatus;
     const searchText = normalize(
-      [lab.name, lab.faculty, lab.summary, lab.recruitmentStatus, ...lab.topics].join(" "),
+      [
+        lab.name,
+        lab.faculty,
+        lab.summary,
+        lab.recruitmentStatus,
+        lab.labHead ?? "",
+        lab.location ?? "",
+        ...lab.topics,
+      ].join(" "),
     );
     return (
       matchesCategory &&
@@ -247,18 +385,21 @@ function buildMailtoHref(contactEmail: string, subject: string, body: string): s
 export function buildEmailTemplates(lab: Lab): EmailTemplate[] {
   const topicPreview = lab.topics.slice(0, 2).join(" và ");
   const firstTaskTitle = lab.sampleTasks[0]?.title ?? lab.topics[0];
+  const recipientLine = lab.labHead
+    ? `Kính gửi ${lab.labHead} cùng các thầy/cô và anh/chị tại ${lab.name},`
+    : `Kính gửi quý thầy/cô và anh/chị tại ${lab.name},`;
 
   const inquirySubject = `[Tìm hiểu lab] Sinh viên HUST hỏi thêm về ${lab.name}`;
   const inquiryBody = [
-    `Kính gửi anh/chị điều phối và quý thầy/cô ${lab.name},`,
+    recipientLine,
     "",
     "Em là [Họ và tên], sinh viên khóa [K6X], ngành [Tên ngành] tại Đại học Bách khoa Hà Nội.",
     "",
-    `Em đọc hồ sơ của nhóm và quan tâm tới hướng ${topicPreview}. Hiện em đã nắm kiến thức cơ bản về [môn học hoặc kỹ năng liên quan] và muốn chuẩn bị sớm để tìm hiểu nghiên cứu.`,
+    `Em đọc thông tin về ${lab.name} và quan tâm tới hướng ${topicPreview}. Hiện em đã học các môn nền tảng về [môn học hoặc kỹ năng liên quan] và muốn chuẩn bị sớm để tham gia nghiên cứu.`,
     "",
     "Cho em hỏi nhóm có tài liệu nhập môn hoặc lịch seminar mở nào để sinh viên mới đọc trước và tham dự không ạ?",
     "",
-    "Em cảm ơn anh/chị đã dành thời gian đọc thư.",
+    "Em cảm ơn thầy/cô và anh/chị đã dành thời gian phản hồi.",
     "",
     "Trân trọng,",
     "[Họ và tên]",
@@ -266,18 +407,18 @@ export function buildEmailTemplates(lab: Lab): EmailTemplate[] {
     "Liên hệ / GitHub (nếu có): [Thông tin liên hệ]",
   ].join("\n");
 
-  const applicationSubject = `[Ứng tuyển thành viên] [Họ tên - Khóa] đăng ký ${lab.name}`;
+  const applicationSubject = `[Xin tham gia lab] [Họ tên - Khóa] đăng ký ${lab.name}`;
   const applicationBody = [
-    `Kính gửi quý thầy/cô và anh/chị thành viên ${lab.name},`,
+    recipientLine,
     "",
-    `Em là [Họ và tên], sinh viên năm [2/3/4] ngành [Tên ngành], Đại học Bách khoa Hà Nội. Em viết email này để xin đăng ký tìm hiểu và thử việc tại ${lab.name}.`,
+    `Em là [Họ và tên], sinh viên năm [2/3/4] ngành [Tên ngành], Đại học Bách khoa Hà Nội. Em viết email này để xin đăng ký tìm hiểu và tham gia nghiên cứu tại ${lab.name}.`,
     "",
-    "Một số thông tin ngắn gọn của em:",
-    `- Chủ đề quan tâm: ${lab.topics[0]} và bài toán "${firstTaskTitle}".`,
-    "- Kỹ năng hiện có: [liệt kê 2-3 kỹ năng như Python, C++, Git hoặc xử lý số liệu].",
-    "- Thời gian có thể tham gia: khoảng [8-10] giờ mỗi tuần.",
+    "Thông tin ngắn gọn về em:",
+    `- Hướng quan tâm: ${lab.topics[0]} và bài toán "${firstTaskTitle}".`,
+    "- Kỹ năng hiện có: [liệt kê 2-3 kỹ năng như Python, C++, CAD, xử lý thí nghiệm hoặc Git].",
+    "- Thời gian có thể dành cho lab: khoảng [8-10] giờ mỗi tuần.",
     "",
-    "Em đính kèm CV ngắn và đường dẫn dự án cá nhân [link GitHub hoặc Portfolio] để nhóm xem trước. Em mong nhận được thông tin về đợt tuyển hoặc bài tập thử việc gần nhất của nhóm.",
+    "Em đính kèm CV ngắn và đường dẫn dự án cá nhân [link GitHub hoặc Portfolio] để nhóm xem trước. Em mong nhận được thông tin về lịch tiếp nhận sinh viên hoặc bài tập làm quen gần nhất của lab.",
     "",
     "Em xin cảm ơn.",
     "",

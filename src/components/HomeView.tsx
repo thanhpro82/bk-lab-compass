@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useMemo } from "react";
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
 import Grid from "@mui/material/Grid";
@@ -22,16 +23,43 @@ import ExpandMoreRoundedIcon from "@mui/icons-material/ExpandMoreRounded";
 import CheckCircleOutlineRoundedIcon from "@mui/icons-material/CheckCircleOutlineRounded";
 import JourneyStepper from "@/components/JourneyStepper";
 import LabCatalogExplorer from "@/components/editorial/LabCatalogExplorer";
-import type { LabCatalogData, LabSummary } from "@/lib/labs";
+import { toLabSummary, type LabCatalogData } from "@/lib/labs";
+import { useCachedCatalog } from "@/lib/use-cached-data";
 import { paletteTokens } from "@/theme/theme";
 
-export default function HomeView({
-  data,
-  labs,
-}: {
-  data: LabCatalogData;
-  labs: LabSummary[];
-}) {
+export default function HomeView({ data }: { data: LabCatalogData }) {
+  const initialCatalog = useMemo(
+    () => ({
+      labs: data.labs,
+      process: data.process,
+      generalFaqs: data.generalFaq,
+      site: data.site,
+      hero: data.hero,
+      categories: data.categories,
+      questionSuggestions: data.questionSuggestions,
+    }),
+    [data],
+  );
+
+  const {
+    data: catalog,
+    isRefreshing,
+    isFromCache,
+    cachedAt,
+    refresh,
+  } = useCachedCatalog(initialCatalog);
+
+  const labSummaries = useMemo(
+    () => catalog.labs.map(toLabSummary),
+    [catalog.labs],
+  );
+
+  const hero = catalog.hero ?? data.hero;
+  const site = catalog.site ?? data.site;
+  const categories = catalog.categories ?? data.categories;
+  const processSteps = catalog.process ?? data.process;
+  const generalFaqs = catalog.generalFaqs ?? data.generalFaq;
+
   return (
     <Box component="main">
       <JourneyStepper activeStep={0} />
@@ -70,22 +98,22 @@ export default function HomeView({
                 variant="h1"
                 sx={{ fontSize: { xs: "2rem", sm: "2.5rem", md: "2.9rem" } }}
               >
-                {data.hero.title}
+                {hero.title}
               </Typography>
               <Typography variant="body1" color="text.secondary" sx={{ mt: 2.25 }}>
-                {data.hero.description}
+                {hero.description}
               </Typography>
 
               <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} sx={{ mt: 3.5 }}>
                 <Button
                   component={Link}
-                  href={data.hero.primaryCta.href}
+                  href={hero.primaryCta.href}
                   variant="contained"
                   color="primary"
                   size="large"
                   endIcon={<ArrowForwardRoundedIcon />}
                 >
-                  {data.hero.primaryCta.label}
+                  {hero.primaryCta.label}
                 </Button>
                 <Button
                   component={Link}
@@ -110,7 +138,7 @@ export default function HomeView({
                   borderTop: `1px solid ${paletteTokens.hairline}`,
                 }}
               >
-                {data.hero.highlights.map((item) => (
+                {hero.highlights.map((item) => (
                   <Stack key={item} direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
                     <CheckCircleOutlineRoundedIcon
                       sx={{ fontSize: 16, color: paletteTokens.goldDark }}
@@ -133,8 +161,8 @@ export default function HomeView({
                 }}
               >
                 <Image
-                  src={data.hero.image}
-                  alt={data.hero.imageAlt}
+                  src={hero.image}
+                  alt={hero.imageAlt}
                   fill
                   priority
                   sizes="(max-width: 900px) 100vw, 50vw"
@@ -151,7 +179,7 @@ export default function HomeView({
                   }}
                 >
                   <Typography variant="caption" sx={{ color: "rgba(255,255,255,0.92)", fontWeight: 500 }}>
-                    HUST Lab Finder · 24 hồ sơ chuẩn hóa kèm hỏi đáp ẩn danh
+                    HUST Lab Finder · {labSummaries.length} hồ sơ phòng lab HUST kèm hỏi đáp ẩn danh
                   </Typography>
                 </Box>
               </Box>
@@ -193,7 +221,7 @@ export default function HomeView({
               "& .MuiStepConnector-line": { borderColor: paletteTokens.hairline },
             }}
           >
-            {data.process.map((item) => (
+            {processSteps.map((item) => (
               <Step key={item.step} active>
                 <StepLabel>
                   <Typography variant="subtitle2" sx={{ fontWeight: 700, color: paletteTokens.navy }}>
@@ -205,7 +233,7 @@ export default function HomeView({
           </Stepper>
 
           <Grid container spacing={2.5}>
-            {data.process.map((item) => (
+            {processSteps.map((item) => (
               <Grid key={item.step} size={{ xs: 12, md: 4 }}>
                 <Paper
                   variant="outlined"
@@ -241,9 +269,13 @@ export default function HomeView({
       </Box>
 
       <LabCatalogExplorer
-        initialLabs={labs}
-        categories={data.categories}
-        disclaimer={data.site.illustrativeDisclaimer}
+        initialLabs={labSummaries}
+        categories={categories}
+        disclaimer={site.illustrativeDisclaimer}
+        isRefreshing={isRefreshing}
+        isFromCache={isFromCache}
+        cachedAt={cachedAt}
+        onRefresh={refresh}
       />
 
       <Box
@@ -264,7 +296,7 @@ export default function HomeView({
             </Grid>
 
             <Grid size={{ xs: 12, md: 8 }}>
-              {data.generalFaq.map((item) => (
+              {generalFaqs.map((item) => (
                 <Accordion key={item.question}>
                   <AccordionSummary expandIcon={<ExpandMoreRoundedIcon />}>
                     <Typography variant="subtitle1" sx={{ fontSize: "0.975rem" }}>
