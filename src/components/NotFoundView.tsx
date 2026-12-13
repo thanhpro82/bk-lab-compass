@@ -12,7 +12,14 @@ export default function NotFoundView() {
   return (
     <Box component="main" id="main-content" sx={{ py: { xs: 8, md: 14 } }}>
       <Container maxWidth="md">
-        <Box sx={{ p: { xs: 3.5, sm: 6 }, bgcolor: paletteTokens.card }}>
+        <Box
+          sx={{
+            p: { xs: 3.5, sm: 6 },
+            bgcolor: paletteTokens.card,
+            borderRadius: "20px",
+            border: `1px solid ${paletteTokens.hairline}`,
+          }}
+        >
           <Typography variant="h1" sx={{ fontSize: { xs: "2.25rem", sm: "3rem" }, maxWidth: "18ch" }}>
             Không tìm thấy hồ sơ phòng lab
           </Typography>

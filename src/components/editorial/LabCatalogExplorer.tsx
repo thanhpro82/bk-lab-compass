@@ -126,7 +126,14 @@ export default function LabCatalogExplorer({
         <Box
           component="search"
           aria-label="Tìm kiếm và lọc phòng lab"
-          sx={{ display: "block", bgcolor: paletteTokens.card, p: { xs: 3, md: 4 }, mb: 4 }}
+          sx={{
+            display: "block",
+            bgcolor: paletteTokens.card,
+            borderRadius: "20px",
+            border: `1px solid ${paletteTokens.hairline}`,
+            p: { xs: 3, md: 4 },
+            mb: 4,
+          }}
         >
           <Stack
             direction={{ xs: "column", md: "row" }}
@@ -149,7 +156,10 @@ export default function LabCatalogExplorer({
                       aria-label="Cập nhật danh bạ phòng lab"
                       onClick={() => void handleManualRefresh()}
                       disabled={isRefreshing}
-                      sx={{ bgcolor: paletteTokens.paper, borderRadius: "2px" }}
+                      sx={{
+                        bgcolor: paletteTokens.paper,
+                        border: `1px solid ${paletteTokens.hairline}`,
+                      }}
                     >
                       {isRefreshing ? (
                         <CircularProgress size={16} color="inherit" />
@@ -319,6 +329,10 @@ export default function LabCatalogExplorer({
                       display: "flex",
                       flexDirection: "column",
                       bgcolor: isSelected ? paletteTokens.tonal : paletteTokens.card,
+                      borderColor: isSelected ? paletteTokens.navy : paletteTokens.hairline,
+                      "&:hover": {
+                        borderColor: paletteTokens.navyLight,
+                      },
                     }}
                   >
                     <CardContent sx={{ p: 3.5, pb: 2.5, flexGrow: 1, display: "flex", flexDirection: "column" }}>
@@ -455,7 +469,14 @@ export default function LabCatalogExplorer({
             })}
           </Grid>
         ) : (
-          <Box sx={{ p: { xs: 4, md: 6 }, bgcolor: paletteTokens.card }}>
+          <Box
+            sx={{
+              p: { xs: 4, md: 6 },
+              bgcolor: paletteTokens.card,
+              borderRadius: "20px",
+              border: `1px solid ${paletteTokens.hairline}`,
+            }}
+          >
             <Typography variant="h3" gutterBottom>
               Không tìm thấy phòng lab khớp bộ lọc
             </Typography>
@@ -487,6 +508,7 @@ export default function LabCatalogExplorer({
             zIndex: (muiTheme) => muiTheme.zIndex.appBar + 10,
             width: { xs: "calc(100% - 24px)", md: "min(960px, calc(100% - 48px))" },
             p: { xs: 2, sm: 2.5 },
+            borderRadius: "20px",
             bgcolor: paletteTokens.navy,
             color: "#FFFFFF",
             boxShadow: "0 18px 40px rgba(7, 26, 39, 0.34)",

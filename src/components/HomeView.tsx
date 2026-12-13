@@ -202,6 +202,8 @@ export default function HomeView({ data }: { data: LabCatalogData }) {
                   position: "relative",
                   aspectRatio: { xs: "4 / 3", md: "16 / 11" },
                   bgcolor: paletteTokens.navy,
+                  borderRadius: "24px",
+                  overflow: "hidden",
                 }}
               >
                 <Image
@@ -279,6 +281,7 @@ export default function HomeView({ data }: { data: LabCatalogData }) {
                       position: "relative",
                       aspectRatio: "4 / 3",
                       overflow: "hidden",
+                      borderRadius: "16px",
                       bgcolor: paletteTokens.navyLight,
                     }}
                   >
@@ -343,6 +346,8 @@ export default function HomeView({ data }: { data: LabCatalogData }) {
                     sx={{
                       p: { xs: 3, md: 4 },
                       bgcolor: paletteTokens.paper,
+                      borderRadius: "20px",
+                      border: `1px solid ${paletteTokens.hairline}`,
                     }}
                   >
                     <Typography variant="h3" sx={{ color: paletteTokens.navy }}>

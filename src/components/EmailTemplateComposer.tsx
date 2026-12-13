@@ -112,8 +112,15 @@ export default function EmailTemplateComposer({
         </Typography>
       </Stack>
 
-      <Box sx={{ bgcolor: paletteTokens.card }}>
-        <Box sx={{ bgcolor: paletteTokens.tonal, px: 1.5 }}>
+      <Box
+        sx={{
+          bgcolor: paletteTokens.card,
+          borderRadius: "20px",
+          border: `1px solid ${paletteTokens.hairline}`,
+          overflow: "hidden",
+        }}
+      >
+        <Box sx={{ bgcolor: paletteTokens.tonal, px: 1.5, borderBottom: `1px solid ${paletteTokens.hairline}` }}>
           <Tabs
             value={activeIndex}
             onChange={(_event, newValue: number) => setActiveIndex(newValue)}

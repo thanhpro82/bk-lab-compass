@@ -194,6 +194,8 @@ export default function LabQaSection({
               sx={{
                 p: { xs: 2.5, sm: 3.5 },
                 bgcolor: paletteTokens.card,
+                borderRadius: "20px",
+                border: `1px solid ${paletteTokens.hairline}`,
               }}
             >
               <Stack
@@ -239,7 +241,14 @@ export default function LabQaSection({
               </Typography>
 
               {isAnswered ? (
-                <Box sx={{ mt: 2.5, p: 2.5, bgcolor: paletteTokens.paper }}>
+                <Box
+                  sx={{
+                    mt: 2.5,
+                    p: 2.5,
+                    bgcolor: paletteTokens.paper,
+                    borderRadius: "14px",
+                  }}
+                >
                   <Typography variant="body1" sx={{ color: paletteTokens.navy, whiteSpace: "pre-line", maxWidth: "60ch" }}>
                     {item.answer}
                   </Typography>
@@ -263,6 +272,7 @@ export default function LabQaSection({
                     mt: 2.5,
                     p: 2,
                     bgcolor: paletteTokens.paper,
+                    borderRadius: "14px",
                   }}
                 >
                   <Typography variant="caption" color="text.secondary">
@@ -289,6 +299,8 @@ export default function LabQaSection({
             sx={{
               p: { xs: 2.5, sm: 3.5 },
               bgcolor: paletteTokens.card,
+              borderRadius: "20px",
+              border: `1px solid ${paletteTokens.hairline}`,
             }}
           >
             <Stack
@@ -351,7 +363,13 @@ export default function LabQaSection({
                 công khai ngay trên trang hồ sơ lab.
               </Alert>
 
-              <Box sx={{ p: 2.5, bgcolor: paletteTokens.paper }}>
+              <Box
+                sx={{
+                  p: 2.5,
+                  bgcolor: paletteTokens.paper,
+                  borderRadius: "14px",
+                }}
+              >
                 <Typography variant="caption" color="text.secondary" className="hlf-tabular" sx={{ fontWeight: 700 }}>
                   Mã: {replyTarget.referenceCode}
                 </Typography>

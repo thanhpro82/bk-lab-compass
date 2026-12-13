@@ -24,6 +24,7 @@ export default function JourneyStepper({
       aria-label="Tiến trình tra cứu"
       sx={{
         bgcolor: paletteTokens.tonal,
+        borderBottom: `1px solid ${paletteTokens.hairline}`,
         py: 1.75,
       }}
     >
@@ -61,6 +62,7 @@ export default function JourneyStepper({
                   sx={{
                     width: 24,
                     height: 24,
+                    borderRadius: "999px",
                     display: "grid",
                     placeItems: "center",
                     fontSize: "0.875rem",

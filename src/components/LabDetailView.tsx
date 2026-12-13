@@ -81,7 +81,14 @@ export default function LabDetailView({
 
         <Grid container spacing={{ xs: 4, md: 5 }} sx={{ alignItems: "flex-start" }}>
           <Grid size={{ xs: 12, lg: 8 }}>
-            <Box sx={{ p: { xs: 3, sm: 4.5 }, bgcolor: paletteTokens.card }}>
+            <Box
+              sx={{
+                p: { xs: 3, sm: 4.5 },
+                bgcolor: paletteTokens.card,
+                borderRadius: "20px",
+                border: `1px solid ${paletteTokens.hairline}`,
+              }}
+            >
               <Stack
                 direction="row"
                 useFlexGap
@@ -107,7 +114,10 @@ export default function LabDetailView({
                     aria-label="Làm mới hồ sơ phòng lab"
                     onClick={() => void handleRefresh()}
                     disabled={isRefreshing}
-                    sx={{ bgcolor: paletteTokens.paper, borderRadius: "2px" }}
+                    sx={{
+                      bgcolor: paletteTokens.paper,
+                      border: `1px solid ${paletteTokens.hairline}`,
+                    }}
                   >
                     {isRefreshing ? (
                       <CircularProgress size={16} color="inherit" />
@@ -168,7 +178,12 @@ export default function LabDetailView({
               <Stack
                 direction={{ xs: "column", sm: "row" }}
                 spacing={{ xs: 1, sm: 4 }}
-                sx={{ mt: 3.5, pt: 2.5, bgcolor: paletteTokens.paper, p: 2 }}
+                sx={{
+                  mt: 3.5,
+                  bgcolor: paletteTokens.paper,
+                  borderRadius: "14px",
+                  p: 2,
+                }}
               >
                 <Typography variant="caption" color="text.secondary">
                   Nguồn:{" "}
@@ -278,6 +293,8 @@ export default function LabDetailView({
                         height: "100%",
                         p: 3.5,
                         bgcolor: paletteTokens.card,
+                        borderRadius: "20px",
+                        border: `1px solid ${paletteTokens.hairline}`,
                         display: "flex",
                         flexDirection: "column",
                       }}
@@ -341,6 +358,8 @@ export default function LabDetailView({
                 sx={{
                   p: { xs: 3, sm: 4 },
                   bgcolor: paletteTokens.tonal,
+                  borderRadius: "20px",
+                  border: `1px solid ${paletteTokens.hairline}`,
                 }}
               >
                 <Typography variant="body1" sx={{ color: paletteTokens.navy, maxWidth: "60ch", lineHeight: 1.72 }}>
@@ -393,6 +412,8 @@ export default function LabDetailView({
               sx={{
                 p: 3.5,
                 bgcolor: paletteTokens.card,
+                borderRadius: "20px",
+                border: `1px solid ${paletteTokens.hairline}`,
               }}
             >
               <Typography component="h2" variant="h3" gutterBottom>

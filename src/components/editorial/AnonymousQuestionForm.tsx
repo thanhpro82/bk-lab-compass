@@ -126,7 +126,14 @@ export default function AnonymousQuestionForm({
         </Box>
 
         {submittedRecord ? (
-          <Box sx={{ p: { xs: 3, sm: 4.5 }, bgcolor: paletteTokens.card }}>
+          <Box
+            sx={{
+              p: { xs: 3, sm: 4.5 },
+              bgcolor: paletteTokens.card,
+              borderRadius: "20px",
+              border: `1px solid ${paletteTokens.hairline}`,
+            }}
+          >
             <Stack spacing={3} aria-live="polite">
               <Box>
                 <Typography variant="h2">Biên nhận câu hỏi ẩn danh</Typography>
@@ -140,6 +147,8 @@ export default function AnonymousQuestionForm({
                 sx={{
                   p: 3,
                   bgcolor: paletteTokens.tonal,
+                  borderRadius: "16px",
+                  border: `1px solid ${paletteTokens.hairline}`,
                   display: "flex",
                   flexDirection: { xs: "column", sm: "row" },
                   justifyContent: "space-between",
@@ -169,7 +178,13 @@ export default function AnonymousQuestionForm({
                 </Button>
               </Box>
 
-              <Box sx={{ p: 3, bgcolor: paletteTokens.paper }}>
+              <Box
+                sx={{
+                  p: 3,
+                  bgcolor: paletteTokens.paper,
+                  borderRadius: "14px",
+                }}
+              >
                 <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700, display: "block", mb: 1 }}>
                   Nội dung bạn đã gửi
                 </Typography>
@@ -213,7 +228,12 @@ export default function AnonymousQuestionForm({
               component="form"
               onSubmit={(event) => void handleSubmit(event)}
               noValidate
-              sx={{ p: { xs: 3, sm: 4 }, bgcolor: paletteTokens.card }}
+              sx={{
+                p: { xs: 3, sm: 4 },
+                bgcolor: paletteTokens.card,
+                borderRadius: "20px",
+                border: `1px solid ${paletteTokens.hairline}`,
+              }}
             >
               <Stack spacing={3}>
                 <Box>
@@ -301,7 +321,9 @@ export default function AnonymousQuestionForm({
                         sx={{
                           py: 1,
                           px: 0.5,
+                          borderRadius: "14px",
                           bgcolor: paletteTokens.paper,
+                          border: `1px solid ${paletteTokens.hairline}`,
                           color: paletteTokens.navy,
                           fontWeight: 500,
                           "& .MuiChip-label": {

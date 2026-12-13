@@ -1,33 +1,37 @@
 {
   "schemaVersion": 2,
-  "title": "HUST Lab Finder, official HUST lab directory",
+  "title": "HUST Lab Finder, Material Design 3 academic directory",
   "tokens": {
     "colors": {
       "navy": "#0B2537",
       "gold": "#E7BB7C",
       "goldDark": "#854D0E",
       "body": "#435562",
-      "paper": "#F3F5F7",
+      "paper": "#F5F5F1",
       "white": "#FFFFFF",
-      "tonal": "#E6ECF0",
-      "line": "#C9D3DA"
+      "tonal": "#EAF0F4",
+      "line": "#D3DADD"
     },
     "fonts": {
       "display": "Plus Jakarta Sans",
       "body": "Inter"
     },
     "radius": {
-      "button": "2px",
-      "input": "2px",
-      "card": "0px",
-      "filter": "2px"
+      "button": "999px",
+      "chip": "999px",
+      "input": "14px",
+      "alert": "14px",
+      "accordion": "16px",
+      "card": "20px",
+      "dialog": "24px",
+      "tooltip": "10px"
     }
   },
   "layout": {
-    "home": "Flat header, asymmetric split hero, HUST campus photography band, sticky-split ordered guide, interactive 36-lab catalog, split FAQ, full-bleed navy close",
-    "detail": "Two-column profile with sticky summary panel, sample tasks, quote, FAQ, anonymous Q&A, email templates",
-    "compare": "Neutral side-by-side table for up to 3 labs across 8 criteria",
-    "question": "Focused anonymous question form with HLF-XXXX receipt"
+    "home": "MD3 sticky frosted bar, asymmetric split hero, live 36-lab catalog, HUST campus photography band, sticky-split ordered guide, split FAQ, full-bleed navy close",
+    "detail": "Two-column MD3 profile with sticky summary panel, sample tasks, onboarding notes, FAQ, open-mode anonymous Q&A, email templates",
+    "compare": "Neutral MD3 side-by-side table for up to 3 labs across 8 criteria",
+    "question": "Focused anonymous question form with public warning and HLF-XXXX receipt"
   },
   "contentPolicy": "36 HUST labs compiled from official school portals. Unverified fields are labeled explicitly with official source links."
 }

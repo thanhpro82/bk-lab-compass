@@ -152,7 +152,15 @@ export default function LabCompareView({
           Quay lại danh bạ {allLabs.length} lab
         </Button>
 
-        <Box sx={{ p: { xs: 3, sm: 4.5 }, bgcolor: paletteTokens.card, mb: 4 }}>
+        <Box
+          sx={{
+            p: { xs: 3, sm: 4.5 },
+            bgcolor: paletteTokens.card,
+            borderRadius: "20px",
+            border: `1px solid ${paletteTokens.hairline}`,
+            mb: 4,
+          }}
+        >
           <Stack spacing={3}>
             <Box>
               <Stack
@@ -170,7 +178,11 @@ export default function LabCompareView({
                     aria-label="Làm mới dữ liệu so sánh"
                     onClick={() => void handleRefresh()}
                     disabled={isRefreshing}
-                    sx={{ bgcolor: paletteTokens.paper, borderRadius: "2px", mt: 0.5 }}
+                    sx={{
+                      bgcolor: paletteTokens.paper,
+                      border: `1px solid ${paletteTokens.hairline}`,
+                      mt: 0.5,
+                    }}
                   >
                     {isRefreshing ? (
                       <CircularProgress size={16} color="inherit" />
@@ -262,7 +274,14 @@ export default function LabCompareView({
         </Box>
 
         {selectedLabs.length === 0 ? (
-          <Box sx={{ p: { xs: 4, sm: 6 }, bgcolor: paletteTokens.card }}>
+          <Box
+            sx={{
+              p: { xs: 4, sm: 6 },
+              bgcolor: paletteTokens.card,
+              borderRadius: "20px",
+              border: `1px solid ${paletteTokens.hairline}`,
+            }}
+          >
             <Typography variant="h2" gutterBottom>
               Bạn chưa chọn phòng lab nào
             </Typography>
@@ -287,7 +306,14 @@ export default function LabCompareView({
             >
               Vuốt ngang bảng để xem đầy đủ các cột so sánh.
             </Typography>
-            <TableContainer sx={{ bgcolor: paletteTokens.card, overflowX: "auto" }}>
+            <TableContainer
+              sx={{
+                bgcolor: paletteTokens.card,
+                borderRadius: "20px",
+                border: `1px solid ${paletteTokens.hairline}`,
+                overflowX: "auto",
+              }}
+            >
               <Table
                 aria-label="Bảng so sánh phòng lab HUST"
                 sx={{ minWidth: { xs: 680, lg: "100%" }, tableLayout: { lg: "fixed" } }}
@@ -392,7 +418,14 @@ export default function LabCompareView({
                     <TableCell key={lab.slug}>
                       <Stack spacing={2}>
                         {lab.sampleTasks.map((task) => (
-                          <Box key={task.title} sx={{ p: 2, bgcolor: paletteTokens.paper }}>
+                          <Box
+                            key={task.title}
+                            sx={{
+                              p: 2,
+                              bgcolor: paletteTokens.paper,
+                              borderRadius: "14px",
+                            }}
+                          >
                             <Typography variant="subtitle1" sx={{ color: paletteTokens.navy }}>
                               {task.title}
                             </Typography>

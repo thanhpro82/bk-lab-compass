@@ -1,27 +1,27 @@
 "use client";
 
-import { createTheme } from "@mui/material/styles";
+import { alpha, createTheme } from "@mui/material/styles";
 
 export const paletteTokens = {
   navy: "#0B2537",
-  navyLight: "#1D3E54",
-  navyDark: "#071A27",
+  navyLight: "#214358",
+  navyDark: "#061824",
   goldDark: "#854D0E",
   gold: "#E7BB7C",
   goldHover: "#DFAB62",
-  goldContainer: "#F5ECE0",
-  paper: "#F3F5F7",
+  goldContainer: "#FFF7E6",
+  paper: "#F5F5F1",
   card: "#FFFFFF",
-  tonal: "#E6ECF0",
-  tonalHover: "#D9E3E9",
-  hairline: "#C9D3DA",
+  tonal: "#EAF0F4",
+  tonalHover: "#DCE6EE",
+  hairline: "#D3DADD",
   textSecondary: "#435562",
   successMain: "#165B3E",
-  successBg: "#E3F1EA",
+  successBg: "#E6F4EE",
   warningMain: "#7C470A",
-  warningBg: "#F7EBDD",
-  infoMain: "#164666",
-  infoBg: "#E4EDF4",
+  warningBg: "#FFF4E0",
+  infoMain: "#1A5276",
+  infoBg: "#E8F1F8",
 } as const;
 
 const headingFont = 'var(--font-heading, "Plus Jakarta Sans"), "Inter", sans-serif';
@@ -65,7 +65,7 @@ const theme = createTheme({
     },
   },
   shape: {
-    borderRadius: 0,
+    borderRadius: 4,
   },
   typography: {
     fontFamily: bodyFont,
@@ -177,9 +177,10 @@ const theme = createTheme({
       },
       styleOverrides: {
         root: {
-          backgroundColor: paletteTokens.paper,
+          backgroundColor: alpha(paletteTokens.card, 0.94),
+          backdropFilter: "blur(10px)",
           color: paletteTokens.navy,
-          border: "none",
+          borderBottom: `1px solid ${paletteTokens.hairline}`,
         },
       },
     },
@@ -189,13 +190,13 @@ const theme = createTheme({
       },
       styleOverrides: {
         root: {
-          borderRadius: 2,
+          borderRadius: 999,
           paddingInline: 22,
-          paddingBlock: 11,
+          paddingBlock: 10,
           fontSize: "1rem",
           fontWeight: 600,
           transition:
-            "background-color 180ms ease, color 180ms ease, transform 140ms cubic-bezier(0.22, 1, 0.36, 1)",
+            "background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 140ms cubic-bezier(0.22, 1, 0.36, 1)",
           "@media (prefers-reduced-motion: no-preference)": {
             "&:active": {
               transform: "scale(0.98)",
@@ -204,12 +205,12 @@ const theme = createTheme({
         },
         sizeSmall: {
           paddingInline: 14,
-          paddingBlock: 7,
+          paddingBlock: 6,
           fontSize: "0.875rem",
         },
         sizeLarge: {
           paddingInline: 28,
-          paddingBlock: 13,
+          paddingBlock: 12,
           fontSize: "1rem",
         },
       },
@@ -227,12 +228,12 @@ const theme = createTheme({
         {
           props: { variant: "outlined", color: "primary" },
           style: {
-            border: "none",
-            backgroundColor: paletteTokens.tonal,
+            borderColor: paletteTokens.hairline,
+            backgroundColor: paletteTokens.card,
             color: paletteTokens.navy,
             "&:hover": {
-              border: "none",
-              backgroundColor: paletteTokens.tonalHover,
+              borderColor: paletteTokens.navy,
+              backgroundColor: paletteTokens.tonal,
             },
           },
         },
@@ -244,10 +245,10 @@ const theme = createTheme({
       },
       styleOverrides: {
         root: {
-          borderRadius: 0,
-          border: "none",
+          borderRadius: 20,
+          border: `1px solid ${paletteTokens.hairline}`,
           backgroundColor: paletteTokens.card,
-          transition: "background-color 180ms ease",
+          transition: "border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease",
         },
       },
     },
@@ -256,31 +257,30 @@ const theme = createTheme({
         elevation: 0,
       },
       styleOverrides: {
-        root: {
-          borderRadius: 0,
+        rounded: {
+          borderRadius: 16,
         },
         outlined: {
-          border: "none",
+          border: `1px solid ${paletteTokens.hairline}`,
         },
       },
     },
     MuiChip: {
       styleOverrides: {
         root: {
-          borderRadius: 2,
+          borderRadius: 999,
           fontWeight: 600,
           fontSize: "0.875rem",
           height: "auto",
-          minHeight: 30,
+          minHeight: 32,
           paddingBlock: 3,
-          border: "none",
         },
         label: {
-          paddingInline: 10,
+          paddingInline: 12,
         },
         outlined: {
-          border: "none",
-          backgroundColor: paletteTokens.tonal,
+          borderColor: paletteTokens.hairline,
+          backgroundColor: paletteTokens.card,
           color: paletteTokens.navy,
         },
       },
@@ -288,7 +288,7 @@ const theme = createTheme({
     MuiOutlinedInput: {
       styleOverrides: {
         root: {
-          borderRadius: 2,
+          borderRadius: 14,
           fontSize: "1rem",
           backgroundColor: paletteTokens.card,
           "& .MuiOutlinedInput-notchedOutline": {
@@ -336,9 +336,10 @@ const theme = createTheme({
       },
       styleOverrides: {
         root: {
-          borderRadius: "0px !important",
-          border: "none",
-          backgroundColor: paletteTokens.paper,
+          borderRadius: "16px !important",
+          border: `1px solid ${paletteTokens.hairline}`,
+          backgroundColor: paletteTokens.card,
+          overflow: "hidden",
           marginBottom: 12,
           "&::before": {
             display: "none",
@@ -370,8 +371,7 @@ const theme = createTheme({
     MuiAlert: {
       styleOverrides: {
         root: {
-          borderRadius: 0,
-          border: "none",
+          borderRadius: 14,
           alignItems: "flex-start",
           fontSize: "1rem",
         },
@@ -382,6 +382,7 @@ const theme = createTheme({
           style: {
             backgroundColor: paletteTokens.warningBg,
             color: "#5C3408",
+            border: `1px solid ${alpha(paletteTokens.goldDark, 0.28)}`,
             "& .MuiAlert-icon": {
               color: paletteTokens.goldDark,
             },
@@ -392,6 +393,7 @@ const theme = createTheme({
           style: {
             backgroundColor: paletteTokens.tonal,
             color: paletteTokens.navy,
+            border: `1px solid ${paletteTokens.hairline}`,
             "& .MuiAlert-icon": {
               color: paletteTokens.navyLight,
             },
@@ -402,6 +404,7 @@ const theme = createTheme({
           style: {
             backgroundColor: paletteTokens.successBg,
             color: "#114731",
+            border: `1px solid ${alpha(paletteTokens.successMain, 0.28)}`,
             "& .MuiAlert-icon": {
               color: paletteTokens.successMain,
             },
@@ -412,9 +415,9 @@ const theme = createTheme({
     MuiDialog: {
       styleOverrides: {
         paper: {
-          borderRadius: 2,
-          border: "none",
-          boxShadow: "0 24px 60px rgba(7, 26, 39, 0.24)",
+          borderRadius: 24,
+          border: `1px solid ${paletteTokens.hairline}`,
+          boxShadow: "0 24px 60px rgba(7, 26, 39, 0.22)",
         },
       },
     },
@@ -422,6 +425,7 @@ const theme = createTheme({
       styleOverrides: {
         indicator: {
           height: 3,
+          borderRadius: 3,
           backgroundColor: paletteTokens.navy,
         },
       },
@@ -453,7 +457,7 @@ const theme = createTheme({
     MuiTooltip: {
       styleOverrides: {
         tooltip: {
-          borderRadius: 2,
+          borderRadius: 10,
           backgroundColor: paletteTokens.navy,
           fontSize: "0.875rem",
           padding: "8px 12px",
