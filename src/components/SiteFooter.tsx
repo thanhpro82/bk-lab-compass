@@ -10,25 +10,6 @@ import Button from "@mui/material/Button";
 import Brand from "@/components/Brand";
 import { paletteTokens } from "@/theme/theme";
 
-const PHOTO_CREDITS = [
-  {
-    label: "Nhà C1 ĐHBK Hà Nội: Daderot (CC0)",
-    href: "https://commons.wikimedia.org/w/index.php?curid=39856254",
-  },
-  {
-    label: "Phòng thực hành SoICT: Anhdungbk (CC BY-SA 4.0)",
-    href: "https://commons.wikimedia.org/wiki/File:Phongthuchanh-BachKhoaHN-2021.jpg",
-  },
-  {
-    label: "Nhà D5 ĐHBK Hà Nội: Bkacad (CC BY 3.0)",
-    href: "https://commons.wikimedia.org/w/index.php?curid=94118945",
-  },
-  {
-    label: "Thư viện Tạ Quang Bửu: AxitTDTbenzoic (CC BY-SA 4.0)",
-    href: "https://commons.wikimedia.org/wiki/File:HUST_Library_(inside)_2022.jpg",
-  },
-] as const;
-
 export default function SiteFooter({
   illustrativeDisclaimer,
   privacyNote,
@@ -140,28 +121,8 @@ export default function SiteFooter({
               <Typography variant="caption" sx={{ color: "rgba(255,255,255,0.82)", maxWidth: "68ch" }}>
                 {privacyNote}
               </Typography>
-              <Typography variant="caption" sx={{ color: "rgba(255,255,255,0.78)", maxWidth: "68ch" }}>
-                Nguồn ảnh khuôn viên (Wikimedia Commons):{" "}
-                {PHOTO_CREDITS.map((credit, index) => (
-                  <Box component="span" key={credit.href}>
-                    {index > 0 ? "; " : ""}
-                    <Box
-                      component="a"
-                      href={credit.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      sx={{
-                        color: "rgba(255,255,255,0.88)",
-                        textDecoration: "underline",
-                        textUnderlineOffset: "3px",
-                        "&:hover": { color: "#FFFFFF" },
-                      }}
-                    >
-                      {credit.label}
-                    </Box>
-                  </Box>
-                ))}
-                .
+              <Typography variant="caption" sx={{ color: "rgba(255,253,249,0.72)", maxWidth: "68ch" }}>
+                BK Compass — Thiết kế lại giao diện biên tập nghiên cứu phục vụ sinh viên ĐHBK Hà Nội.
               </Typography>
             </Stack>
           </Grid>

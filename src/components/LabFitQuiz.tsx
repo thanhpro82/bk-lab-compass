@@ -90,8 +90,8 @@ export default function LabFitQuiz({ labs }: { labs: LabSummary[] }) {
         <Box
           sx={{
             p: { xs: 3, md: 4.5 },
-            bgcolor: paletteTokens.tonal,
-            borderRadius: "24px",
+            bgcolor: paletteTokens.card,
+            borderRadius: "14px",
             border: `1px solid ${paletteTokens.hairline}`,
           }}
         >

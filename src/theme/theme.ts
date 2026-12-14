@@ -3,28 +3,28 @@
 import { alpha, createTheme } from "@mui/material/styles";
 
 export const paletteTokens = {
-  navy: "#0F3830",
-  navyLight: "#1B5449",
-  navyDark: "#08221D",
-  goldDark: "#B83B2B",
-  gold: "#F2A88C",
-  goldHover: "#E99374",
-  goldContainer: "#FDF0EC",
-  paper: "#F6F7F4",
-  card: "#FFFFFF",
-  tonal: "#E6EFEA",
-  tonalHover: "#D7E6DE",
-  hairline: "#CBD8D1",
-  textSecondary: "#3E564F",
-  successMain: "#145A3E",
-  successBg: "#E3F4EC",
-  warningMain: "#8F3A16",
-  warningBg: "#FFF1E6",
-  infoMain: "#145369",
-  infoBg: "#E6F2F6",
+  navy: "#1B1917",
+  navyLight: "#332F2B",
+  navyDark: "#11100E",
+  goldDark: "#B85332",
+  gold: "#D97757",
+  goldHover: "#C86544",
+  goldContainer: "#FBECE5",
+  paper: "#FAF6F0",
+  card: "#FFFDF9",
+  tonal: "#F1E8DC",
+  tonalHover: "#E8DCCB",
+  hairline: "#DFD5C7",
+  textSecondary: "#5C534A",
+  successMain: "#2C5E3B",
+  successBg: "#E6F2EA",
+  warningMain: "#8F4815",
+  warningBg: "#FDF0E2",
+  infoMain: "#2D5166",
+  infoBg: "#E9F0F4",
 } as const;
 
-const headingFont = 'var(--font-heading, "Plus Jakarta Sans"), "Inter", sans-serif';
+const headingFont = 'var(--font-serif, "Source Serif 4"), Georgia, serif';
 const bodyFont = 'var(--font-inter, "Inter"), -apple-system, BlinkMacSystemFont, sans-serif';
 
 const theme = createTheme({
@@ -72,22 +72,22 @@ const theme = createTheme({
     fontSize: 16,
     h1: {
       fontFamily: headingFont,
-      fontSize: "clamp(2.5rem, 5.2vw, 4.25rem)",
-      fontWeight: 800,
-      letterSpacing: "-0.03em",
-      lineHeight: 1.05,
+      fontSize: "clamp(2.5rem, 5.2vw, 4.15rem)",
+      fontWeight: 600,
+      letterSpacing: "-0.028em",
+      lineHeight: 1.08,
     },
     h2: {
       fontFamily: headingFont,
-      fontSize: "clamp(1.75rem, 2.8vw, 2.25rem)",
-      fontWeight: 700,
-      letterSpacing: "-0.025em",
-      lineHeight: 1.16,
+      fontSize: "clamp(1.75rem, 2.8vw, 2.35rem)",
+      fontWeight: 600,
+      letterSpacing: "-0.02em",
+      lineHeight: 1.18,
     },
     h3: {
       fontFamily: headingFont,
-      fontSize: "1.25rem",
-      fontWeight: 700,
+      fontSize: "1.3rem",
+      fontWeight: 600,
       letterSpacing: "-0.015em",
       lineHeight: 1.3,
     },
@@ -190,10 +190,10 @@ const theme = createTheme({
       },
       styleOverrides: {
         root: {
-          borderRadius: 999,
-          paddingInline: 22,
+          borderRadius: 8,
+          paddingInline: 20,
           paddingBlock: 10,
-          fontSize: "1rem",
+          fontSize: "0.95rem",
           fontWeight: 600,
           transition:
             "background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 140ms cubic-bezier(0.22, 1, 0.36, 1)",
@@ -245,7 +245,7 @@ const theme = createTheme({
       },
       styleOverrides: {
         root: {
-          borderRadius: 20,
+          borderRadius: 12,
           border: `1px solid ${paletteTokens.hairline}`,
           backgroundColor: paletteTokens.card,
           transition: "border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease",
@@ -268,11 +268,11 @@ const theme = createTheme({
     MuiChip: {
       styleOverrides: {
         root: {
-          borderRadius: 999,
+          borderRadius: 6,
           fontWeight: 600,
-          fontSize: "0.875rem",
+          fontSize: "0.84rem",
           height: "auto",
-          minHeight: 32,
+          minHeight: 30,
           paddingBlock: 3,
         },
         label: {
@@ -288,7 +288,7 @@ const theme = createTheme({
     MuiOutlinedInput: {
       styleOverrides: {
         root: {
-          borderRadius: 14,
+          borderRadius: 8,
           fontSize: "1rem",
           backgroundColor: paletteTokens.card,
           "& .MuiOutlinedInput-notchedOutline": {
@@ -336,7 +336,7 @@ const theme = createTheme({
       },
       styleOverrides: {
         root: {
-          borderRadius: "16px !important",
+          borderRadius: "10px !important",
           border: `1px solid ${paletteTokens.hairline}`,
           backgroundColor: paletteTokens.card,
           overflow: "hidden",
@@ -371,9 +371,9 @@ const theme = createTheme({
     MuiAlert: {
       styleOverrides: {
         root: {
-          borderRadius: 14,
+          borderRadius: 10,
           alignItems: "flex-start",
-          fontSize: "1rem",
+          fontSize: "0.95rem",
         },
       },
       variants: [
@@ -415,9 +415,9 @@ const theme = createTheme({
     MuiDialog: {
       styleOverrides: {
         paper: {
-          borderRadius: 24,
+          borderRadius: 14,
           border: `1px solid ${paletteTokens.hairline}`,
-          boxShadow: "0 24px 60px rgba(8, 34, 29, 0.22)",
+          boxShadow: "0 24px 60px rgba(27, 25, 23, 0.22)",
         },
       },
     },
