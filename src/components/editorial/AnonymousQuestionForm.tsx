@@ -16,6 +16,7 @@ import Snackbar from "@mui/material/Snackbar";
 import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
 import JourneyStepper from "@/components/JourneyStepper";
 import { CACHE_KEYS, invalidateCache } from "@/lib/client-cache";
+import { saveSubmittedQuestionCode } from "@/lib/student-workspace";
 import {
   anonymousQuestionSchema,
   type AnonymousQuestionRecord,
@@ -77,6 +78,16 @@ export default function AnonymousQuestionForm({
       }
 
       invalidateCache(CACHE_KEYS.questions(lab.slug));
+      saveSubmittedQuestionCode({
+        code: payload.question.referenceCode,
+        labSlug: lab.slug,
+        labName: lab.name,
+        questionPreview:
+          payload.question.question.length > 110
+            ? `${payload.question.question.slice(0, 107)}...`
+            : payload.question.question,
+        createdAt: payload.question.createdAt,
+      });
       setSubmittedRecord(payload.question);
       setQuestion("");
     } catch {
@@ -138,8 +149,8 @@ export default function AnonymousQuestionForm({
               <Box>
                 <Typography variant="h2">Biên nhận câu hỏi ẩn danh</Typography>
                 <Typography variant="body1" color="text.secondary" sx={{ mt: 1, maxWidth: "56ch" }}>
-                  Câu hỏi đã hiển thị công khai tại mục Hỏi đáp trên trang hồ sơ {lab.name}. Lưu mã
-                  bên dưới để đối chiếu khi có phản hồi.
+                  Câu hỏi đã hiển thị công khai tại mục Hỏi đáp trên trang hồ sơ {lab.name}. Mã theo
+                  dõi đã được tự động lưu vào mục Nhật ký trên trình duyệt của bạn.
                 </Typography>
               </Box>
 

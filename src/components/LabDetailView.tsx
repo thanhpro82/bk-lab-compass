@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
 import Grid from "@mui/material/Grid";
@@ -22,6 +22,13 @@ import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
 import ExpandMoreRoundedIcon from "@mui/icons-material/ExpandMoreRounded";
 import OpenInNewRoundedIcon from "@mui/icons-material/OpenInNewRounded";
 import RefreshRoundedIcon from "@mui/icons-material/RefreshRounded";
+import BookmarkBorderRoundedIcon from "@mui/icons-material/BookmarkBorderRounded";
+import BookmarkRoundedIcon from "@mui/icons-material/BookmarkRounded";
+import {
+  readStudentWorkspace,
+  toggleShortlistLab,
+  WORKSPACE_UPDATED_EVENT,
+} from "@/lib/student-workspace";
 import JourneyStepper from "@/components/JourneyStepper";
 import LabQaSection from "@/components/LabQaSection";
 import EmailTemplateComposer from "@/components/EmailTemplateComposer";
@@ -46,6 +53,20 @@ export default function LabDetailView({
     message: string;
     severity: "info" | "warning";
   } | null>(null);
+  const [isSaved, setIsSaved] = useState(false);
+
+  useEffect(() => {
+    const sync = () => {
+      setIsSaved(readStudentWorkspace().shortlist.some((item) => item.slug === lab.slug));
+    };
+    sync();
+    window.addEventListener(WORKSPACE_UPDATED_EVENT, sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener(WORKSPACE_UPDATED_EVENT, sync);
+      window.removeEventListener("storage", sync);
+    };
+  }, [lab.slug]);
 
   const emailTemplates = useMemo(() => buildEmailTemplates(lab), [lab]);
 
@@ -479,6 +500,23 @@ export default function LabDetailView({
                   fullWidth
                 >
                   Đặt câu hỏi ẩn danh
+                </Button>
+
+                <Button
+                  variant="outlined"
+                  color="primary"
+                  size="large"
+                  fullWidth
+                  startIcon={
+                    isSaved ? (
+                      <BookmarkRoundedIcon sx={{ color: paletteTokens.goldDark }} />
+                    ) : (
+                      <BookmarkBorderRoundedIcon />
+                    )
+                  }
+                  onClick={() => toggleShortlistLab(lab)}
+                >
+                  {isSaved ? "Đã lưu vào nhật ký" : "Lưu vào nhật ký xin lab"}
                 </Button>
 
                 <Button

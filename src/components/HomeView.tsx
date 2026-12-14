@@ -15,6 +15,7 @@ import AccordionDetails from "@mui/material/AccordionDetails";
 import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import ExpandMoreRoundedIcon from "@mui/icons-material/ExpandMoreRounded";
 import ScrollRevealObserver from "@/components/ScrollRevealObserver";
+import LabFitQuiz from "@/components/LabFitQuiz";
 import LabCatalogExplorer from "@/components/editorial/LabCatalogExplorer";
 import { toLabSummary, type LabCatalogData } from "@/lib/labs";
 import { useCachedCatalog } from "@/lib/use-cached-data";
@@ -221,7 +222,10 @@ export default function HomeView({ data }: { data: LabCatalogData }) {
         </Container>
       </Box>
 
-      {/* Live interactive catalog explorer directly below hero for fast discovery */}
+      {/* Quick 15-second Lab Fit Quiz */}
+      <LabFitQuiz labs={labSummaries} />
+
+      {/* Live interactive catalog explorer directly below quiz for fast discovery */}
       <LabCatalogExplorer
         initialLabs={labSummaries}
         categories={categories}

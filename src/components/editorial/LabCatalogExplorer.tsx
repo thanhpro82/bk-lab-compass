@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
 import Stack from "@mui/material/Stack";
@@ -25,6 +25,13 @@ import Alert from "@mui/material/Alert";
 import SearchRoundedIcon from "@mui/icons-material/SearchRounded";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import RefreshRoundedIcon from "@mui/icons-material/RefreshRounded";
+import BookmarkBorderRoundedIcon from "@mui/icons-material/BookmarkBorderRounded";
+import BookmarkRoundedIcon from "@mui/icons-material/BookmarkRounded";
+import {
+  readStudentWorkspace,
+  toggleShortlistLab,
+  WORKSPACE_UPDATED_EVENT,
+} from "@/lib/student-workspace";
 import {
   filterLabs,
   recruitmentStatuses,
@@ -56,6 +63,18 @@ export default function LabCatalogExplorer({
   const [category, setCategory] = useState<LabCategory>("Tất cả");
   const [recruitmentStatus, setRecruitmentStatus] = useState<RecruitmentStatusFilter>("Tất cả");
   const [selectedSlugs, setSelectedSlugs] = useState<string[]>([]);
+  const [savedSlugs, setSavedSlugs] = useState<string[]>([]);
+
+  useEffect(() => {
+    const sync = () => setSavedSlugs(readStudentWorkspace().shortlist.map((item) => item.slug));
+    sync();
+    window.addEventListener(WORKSPACE_UPDATED_EVENT, sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener(WORKSPACE_UPDATED_EVENT, sync);
+      window.removeEventListener("storage", sync);
+    };
+  }, []);
   const [refreshNotice, setRefreshNotice] = useState<{
     message: string;
     severity: "info" | "warning";
@@ -297,7 +316,7 @@ export default function LabCatalogExplorer({
                           bgcolor: active ? paletteTokens.goldDark : paletteTokens.paper,
                           color: active ? "#FFFFFF" : paletteTokens.navy,
                           "&:hover": {
-                            bgcolor: active ? "#6A3D0A" : paletteTokens.goldContainer,
+                            bgcolor: active ? "#962D20" : paletteTokens.goldContainer,
                           },
                         }}
                       />
@@ -453,15 +472,36 @@ export default function LabCatalogExplorer({
                         />
                       </Tooltip>
 
-                      <Button
-                        component={Link}
-                        href={`/labs/${lab.slug}`}
-                        size="small"
-                        variant="contained"
-                        color="primary"
-                      >
-                        Xem hồ sơ
-                      </Button>
+                      <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+                        <Tooltip title={savedSlugs.includes(lab.slug) ? "Bỏ lưu khỏi nhật ký" : "Lưu vào nhật ký xin lab"} arrow>
+                          <IconButton
+                            size="small"
+                            aria-label={savedSlugs.includes(lab.slug) ? `Bỏ lưu ${lab.name}` : `Lưu ${lab.name}`}
+                            onClick={() => toggleShortlistLab(lab)}
+                            sx={{
+                              color: savedSlugs.includes(lab.slug)
+                                ? paletteTokens.goldDark
+                                : paletteTokens.textSecondary,
+                            }}
+                          >
+                            {savedSlugs.includes(lab.slug) ? (
+                              <BookmarkRoundedIcon fontSize="small" />
+                            ) : (
+                              <BookmarkBorderRoundedIcon fontSize="small" />
+                            )}
+                          </IconButton>
+                        </Tooltip>
+
+                        <Button
+                          component={Link}
+                          href={`/labs/${lab.slug}`}
+                          size="small"
+                          variant="contained"
+                          color="primary"
+                        >
+                          Xem hồ sơ
+                        </Button>
+                      </Stack>
                     </CardActions>
                   </Card>
                 </Grid>
@@ -511,7 +551,7 @@ export default function LabCatalogExplorer({
             borderRadius: "20px",
             bgcolor: paletteTokens.navy,
             color: "#FFFFFF",
-            boxShadow: "0 18px 40px rgba(7, 26, 39, 0.34)",
+            boxShadow: "0 18px 40px rgba(8, 34, 29, 0.34)",
           }}
         >
           <Stack

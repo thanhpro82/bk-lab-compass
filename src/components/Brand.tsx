@@ -16,15 +16,26 @@ export default function Brand({
     <Box
       component={Link}
       href="/"
-      aria-label="labhust, về trang chủ"
+      aria-label="BK Lab Compass, về trang chủ"
       sx={{
         display: "inline-flex",
-        alignItems: "baseline",
+        alignItems: "center",
+        gap: 1,
         textDecoration: "none",
         color: inverted ? "#FFFFFF" : paletteTokens.navy,
         flexShrink: 0,
       }}
     >
+      <Box
+        aria-hidden="true"
+        sx={{
+          width: size === "large" ? 14 : 10,
+          height: size === "large" ? 14 : 10,
+          borderRadius: "999px",
+          bgcolor: inverted ? paletteTokens.gold : paletteTokens.goldDark,
+          flexShrink: 0,
+        }}
+      />
       <Typography
         component="span"
         sx={{
@@ -36,9 +47,9 @@ export default function Brand({
           color: inverted ? "#FFFFFF" : paletteTokens.navy,
         }}
       >
-        lab
+        bk
         <Box component="span" sx={{ fontWeight: 800 }}>
-          hust
+          compass
         </Box>
       </Typography>
     </Box>

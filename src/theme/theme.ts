@@ -3,25 +3,25 @@
 import { alpha, createTheme } from "@mui/material/styles";
 
 export const paletteTokens = {
-  navy: "#0B2537",
-  navyLight: "#214358",
-  navyDark: "#061824",
-  goldDark: "#854D0E",
-  gold: "#E7BB7C",
-  goldHover: "#DFAB62",
-  goldContainer: "#FFF7E6",
-  paper: "#F5F5F1",
+  navy: "#0F3830",
+  navyLight: "#1B5449",
+  navyDark: "#08221D",
+  goldDark: "#B83B2B",
+  gold: "#F2A88C",
+  goldHover: "#E99374",
+  goldContainer: "#FDF0EC",
+  paper: "#F6F7F4",
   card: "#FFFFFF",
-  tonal: "#EAF0F4",
-  tonalHover: "#DCE6EE",
-  hairline: "#D3DADD",
-  textSecondary: "#435562",
-  successMain: "#165B3E",
-  successBg: "#E6F4EE",
-  warningMain: "#7C470A",
-  warningBg: "#FFF4E0",
-  infoMain: "#1A5276",
-  infoBg: "#E8F1F8",
+  tonal: "#E6EFEA",
+  tonalHover: "#D7E6DE",
+  hairline: "#CBD8D1",
+  textSecondary: "#3E564F",
+  successMain: "#145A3E",
+  successBg: "#E3F4EC",
+  warningMain: "#8F3A16",
+  warningBg: "#FFF1E6",
+  infoMain: "#145369",
+  infoBg: "#E6F2F6",
 } as const;
 
 const headingFont = 'var(--font-heading, "Plus Jakarta Sans"), "Inter", sans-serif';
@@ -39,7 +39,7 @@ const theme = createTheme({
     secondary: {
       main: paletteTokens.goldDark,
       light: paletteTokens.gold,
-      dark: "#5C3408",
+      dark: "#8A281C",
       contrastText: "#FFFFFF",
     },
     background: {
@@ -381,7 +381,7 @@ const theme = createTheme({
           props: { variant: "standard", severity: "warning" },
           style: {
             backgroundColor: paletteTokens.warningBg,
-            color: "#5C3408",
+            color: "#7A2D11",
             border: `1px solid ${alpha(paletteTokens.goldDark, 0.28)}`,
             "& .MuiAlert-icon": {
               color: paletteTokens.goldDark,
@@ -417,7 +417,7 @@ const theme = createTheme({
         paper: {
           borderRadius: 24,
           border: `1px solid ${paletteTokens.hairline}`,
-          boxShadow: "0 24px 60px rgba(7, 26, 39, 0.22)",
+          boxShadow: "0 24px 60px rgba(8, 34, 29, 0.22)",
         },
       },
     },

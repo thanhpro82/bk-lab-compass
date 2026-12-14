@@ -11,8 +11,17 @@ import Button from "@mui/material/Button";
 import Alert from "@mui/material/Alert";
 import Snackbar from "@mui/material/Snackbar";
 import Tooltip from "@mui/material/Tooltip";
+import Grid from "@mui/material/Grid";
+import Checkbox from "@mui/material/Checkbox";
+import FormControlLabel from "@mui/material/FormControlLabel";
 import type { EmailTemplate } from "@/lib/labs";
 import { paletteTokens } from "@/theme/theme";
+
+const EMAIL_CHECKLIST_ITEMS = [
+  "Đính kèm CV ngắn (1 trang PDF, ghi rõ môn nền tảng & dự án)",
+  "Gắn link GitHub / Portfolio hoặc bài tập lớn tiêu biểu",
+  "Đọc kỹ lại tên thầy/cô và tên phòng lab trước khi bấm gửi",
+] as const;
 
 export default function EmailTemplateComposer({
   templates,
@@ -35,6 +44,49 @@ export default function EmailTemplateComposer({
     message: string;
     severity: "success" | "warning";
   } | null>(null);
+  const [studentName, setStudentName] = useState("");
+  const [studentMajor, setStudentMajor] = useState("");
+  const [studentSkills, setStudentSkills] = useState("");
+  const [checkedItems, setCheckedItems] = useState<boolean[]>(() =>
+    EMAIL_CHECKLIST_ITEMS.map(() => false),
+  );
+
+  function applyQuickProfile() {
+    if (!currentTemplate) return;
+    let subject = currentTemplate.subject;
+    let body = currentTemplate.body;
+
+    const name = studentName.trim();
+    const major = studentMajor.trim();
+    const skills = studentSkills.trim();
+
+    if (name) {
+      subject = subject.replaceAll("[Họ tên - Khóa]", major ? `${name} - ${major}` : name);
+      body = body.replaceAll("[Họ và tên]", name);
+    }
+    if (major) {
+      body = body
+        .replaceAll("[Tên ngành]", major)
+        .replaceAll("khóa [K6X], ngành ", "ngành ")
+        .replaceAll("năm [2/3/4] ngành ", "ngành ");
+    }
+    if (skills) {
+      body = body
+        .replaceAll("[môn học hoặc kỹ năng liên quan]", skills)
+        .replaceAll(
+          "[liệt kê 2-3 kỹ năng như Python, C++, CAD, xử lý thí nghiệm hoặc Git]",
+          skills,
+        );
+    }
+
+    setDrafts((prev) =>
+      prev.map((item, idx) => (idx === activeIndex ? { subject, body } : item)),
+    );
+    setSnackbar({
+      message: "Đã điền thông tin cá nhân vào mẫu email.",
+      severity: "success",
+    });
+  }
 
   useEffect(() => {
     setDrafts(
@@ -146,6 +198,61 @@ export default function EmailTemplateComposer({
             </Alert>
           )}
 
+          <Box
+            sx={{
+              p: 2.25,
+              bgcolor: paletteTokens.paper,
+              borderRadius: "14px",
+              border: `1px solid ${paletteTokens.hairline}`,
+            }}
+          >
+            <Typography variant="subtitle2" sx={{ color: paletteTokens.navy, mb: 1.5 }}>
+              Điền nhanh thông tin của bạn (tùy chọn)
+            </Typography>
+            <Grid container spacing={1.5}>
+              <Grid size={{ xs: 12, sm: 4 }}>
+                <TextField
+                  label="Họ và tên"
+                  placeholder="Nguyễn Văn A"
+                  size="small"
+                  fullWidth
+                  value={studentName}
+                  onChange={(e) => setStudentName(e.target.value)}
+                />
+              </Grid>
+              <Grid size={{ xs: 12, sm: 4 }}>
+                <TextField
+                  label="Khóa / Ngành học"
+                  placeholder="K68 - Khoa học máy tính"
+                  size="small"
+                  fullWidth
+                  value={studentMajor}
+                  onChange={(e) => setStudentMajor(e.target.value)}
+                />
+              </Grid>
+              <Grid size={{ xs: 12, sm: 4 }}>
+                <TextField
+                  label="Kỹ năng / Môn nổi bật"
+                  placeholder="Python, C++, Git, PyTorch"
+                  size="small"
+                  fullWidth
+                  value={studentSkills}
+                  onChange={(e) => setStudentSkills(e.target.value)}
+                />
+              </Grid>
+            </Grid>
+            <Button
+              size="small"
+              variant="outlined"
+              color="primary"
+              onClick={applyQuickProfile}
+              disabled={!studentName.trim() && !studentMajor.trim() && !studentSkills.trim()}
+              sx={{ mt: 1.5 }}
+            >
+              Điền tự động vào mẫu email
+            </Button>
+          </Box>
+
           <TextField
             label="Tiêu đề email"
             value={currentDraft.subject}
@@ -162,6 +269,38 @@ export default function EmailTemplateComposer({
             multiline
             minRows={10}
           />
+
+          <Box
+            sx={{
+              p: 2,
+              bgcolor: paletteTokens.tonal,
+              borderRadius: "14px",
+            }}
+          >
+            <Typography variant="caption" sx={{ fontWeight: 700, color: paletteTokens.navy, display: "block", mb: 0.75 }}>
+              Checklist trước khi bấm gửi
+            </Typography>
+            <Stack spacing={0.25}>
+              {EMAIL_CHECKLIST_ITEMS.map((label, idx) => (
+                <FormControlLabel
+                  key={label}
+                  sx={{ m: 0 }}
+                  control={
+                    <Checkbox
+                      size="small"
+                      checked={checkedItems[idx] ?? false}
+                      onChange={() =>
+                        setCheckedItems((prev) =>
+                          prev.map((val, itemIdx) => (itemIdx === idx ? !val : val)),
+                        )
+                      }
+                    />
+                  }
+                  label={<Typography variant="caption" sx={{ color: paletteTokens.navy }}>{label}</Typography>}
+                />
+              ))}
+            </Stack>
+          </Box>
 
           <Stack
             direction={{ xs: "column", sm: "row" }}
