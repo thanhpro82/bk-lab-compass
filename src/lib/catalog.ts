@@ -1,3 +1,4 @@
+import { HUST_REAL_LABS, SEED_SITE_CONFIG } from "../../scripts/hust-labs-seed";
 import {
   DEFAULT_SITE_CONFIG,
   labSchema,
@@ -35,44 +36,56 @@ export function invalidateServerCatalogCache(): void {
   globalThis._hlfServerCatalogInFlight = undefined;
 }
 
+function getFallbackCatalog(): LabCatalogData {
+  return {
+    ...SEED_SITE_CONFIG,
+    labs: HUST_REAL_LABS,
+  };
+}
+
 async function fetchCatalogFromMongo(): Promise<LabCatalogData> {
   if (!isMongoConfigured()) {
+    return getFallbackCatalog();
+  }
+
+  try {
+    const [labsCol, configCol] = await Promise.all([
+      getLabsCollection(),
+      getSiteConfigCollection(),
+    ]);
+
+    const [rawLabDocs, rawConfigDoc] = await Promise.all([
+      labsCol.find({}).sort({ order: 1, name: 1 }).toArray(),
+      configCol.findOne({ _id: SITE_CONFIG_ID }),
+    ]);
+
+    const labs: Lab[] = [];
+    for (const doc of rawLabDocs) {
+      const parsed = labSchema.safeParse(serializeLabDoc(doc));
+      if (parsed.success) {
+        labs.push(parsed.data);
+      }
+    }
+
+    if (labs.length === 0) {
+      return getFallbackCatalog();
+    }
+
+    let siteConfig: SiteConfigData = DEFAULT_SITE_CONFIG;
+    if (rawConfigDoc) {
+      const parsedConfig = siteConfigSchema.safeParse(serializeSiteConfigDoc(rawConfigDoc));
+      if (parsedConfig.success) {
+        siteConfig = parsedConfig.data;
+      }
+    }
+
     return {
-      ...DEFAULT_SITE_CONFIG,
-      labs: [],
+      ...siteConfig,
+      labs,
     };
+  } catch {
+    return getFallbackCatalog();
   }
-
-  const [labsCol, configCol] = await Promise.all([
-    getLabsCollection(),
-    getSiteConfigCollection(),
-  ]);
-
-  const [rawLabDocs, rawConfigDoc] = await Promise.all([
-    labsCol.find({}).sort({ order: 1, name: 1 }).toArray(),
-    configCol.findOne({ _id: SITE_CONFIG_ID }),
-  ]);
-
-  const labs: Lab[] = [];
-  for (const doc of rawLabDocs) {
-    const parsed = labSchema.safeParse(serializeLabDoc(doc));
-    if (parsed.success) {
-      labs.push(parsed.data);
-    }
-  }
-
-  let siteConfig: SiteConfigData = DEFAULT_SITE_CONFIG;
-  if (rawConfigDoc) {
-    const parsedConfig = siteConfigSchema.safeParse(serializeSiteConfigDoc(rawConfigDoc));
-    if (parsedConfig.success) {
-      siteConfig = parsedConfig.data;
-    }
-  }
-
-  return {
-    ...siteConfig,
-    labs,
-  };
 }
 
 export async function getLabCatalogData(options?: {
